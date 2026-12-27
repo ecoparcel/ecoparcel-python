@@ -1,3 +1,5 @@
+[![Ecoparcel](https://raw.githubusercontent.com/ecoparcel/ecoparcel-python/main/.github/ecoparcel.png)](https://www.ecoparcel.eu/)
+
 # Ecoparcel for Python
 
 [![CI](https://github.com/ecoparcel/ecoparcel-python/actions/workflows/ci.yml/badge.svg)](https://github.com/ecoparcel/ecoparcel-python/actions/workflows/ci.yml) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-green.svg)](https://github.com/ecoparcel/ecoparcel-python/blob/main/LICENSE)

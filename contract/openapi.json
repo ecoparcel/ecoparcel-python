@@ -418,7 +418,7 @@
           "origin_country": {
             "description": "Where the goods were made.",
             "examples": [
-              "LT"
+              "ES"
             ],
             "pattern": "^[A-Z]{2}$",
             "title": "Origin Country",
@@ -760,15 +760,15 @@
             },
             "reference": "1042",
             "shipper": {
-              "address": "Ozo g. 25",
-              "city": "Vilnius",
+              "address": "Calle Mayor 5",
+              "city": "Madrid",
               "company": "Example Shop",
-              "contact_name": "Jonas Jonaitis",
-              "country": "LT",
+              "contact_name": "Carlos Moreno",
+              "country": "ES",
               "county": null,
               "email": "shop@example.com",
-              "phone": "+37060000000",
-              "postcode": "07150"
+              "phone": "+34910000000",
+              "postcode": "28013"
             },
             "status": "new",
             "tracking_url": "https://www.ecoparcel.eu/tracking/K7M2QX/",
@@ -940,15 +940,15 @@
             "description": "Who sends.",
             "examples": [
               {
-                "address": "Ozo g. 25",
-                "city": "Vilnius",
+                "address": "Calle Mayor 5",
+                "city": "Madrid",
                 "company": "Example Shop",
-                "contact_name": "Jonas Jonaitis",
-                "country": "LT",
+                "contact_name": "Carlos Moreno",
+                "country": "ES",
                 "county": null,
                 "email": "shop@example.com",
-                "phone": "+37060000000",
-                "postcode": "07150"
+                "phone": "+34910000000",
+                "postcode": "28013"
               }
             ]
           },
@@ -1275,13 +1275,13 @@
             "pay": true,
             "reference": "1042",
             "shipper": {
-              "address": "Ozo g. 25",
-              "city": "Vilnius",
-              "contact_name": "Jonas Jonaitis",
-              "country": "LT",
+              "address": "Calle Mayor 5",
+              "city": "Madrid",
+              "contact_name": "Carlos Moreno",
+              "country": "ES",
               "email": "shop@example.com",
-              "phone": "+37060000000",
-              "postcode": "07150"
+              "phone": "+34910000000",
+              "postcode": "28013"
             },
             "transportation_type": "door_to_door"
           }
@@ -2726,8 +2726,8 @@
               }
             ],
             "shipper": {
-              "country": "LT",
-              "postcode": "07150"
+              "country": "ES",
+              "postcode": "28013"
             }
           }
         ],
@@ -3269,7 +3269,7 @@
           "value": {
             "description": "The number itself.",
             "examples": [
-              "LT123456789"
+              "ESB12345678"
             ],
             "maxLength": 64,
             "title": "Value",
@@ -3350,7 +3350,7 @@
           "origin_country": {
             "description": "Country it is sent from.",
             "examples": [
-              "LT"
+              "ES"
             ],
             "pattern": "^[A-Z]{2}$",
             "title": "Origin Country",
@@ -3396,7 +3396,7 @@
             ],
             "description": "City, when known.",
             "examples": [
-              "Kaunas"
+              "Madrid"
             ],
             "title": "City"
           },
@@ -3419,7 +3419,7 @@
             ],
             "description": "A note on the event. Only for your own orders.",
             "examples": [
-              "Hub Kaunas"
+              "Hub Madrid"
             ],
             "title": "Comment"
           },
@@ -3435,7 +3435,7 @@
             ],
             "description": "Where it happened.",
             "examples": [
-              "LT"
+              "ES"
             ],
             "title": "Country"
           },
@@ -3765,7 +3765,7 @@
     }
   },
   "info": {
-    "description": "Ecoparcel is a courier. We collect parcels and pallets across Europe and deliver them to a door, a locker or a parcel shop. With this API your shop or system books with us directly.\n\nThe address is `https://www.ecoparcel.eu/api/v2`. JSON goes in and comes out.\n\n## Get Your Key\n\nSign in on ecoparcel.eu, open My Integrations, then API. Send a key with every call as `Authorization: Bearer <key>`.\n\n- **Sandbox key** (`ecp_test_`): your key and your fields are checked, and you get sample answers and a sample label. Nothing is booked, charged or stored.\n- **Production key** (`ecp_live_`): orders and payments are real.\n\nKeep both on your server. A key that a web page sends is refused.\n\n## Create Your First Order\n\nOne call books, pays and returns the label. Try it with the Sandbox key first.\n\n```bash\ncurl https://www.ecoparcel.eu/api/v2/orders \\\n  -H \"Authorization: Bearer $ECOPARCEL_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"shipper\": {\n      \"contact_name\": \"Jonas Jonaitis\", \"address\": \"Ozo g. 25\", \"city\": \"Vilnius\",\n      \"postcode\": \"07150\", \"country\": \"LT\", \"phone\": \"+37060000000\", \"email\": \"shop@example.com\"\n    },\n    \"consignee\": {\n      \"contact_name\": \"Erika Mustermann\", \"address\": \"Invalidenstr. 117\", \"city\": \"Berlin\",\n      \"postcode\": \"10115\", \"country\": \"DE\", \"phone\": \"+4930000000\", \"email\": \"erika@example.com\"\n    },\n    \"parcels\": [{\n      \"weight\": 2, \"length\": 30, \"width\": 20, \"height\": 10,\n      \"description\": \"Books\", \"value\": \"45.00\"\n    }],\n    \"reference\": \"1042\",\n    \"pay\": true\n  }'\n```\n\nYou may leave out `shipper` when your account has a default sender in My Addresses, and `parcels`, or part of a parcel, when it has a default package in My Packages. Without that default the error names what is missing.\n\nThe answer:\n\n```json\n{\n  \"id\": \"K7M2QX\",\n  \"reference\": \"1042\",\n  \"status\": \"new\",\n  \"is_paid\": true,\n  \"price\": {\"net\": \"10.25\", \"vat\": \"2.15\", \"total\": \"12.40\", \"currency\": \"EUR\"},\n  \"collection_date\": \"2027-01-11\",\n  \"tracking_url\": \"https://www.ecoparcel.eu/tracking/K7M2QX/\",\n  \"label\": \"JVBERi0xLjcK...\"\n}\n```\n\n- **Payment:** from your balance, and from your saved card what the balance does not cover. Without `pay` the order is saved unpaid, without `label` and `tracking_url`, and nothing is charged.\n- **Label:** `label` is the PDF as base64. The call waits up to 60 seconds for it, so set your timeout above that. When it takes longer the answer comes without `label`: get it from `GET /orders/{order}/label`.\n- **No double orders:** the same `reference` again returns the first order and charges nothing.\n- **Everything else about an order** is in `GET /orders/{order}`, where `{order}` is our order id or your own `reference`.\n\n## Errors\n\n```json\n{\n  \"error\": {\n    \"code\": \"validation_error\",\n    \"message\": \"The value of the parcel is missing. Send it, or set a default package in My Packages.\",\n    \"field\": \"parcels.0.value\",\n    \"errors\": [{\n      \"field\": \"parcels.0.value\",\n      \"message\": \"The value of the parcel is missing. Send it, or set a default package in My Packages.\"\n    }],\n    \"details\": {},\n    \"request_id\": \"req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90\"\n  }\n}\n```\n\n`errors` lists every wrong or missing field at once, with what to do. Branch on `code`, never on the message. Quote `request_id` when you write to us.\n\n| Status | Means |\n|---|---|\n| 401 | The key is missing, wrong or deleted. |\n| 402 | The payment was refused. Nothing was charged. |\n| 404 | No such order on your account. |\n| 409 | The order does not allow this now, or the price is no longer the one you expected. |\n| 422 | A field is wrong or missing. |\n| 429 | Too many requests. `Retry-After` says how many seconds to wait. |\n| 500 | Our fault. Read the order before you send it again. |\n\n## Good To Know\n\n- Weights are kilograms, sizes centimetres, amounts EUR, times UTC. Countries are two letters.\n- 120 requests a minute per key, 60 per IP address without one.\n- New fields can appear in answers at any time: ignore the ones you do not know.\n- Ready-made clients for Python, TypeScript, PHP and C#, and a skill for AI coding assistants: [SDKs](https://www.ecoparcel.eu/docs/sdk/).\n- [API v1](https://www.ecoparcel.eu/docs/api/v1/) is no longer maintained.\n",
+    "description": "Ecoparcel is a courier. We collect parcels and pallets across Europe and deliver them to a door, a locker or a parcel shop. With this API your shop or system books with us directly.\n\nThe address is `https://www.ecoparcel.eu/api/v2`. JSON goes in and comes out.\n\n## Get Your Key\n\nSign in on ecoparcel.eu, open My Integrations, then API. Send a key with every call as `Authorization: Bearer <key>`.\n\n- **Sandbox key** (`ecp_test_`): your key and your fields are checked, and you get sample answers and a sample label. Nothing is booked, charged or stored.\n- **Production key** (`ecp_live_`): orders and payments are real.\n\nKeep both on your server. A key that a web page sends is refused.\n\n## Create Your First Order\n\nOne call books, pays and returns the label. Try it with the Sandbox key first.\n\n```bash\ncurl https://www.ecoparcel.eu/api/v2/orders \\\n  -H \"Authorization: Bearer $ECOPARCEL_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"shipper\": {\n      \"contact_name\": \"Carlos Moreno\", \"address\": \"Calle Mayor 5\", \"city\": \"Madrid\",\n      \"postcode\": \"28013\", \"country\": \"ES\", \"phone\": \"+34910000000\", \"email\": \"shop@example.com\"\n    },\n    \"consignee\": {\n      \"contact_name\": \"Erika Mustermann\", \"address\": \"Invalidenstr. 117\", \"city\": \"Berlin\",\n      \"postcode\": \"10115\", \"country\": \"DE\", \"phone\": \"+4930000000\", \"email\": \"erika@example.com\"\n    },\n    \"parcels\": [{\n      \"weight\": 2, \"length\": 30, \"width\": 20, \"height\": 10,\n      \"description\": \"Books\", \"value\": \"45.00\"\n    }],\n    \"reference\": \"1042\",\n    \"pay\": true\n  }'\n```\n\nYou may leave out `shipper` when your account has a default sender in My Addresses, and `parcels`, or part of a parcel, when it has a default package in My Packages. Without that default the error names what is missing.\n\nThe answer:\n\n```json\n{\n  \"id\": \"K7M2QX\",\n  \"reference\": \"1042\",\n  \"status\": \"new\",\n  \"is_paid\": true,\n  \"price\": {\"net\": \"10.25\", \"vat\": \"2.15\", \"total\": \"12.40\", \"currency\": \"EUR\"},\n  \"collection_date\": \"2027-01-11\",\n  \"tracking_url\": \"https://www.ecoparcel.eu/tracking/K7M2QX/\",\n  \"label\": \"JVBERi0xLjcK...\"\n}\n```\n\n- **Payment:** from your balance, and from your saved card what the balance does not cover. Without `pay` the order is saved unpaid, without `label` and `tracking_url`, and nothing is charged.\n- **Label:** `label` is the PDF as base64. The call waits up to 60 seconds for it, so set your timeout above that. When it takes longer the answer comes without `label`: get it from `GET /orders/{order}/label`.\n- **No double orders:** the same `reference` again returns the first order and charges nothing.\n- **Everything else about an order** is in `GET /orders/{order}`, where `{order}` is our order id or your own `reference`.\n\n## Errors\n\n```json\n{\n  \"error\": {\n    \"code\": \"validation_error\",\n    \"message\": \"The value of the parcel is missing. Send it, or set a default package in My Packages.\",\n    \"field\": \"parcels.0.value\",\n    \"errors\": [{\n      \"field\": \"parcels.0.value\",\n      \"message\": \"The value of the parcel is missing. Send it, or set a default package in My Packages.\"\n    }],\n    \"details\": {},\n    \"request_id\": \"req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90\"\n  }\n}\n```\n\n`errors` lists every wrong or missing field at once, with what to do. Branch on `code`, never on the message. Quote `request_id` when you write to us.\n\n| Status | Means |\n|---|---|\n| 401 | The key is missing, wrong or deleted. |\n| 402 | The payment was refused. Nothing was charged. |\n| 404 | No such order on your account. |\n| 409 | The order does not allow this now, or the price is no longer the one you expected. |\n| 422 | A field is wrong or missing. |\n| 429 | Too many requests. `Retry-After` says how many seconds to wait. |\n| 500 | Our fault. Read the order before you send it again. |\n\n## Good To Know\n\n- Weights are kilograms, sizes centimetres, amounts EUR, times UTC. Countries are two letters.\n- 120 requests a minute per key, 60 per IP address without one.\n- New fields can appear in answers at any time: ignore the ones you do not know.\n- Ready-made clients for Python, TypeScript, PHP and C#, and a skill for AI coding assistants: [SDKs](https://www.ecoparcel.eu/docs/sdk/).\n- [API v1](https://www.ecoparcel.eu/docs/api/v1/) is no longer maintained.\n",
     "title": "Ecoparcel API",
     "version": "2.0.0"
   },
@@ -3845,7 +3845,7 @@
         ],
         "summary": "Get the balance",
         "tags": [
-          "More"
+          "Balance"
         ],
         "x-ecoparcel-errors": [
           "browser_origin_refused",
@@ -4152,7 +4152,7 @@
         ],
         "summary": "List orders",
         "tags": [
-          "Start"
+          "Orders"
         ],
         "x-ecoparcel-errors": [
           "browser_origin_refused",
@@ -4330,7 +4330,7 @@
         ],
         "summary": "Create an order",
         "tags": [
-          "Start"
+          "Orders"
         ],
         "x-ecoparcel-errors": [
           "action_not_allowed",
@@ -4467,7 +4467,7 @@
         ],
         "summary": "Get an order",
         "tags": [
-          "Start"
+          "Orders"
         ],
         "x-ecoparcel-errors": [
           "browser_origin_refused",
@@ -4628,7 +4628,7 @@
         ],
         "summary": "Change an unpaid order",
         "tags": [
-          "More"
+          "Orders"
         ],
         "x-ecoparcel-errors": [
           "action_not_allowed",
@@ -4818,7 +4818,7 @@
         ],
         "summary": "Cancel an order",
         "tags": [
-          "Start"
+          "Orders"
         ],
         "x-ecoparcel-errors": [
           "action_not_allowed",
@@ -5085,7 +5085,7 @@
         ],
         "summary": "Download the label",
         "tags": [
-          "Start"
+          "Orders"
         ],
         "x-ecoparcel-errors": [
           "action_not_allowed",
@@ -5299,7 +5299,7 @@
         ],
         "summary": "Pay an unpaid order",
         "tags": [
-          "More"
+          "Orders"
         ],
         "x-ecoparcel-errors": [
           "action_not_allowed",
@@ -5434,7 +5434,7 @@
         ],
         "summary": "Get a price",
         "tags": [
-          "Start"
+          "Prices"
         ],
         "x-ecoparcel-errors": [
           "bad_request",
@@ -5559,7 +5559,7 @@
         ],
         "summary": "Find lockers for an order",
         "tags": [
-          "Start"
+          "Lockers"
         ],
         "x-ecoparcel-errors": [
           "browser_origin_refused",
@@ -5710,7 +5710,7 @@
         ],
         "summary": "Track a parcel",
         "tags": [
-          "Start"
+          "Tracking"
         ],
         "x-ecoparcel-errors": [
           "browser_origin_refused",
@@ -5828,7 +5828,7 @@
         ],
         "summary": "Delete a webhook",
         "tags": [
-          "More"
+          "Webhooks"
         ],
         "x-ecoparcel-errors": [
           "browser_origin_refused",
@@ -5918,7 +5918,7 @@
         ],
         "summary": "List webhooks",
         "tags": [
-          "More"
+          "Webhooks"
         ],
         "x-ecoparcel-errors": [
           "browser_origin_refused",
@@ -6047,7 +6047,7 @@
         ],
         "summary": "Create a webhook",
         "tags": [
-          "More"
+          "Webhooks"
         ],
         "x-ecoparcel-errors": [
           "bad_request",
@@ -6077,10 +6077,22 @@
   ],
   "tags": [
     {
-      "name": "Start"
+      "name": "Orders"
     },
     {
-      "name": "More"
+      "name": "Prices"
+    },
+    {
+      "name": "Tracking"
+    },
+    {
+      "name": "Lockers"
+    },
+    {
+      "name": "Balance"
+    },
+    {
+      "name": "Webhooks"
     }
   ],
   "webhooks": {

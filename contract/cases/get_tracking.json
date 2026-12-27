@@ -24,15 +24,15 @@
         "destination_country": "DE",
         "estimated_delivery_date": "2027-01-15",
         "order_id": "K7M2QX",
-        "origin_country": "LT",
+        "origin_country": "ES",
         "parcels": [
           {
             "events": [
               {
-                "city": "Kaunas",
+                "city": "Madrid",
                 "code": "0301",
-                "comment": "Hub Kaunas",
-                "country": "LT",
+                "comment": "Hub Madrid",
+                "country": "ES",
                 "description": "Parcel arrived at the sorting centre",
                 "occurred_at": "2027-01-12T06:14:00Z",
                 "status": "in_transit"

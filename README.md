@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/ecoparcel/ecoparcel-python/actions/workflows/ci.yml/badge.svg)](https://github.com/ecoparcel/ecoparcel-python/actions/workflows/ci.yml) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-green.svg)](https://github.com/ecoparcel/ecoparcel-python/blob/main/LICENSE)
 
+[Ecoparcel](https://www.ecoparcel.eu/) · [Developer docs](https://www.ecoparcel.eu/docs/) · [API reference](https://www.ecoparcel.eu/docs/api/) · [All SDKs](https://www.ecoparcel.eu/docs/sdk/)
+
 Ecoparcel is a courier for parcels and pallets across Europe. This SDK has one method for each of the 14 calls of the Ecoparcel API v2. Python 3.11 or newer; the only dependency is `httpx`.
 
 ```bash
@@ -22,12 +24,12 @@ from ecoparcel import Ecoparcel
 client = Ecoparcel(os.environ['ECOPARCEL_API_KEY'])
 order = client.create_order(
     shipper={
-        'contact_name': 'Jonas Jonaitis',
-        'address': 'Ozo g. 25',
-        'city': 'Vilnius',
-        'postcode': '07150',
-        'country': 'LT',
-        'phone': '+37060000000',
+        'contact_name': 'Carlos Moreno',
+        'address': 'Calle Mayor 5',
+        'city': 'Madrid',
+        'postcode': '28013',
+        'country': 'ES',
+        'phone': '+34910000000',
         'email': 'shop@example.com',
     },
     consignee={

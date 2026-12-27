@@ -33,7 +33,7 @@
     },
     "scope": "orders:write",
     "tags": [
-      "Start"
+      "Orders"
     ]
   },
   "create_order": {
@@ -75,7 +75,7 @@
     },
     "scope": "orders:write",
     "tags": [
-      "Start"
+      "Orders"
     ]
   },
   "create_webhook": {
@@ -106,7 +106,7 @@
     },
     "scope": "webhooks:write",
     "tags": [
-      "More"
+      "Webhooks"
     ]
   },
   "delete_webhook": {
@@ -134,7 +134,7 @@
     },
     "scope": "webhooks:write",
     "tags": [
-      "More"
+      "Webhooks"
     ]
   },
   "get_balance": {
@@ -161,7 +161,7 @@
     },
     "scope": "account:read",
     "tags": [
-      "More"
+      "Balance"
     ]
   },
   "get_label": {
@@ -192,7 +192,7 @@
     },
     "scope": "orders:read",
     "tags": [
-      "Start"
+      "Orders"
     ]
   },
   "get_order": {
@@ -220,7 +220,7 @@
     },
     "scope": "orders:read",
     "tags": [
-      "Start"
+      "Orders"
     ]
   },
   "get_quote": {
@@ -249,7 +249,7 @@
     },
     "scope": "quotes:read",
     "tags": [
-      "Start"
+      "Prices"
     ]
   },
   "get_tracking": {
@@ -277,7 +277,7 @@
     },
     "scope": "orders:read",
     "tags": [
-      "Start"
+      "Tracking"
     ]
   },
   "list_orders": {
@@ -304,7 +304,7 @@
     },
     "scope": "orders:read",
     "tags": [
-      "Start"
+      "Orders"
     ]
   },
   "list_service_points": {
@@ -332,7 +332,7 @@
     },
     "scope": "orders:read",
     "tags": [
-      "Start"
+      "Lockers"
     ]
   },
   "list_webhooks": {
@@ -359,7 +359,7 @@
     },
     "scope": "webhooks:write",
     "tags": [
-      "More"
+      "Webhooks"
     ]
   },
   "pay_order": {
@@ -399,7 +399,7 @@
     },
     "scope": "payments:write",
     "tags": [
-      "More"
+      "Orders"
     ]
   },
   "update_order": {
@@ -433,7 +433,7 @@
     },
     "scope": "orders:write",
     "tags": [
-      "More"
+      "Orders"
     ]
   }
 }

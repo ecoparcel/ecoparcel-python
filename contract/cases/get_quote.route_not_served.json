@@ -19,8 +19,8 @@
         }
       ],
       "shipper": {
-        "country": "LT",
-        "postcode": "07150"
+        "country": "ES",
+        "postcode": "28013"
       }
     },
     "method": "POST",

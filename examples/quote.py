@@ -8,7 +8,7 @@ from ecoparcel import Ecoparcel
 def main() -> None:
     with Ecoparcel(os.environ['ECOPARCEL_API_KEY']) as client:
         quote = client.get_quote(
-            shipper={'country': 'LT', 'postcode': '07150'},
+            shipper={'country': 'ES', 'postcode': '28013'},
             consignee={'country': 'DE', 'postcode': '10115'},
             parcels=[{'weight': 2, 'length': 30, 'width': 20, 'height': 10}],
         )

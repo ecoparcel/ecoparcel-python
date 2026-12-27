@@ -26,13 +26,13 @@
       ],
       "reference": "1042",
       "shipper": {
-        "address": "Ozo g. 25",
-        "city": "Vilnius",
-        "contact_name": "Jonas Jonaitis",
-        "country": "LT",
+        "address": "Calle Mayor 5",
+        "city": "Madrid",
+        "contact_name": "Carlos Moreno",
+        "country": "ES",
         "email": "shop@example.com",
-        "phone": "+37060000000",
-        "postcode": "07150"
+        "phone": "+34910000000",
+        "postcode": "28013"
       },
       "transportation_type": "door_to_door"
     },

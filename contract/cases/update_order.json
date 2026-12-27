@@ -29,7 +29,7 @@
           "tax_ids": [
             {
               "type": "eori",
-              "value": "LT123456789"
+              "value": "ESB12345678"
             }
           ]
         },
@@ -43,7 +43,7 @@
             "manufacturer_product_id": "MFG-4411",
             "merchant_product_id": "TS-BLK-M",
             "net_weight": 0.6,
-            "origin_country": "LT",
+            "origin_country": "ES",
             "parcel_index": 0,
             "quantity": 3,
             "unit_value": "12.50"
@@ -54,7 +54,7 @@
           "tax_ids": [
             {
               "type": "eori",
-              "value": "LT123456789"
+              "value": "ESB12345678"
             }
           ]
         }
@@ -152,15 +152,15 @@
         },
         "reference": "1042",
         "shipper": {
-          "address": "Ozo g. 25",
-          "city": "Vilnius",
+          "address": "Calle Mayor 5",
+          "city": "Madrid",
           "company": "Example Shop",
-          "contact_name": "Jonas Jonaitis",
-          "country": "LT",
+          "contact_name": "Carlos Moreno",
+          "country": "ES",
           "county": null,
           "email": "shop@example.com",
-          "phone": "+37060000000",
-          "postcode": "07150"
+          "phone": "+34910000000",
+          "postcode": "28013"
         },
         "status": "new",
         "tracking_url": "https://www.ecoparcel.eu/tracking/K7M2QX/",

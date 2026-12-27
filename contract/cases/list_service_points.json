@@ -1,0 +1,58 @@
+{
+  "arguments": [
+    "K7M2QX"
+  ],
+  "attempts": 1,
+  "operationId": "list_service_points",
+  "options": {},
+  "request": {
+    "method": "GET",
+    "path": "/api/v2/service-points",
+    "query": [
+      [
+        "order",
+        "K7M2QX"
+      ]
+    ]
+  },
+  "responses": [
+    {
+      "body": {
+        "consignee_points": [
+          {
+            "address": "Invalidenstr. 50",
+            "city": "Berlin",
+            "country": "DE",
+            "description": "08:00-20:00",
+            "distance_km": 0.4,
+            "id": "184223",
+            "latitude": 52.5273,
+            "longitude": 13.3724,
+            "name": "Locker Invalidenstr.",
+            "postcode": "10557",
+            "type": "locker"
+          }
+        ],
+        "shipper_points": [
+          {
+            "address": "Invalidenstr. 50",
+            "city": "Berlin",
+            "country": "DE",
+            "description": "08:00-20:00",
+            "distance_km": 0.4,
+            "id": "90211",
+            "latitude": 52.5273,
+            "longitude": 13.3724,
+            "name": "Parcel shop Ozas",
+            "postcode": "10557",
+            "type": "locker"
+          }
+        ]
+      },
+      "headers": {
+        "Request-Id": "req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90"
+      },
+      "status": 200
+    }
+  ]
+}

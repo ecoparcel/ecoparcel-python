@@ -1,0 +1,106 @@
+{
+  "arguments": [],
+  "attempts": 2,
+  "operationId": "list_orders",
+  "options": {
+    "created_from": "2027-01-01",
+    "created_to": "2027-01-31",
+    "is_paid": true,
+    "limit": 50,
+    "offset": 0,
+    "search": "Mustermann",
+    "source": "woocommerce",
+    "status": [
+      "in_transit"
+    ]
+  },
+  "request": {
+    "method": "GET",
+    "path": "/api/v2/orders",
+    "query": [
+      [
+        "search",
+        "Mustermann"
+      ],
+      [
+        "status",
+        "in_transit"
+      ],
+      [
+        "is_paid",
+        "true"
+      ],
+      [
+        "source",
+        "woocommerce"
+      ],
+      [
+        "created_from",
+        "2027-01-01"
+      ],
+      [
+        "created_to",
+        "2027-01-31"
+      ],
+      [
+        "limit",
+        "50"
+      ],
+      [
+        "offset",
+        "0"
+      ]
+    ]
+  },
+  "responses": [
+    {
+      "body": {
+        "error": {
+          "code": "rate_limited",
+          "details": {},
+          "errors": [],
+          "field": null,
+          "message": "Too many requests. Wait for the seconds in Retry-After.",
+          "request_id": "req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90"
+        }
+      },
+      "headers": {
+        "RateLimit-Limit": "120",
+        "RateLimit-Remaining": "0",
+        "RateLimit-Reset": "3",
+        "Request-Id": "req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90",
+        "Retry-After": "3"
+      },
+      "status": 429
+    },
+    {
+      "body": {
+        "count": 128,
+        "items": [
+          {
+            "collection_date": "2027-01-11",
+            "consignee_name": "Erika Mustermann",
+            "created_at": "2027-01-08T09:30:00Z",
+            "destination_country": "DE",
+            "id": "K7M2QX",
+            "is_paid": true,
+            "price": {
+              "currency": "EUR",
+              "net": "10.25",
+              "total": "12.40",
+              "vat": "2.15"
+            },
+            "reference": "1042",
+            "source": "api",
+            "status": "new",
+            "transportation_type": "door_to_door"
+          }
+        ]
+      },
+      "headers": {
+        "Request-Id": "req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90"
+      },
+      "status": 200
+    }
+  ]
+}

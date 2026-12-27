@@ -1,0 +1,36 @@
+{
+  "arguments": [],
+  "attempts": 1,
+  "operationId": "create_webhook",
+  "options": {},
+  "request": {
+    "body": {
+      "events": [
+        "order.paid",
+        "tracking.updated"
+      ],
+      "url": "https://shop.example.com/webhooks/ecoparcel"
+    },
+    "method": "POST",
+    "path": "/api/v2/webhooks",
+    "query": []
+  },
+  "responses": [
+    {
+      "body": {
+        "created_at": "2027-01-08T09:00:00Z",
+        "events": [
+          "order.paid",
+          "tracking.updated"
+        ],
+        "is_active": true,
+        "secret": "whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw",
+        "url": "https://shop.example.com/webhooks/ecoparcel"
+      },
+      "headers": {
+        "Request-Id": "req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90"
+      },
+      "status": 201
+    }
+  ]
+}

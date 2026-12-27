@@ -1,0 +1,26 @@
+{
+  "arguments": [
+    "https://shop.example.com/webhooks/ecoparcel"
+  ],
+  "attempts": 1,
+  "operationId": "delete_webhook",
+  "options": {},
+  "request": {
+    "method": "DELETE",
+    "path": "/api/v2/webhooks",
+    "query": [
+      [
+        "url",
+        "https://shop.example.com/webhooks/ecoparcel"
+      ]
+    ]
+  },
+  "responses": [
+    {
+      "headers": {
+        "Request-Id": "req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90"
+      },
+      "status": 204
+    }
+  ]
+}

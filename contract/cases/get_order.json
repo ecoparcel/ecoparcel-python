@@ -1,0 +1,97 @@
+{
+  "arguments": [
+    "K7M2QX"
+  ],
+  "attempts": 1,
+  "operationId": "get_order",
+  "options": {},
+  "request": {
+    "method": "GET",
+    "path": "/api/v2/orders/K7M2QX",
+    "query": []
+  },
+  "responses": [
+    {
+      "absent": {
+        "collection_dates": [],
+        "consignee_point": null,
+        "shipper_point": null,
+        "warnings": []
+      },
+      "body": {
+        "add_ons": [],
+        "cancel": {
+          "fee": {
+            "amount": "2.00",
+            "currency": "EUR"
+          },
+          "refund": {
+            "amount": "10.40",
+            "currency": "EUR"
+          }
+        },
+        "collection_date": "2027-01-11",
+        "consignee": {
+          "address": "Invalidenstr. 117",
+          "city": "Berlin",
+          "company": "Muster GmbH",
+          "contact_name": "Erika Mustermann",
+          "country": "DE",
+          "county": "Berlin",
+          "email": "erika@example.com",
+          "phone": "+4930000000",
+          "postcode": "10115"
+        },
+        "created_at": "2027-01-08T09:30:00Z",
+        "customs_status": "not_required",
+        "estimated_delivery_date": "2027-01-15",
+        "id": "K7M2QX",
+        "is_label_ready": true,
+        "is_paid": true,
+        "package_type": "parcel",
+        "parcels": [
+          {
+            "description": "Books",
+            "dropoff_code": "483920",
+            "height": 10,
+            "id": "K7M2QX01",
+            "length": 30,
+            "status": "new",
+            "value": {
+              "amount": "45.00",
+              "currency": "EUR"
+            },
+            "weight": 2,
+            "width": 20
+          }
+        ],
+        "price": {
+          "currency": "EUR",
+          "net": "10.25",
+          "total": "12.40",
+          "vat": "2.15"
+        },
+        "reference": "1042",
+        "shipper": {
+          "address": "Ozo g. 25",
+          "city": "Vilnius",
+          "company": "Example Shop",
+          "contact_name": "Jonas Jonaitis",
+          "country": "LT",
+          "county": null,
+          "email": "shop@example.com",
+          "phone": "+37060000000",
+          "postcode": "07150"
+        },
+        "status": "new",
+        "tracking_url": "https://www.ecoparcel.eu/tracking/K7M2QX/",
+        "transportation_type": "door_to_door",
+        "variant": "economy"
+      },
+      "headers": {
+        "Request-Id": "req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90"
+      },
+      "status": 200
+    }
+  ]
+}

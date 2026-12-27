@@ -1,0 +1,32 @@
+{
+  "arguments": [
+    "K7M2QX"
+  ],
+  "attempts": 1,
+  "error": "AuthenticationError",
+  "operationId": "get_order",
+  "options": {},
+  "request": {
+    "method": "GET",
+    "path": "/api/v2/orders/K7M2QX",
+    "query": []
+  },
+  "responses": [
+    {
+      "body": {
+        "error": {
+          "code": "unauthorized",
+          "details": {},
+          "errors": [],
+          "field": null,
+          "message": "Send a valid API key or access token as \"Authorization: Bearer <key>\".",
+          "request_id": "req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90"
+        }
+      },
+      "headers": {
+        "Request-Id": "req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90"
+      },
+      "status": 401
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "arguments": [
+    "K7M2QX"
+  ],
+  "attempts": 1,
+  "operationId": "get_label",
+  "options": {
+    "document": "label",
+    "format": "pdf",
+    "orders": [
+      "P3T9WD"
+    ],
+    "size": "A6"
+  },
+  "request": {
+    "method": "GET",
+    "path": "/api/v2/orders/K7M2QX/label",
+    "query": [
+      [
+        "format",
+        "pdf"
+      ],
+      [
+        "size",
+        "A6"
+      ],
+      [
+        "orders",
+        "P3T9WD"
+      ],
+      [
+        "document",
+        "label"
+      ]
+    ]
+  },
+  "responses": [
+    {
+      "file": "JVBERi0xLjcg//4AIGZpeHR1cmU=",
+      "headers": {
+        "Request-Id": "req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90"
+      },
+      "status": 200
+    }
+  ]
+}

@@ -1,0 +1,439 @@
+{
+  "cancel_order": {
+    "errors": [
+      "action_not_allowed",
+      "bad_request",
+      "browser_origin_refused",
+      "forbidden",
+      "idempotency_conflict",
+      "idempotency_in_progress",
+      "idempotency_outcome_unknown",
+      "insufficient_scope",
+      "internal_error",
+      "key_expired",
+      "key_revoked",
+      "not_found",
+      "payload_too_large",
+      "payment_in_progress",
+      "price_changed",
+      "rate_limited",
+      "support_unavailable",
+      "unauthorized",
+      "validation_error"
+    ],
+    "http_method": "POST",
+    "idempotency": "optional",
+    "paginated": false,
+    "path": "/api/v2/orders/{order}/cancel",
+    "public": false,
+    "read_only": false,
+    "request": "OrderCancel",
+    "responses": {
+      "200": "Cancellation"
+    },
+    "scope": "orders:write",
+    "tags": [
+      "Start"
+    ]
+  },
+  "create_order": {
+    "errors": [
+      "action_not_allowed",
+      "bad_request",
+      "browser_origin_refused",
+      "conflict",
+      "customs_not_applicable",
+      "customs_required",
+      "forbidden",
+      "idempotency_conflict",
+      "idempotency_in_progress",
+      "idempotency_outcome_unknown",
+      "insufficient_balance",
+      "insufficient_scope",
+      "internal_error",
+      "key_expired",
+      "key_revoked",
+      "payload_too_large",
+      "payment_failed",
+      "payment_in_progress",
+      "price_changed",
+      "rate_limited",
+      "route_not_served",
+      "unauthorized",
+      "validation_error"
+    ],
+    "http_method": "POST",
+    "idempotency": "optional",
+    "paginated": false,
+    "path": "/api/v2/orders",
+    "public": false,
+    "read_only": false,
+    "request": "OrderCreate",
+    "responses": {
+      "201": "OrderReceipt",
+      "202": "OrderReceipt"
+    },
+    "scope": "orders:write",
+    "tags": [
+      "Start"
+    ]
+  },
+  "create_webhook": {
+    "errors": [
+      "bad_request",
+      "browser_origin_refused",
+      "conflict",
+      "forbidden",
+      "insufficient_scope",
+      "internal_error",
+      "key_expired",
+      "key_revoked",
+      "payload_too_large",
+      "rate_limited",
+      "unauthorized",
+      "validation_error",
+      "webhook_limit"
+    ],
+    "http_method": "POST",
+    "idempotency": "none",
+    "paginated": false,
+    "path": "/api/v2/webhooks",
+    "public": false,
+    "read_only": false,
+    "request": "WebhookCreate",
+    "responses": {
+      "201": "WebhookWithSecret"
+    },
+    "scope": "webhooks:write",
+    "tags": [
+      "More"
+    ]
+  },
+  "delete_webhook": {
+    "errors": [
+      "browser_origin_refused",
+      "forbidden",
+      "insufficient_scope",
+      "internal_error",
+      "key_expired",
+      "key_revoked",
+      "not_found",
+      "rate_limited",
+      "unauthorized",
+      "validation_error"
+    ],
+    "http_method": "DELETE",
+    "idempotency": "none",
+    "paginated": false,
+    "path": "/api/v2/webhooks",
+    "public": false,
+    "read_only": false,
+    "request": null,
+    "responses": {
+      "204": null
+    },
+    "scope": "webhooks:write",
+    "tags": [
+      "More"
+    ]
+  },
+  "get_balance": {
+    "errors": [
+      "browser_origin_refused",
+      "forbidden",
+      "insufficient_scope",
+      "internal_error",
+      "key_expired",
+      "key_revoked",
+      "rate_limited",
+      "unauthorized",
+      "validation_error"
+    ],
+    "http_method": "GET",
+    "idempotency": "none",
+    "paginated": false,
+    "path": "/api/v2/balance",
+    "public": false,
+    "read_only": true,
+    "request": null,
+    "responses": {
+      "200": "Balance"
+    },
+    "scope": "account:read",
+    "tags": [
+      "More"
+    ]
+  },
+  "get_label": {
+    "errors": [
+      "action_not_allowed",
+      "browser_origin_refused",
+      "customs_not_applicable",
+      "document_not_ready",
+      "forbidden",
+      "insufficient_scope",
+      "internal_error",
+      "key_expired",
+      "key_revoked",
+      "not_found",
+      "rate_limited",
+      "unauthorized",
+      "validation_error"
+    ],
+    "http_method": "GET",
+    "idempotency": "none",
+    "paginated": false,
+    "path": "/api/v2/orders/{order}/label",
+    "public": false,
+    "read_only": true,
+    "request": null,
+    "responses": {
+      "200": "file"
+    },
+    "scope": "orders:read",
+    "tags": [
+      "Start"
+    ]
+  },
+  "get_order": {
+    "errors": [
+      "browser_origin_refused",
+      "forbidden",
+      "insufficient_scope",
+      "internal_error",
+      "key_expired",
+      "key_revoked",
+      "not_found",
+      "rate_limited",
+      "unauthorized",
+      "validation_error"
+    ],
+    "http_method": "GET",
+    "idempotency": "none",
+    "paginated": false,
+    "path": "/api/v2/orders/{order}",
+    "public": false,
+    "read_only": true,
+    "request": null,
+    "responses": {
+      "200": "Order"
+    },
+    "scope": "orders:read",
+    "tags": [
+      "Start"
+    ]
+  },
+  "get_quote": {
+    "errors": [
+      "bad_request",
+      "browser_origin_refused",
+      "insufficient_scope",
+      "internal_error",
+      "key_expired",
+      "key_revoked",
+      "payload_too_large",
+      "rate_limited",
+      "route_not_served",
+      "unauthorized",
+      "validation_error"
+    ],
+    "http_method": "POST",
+    "idempotency": "none",
+    "paginated": false,
+    "path": "/api/v2/quotes",
+    "public": true,
+    "read_only": true,
+    "request": "QuoteCreate",
+    "responses": {
+      "200": "Quote"
+    },
+    "scope": "quotes:read",
+    "tags": [
+      "Start"
+    ]
+  },
+  "get_tracking": {
+    "errors": [
+      "browser_origin_refused",
+      "insufficient_scope",
+      "internal_error",
+      "key_expired",
+      "key_revoked",
+      "not_found",
+      "rate_limited",
+      "too_many_invalid_lookups",
+      "unauthorized",
+      "validation_error"
+    ],
+    "http_method": "GET",
+    "idempotency": "none",
+    "paginated": false,
+    "path": "/api/v2/tracking/{code}",
+    "public": true,
+    "read_only": true,
+    "request": null,
+    "responses": {
+      "200": "Tracking"
+    },
+    "scope": "orders:read",
+    "tags": [
+      "Start"
+    ]
+  },
+  "list_orders": {
+    "errors": [
+      "browser_origin_refused",
+      "forbidden",
+      "insufficient_scope",
+      "internal_error",
+      "key_expired",
+      "key_revoked",
+      "rate_limited",
+      "unauthorized",
+      "validation_error"
+    ],
+    "http_method": "GET",
+    "idempotency": "none",
+    "paginated": true,
+    "path": "/api/v2/orders",
+    "public": false,
+    "read_only": true,
+    "request": null,
+    "responses": {
+      "200": "PagedOrderSummary"
+    },
+    "scope": "orders:read",
+    "tags": [
+      "Start"
+    ]
+  },
+  "list_service_points": {
+    "errors": [
+      "browser_origin_refused",
+      "forbidden",
+      "insufficient_scope",
+      "internal_error",
+      "key_expired",
+      "key_revoked",
+      "not_found",
+      "rate_limited",
+      "unauthorized",
+      "validation_error"
+    ],
+    "http_method": "GET",
+    "idempotency": "none",
+    "paginated": false,
+    "path": "/api/v2/service-points",
+    "public": false,
+    "read_only": true,
+    "request": null,
+    "responses": {
+      "200": "ServicePoints"
+    },
+    "scope": "orders:read",
+    "tags": [
+      "Start"
+    ]
+  },
+  "list_webhooks": {
+    "errors": [
+      "browser_origin_refused",
+      "forbidden",
+      "insufficient_scope",
+      "internal_error",
+      "key_expired",
+      "key_revoked",
+      "rate_limited",
+      "unauthorized",
+      "validation_error"
+    ],
+    "http_method": "GET",
+    "idempotency": "none",
+    "paginated": false,
+    "path": "/api/v2/webhooks",
+    "public": false,
+    "read_only": true,
+    "request": null,
+    "responses": {
+      "200": "WebhookList"
+    },
+    "scope": "webhooks:write",
+    "tags": [
+      "More"
+    ]
+  },
+  "pay_order": {
+    "errors": [
+      "action_not_allowed",
+      "bad_request",
+      "browser_origin_refused",
+      "customs_required",
+      "forbidden",
+      "idempotency_conflict",
+      "idempotency_in_progress",
+      "idempotency_outcome_unknown",
+      "insufficient_balance",
+      "insufficient_scope",
+      "internal_error",
+      "key_expired",
+      "key_revoked",
+      "not_found",
+      "payload_too_large",
+      "payment_failed",
+      "payment_in_progress",
+      "price_changed",
+      "rate_limited",
+      "unauthorized",
+      "validation_error"
+    ],
+    "http_method": "POST",
+    "idempotency": "optional",
+    "paginated": false,
+    "path": "/api/v2/orders/{order}/pay",
+    "public": false,
+    "read_only": false,
+    "request": "OrderPay",
+    "responses": {
+      "200": "OrderReceipt",
+      "202": "OrderReceipt"
+    },
+    "scope": "payments:write",
+    "tags": [
+      "More"
+    ]
+  },
+  "update_order": {
+    "errors": [
+      "action_not_allowed",
+      "bad_request",
+      "browser_origin_refused",
+      "customs_not_applicable",
+      "forbidden",
+      "insufficient_scope",
+      "internal_error",
+      "key_expired",
+      "key_revoked",
+      "not_found",
+      "payload_too_large",
+      "payment_in_progress",
+      "rate_limited",
+      "route_not_served",
+      "unauthorized",
+      "validation_error"
+    ],
+    "http_method": "PUT",
+    "idempotency": "none",
+    "paginated": false,
+    "path": "/api/v2/orders/{order}",
+    "public": false,
+    "read_only": false,
+    "request": "OrderUpdate",
+    "responses": {
+      "200": "Order"
+    },
+    "scope": "orders:write",
+    "tags": [
+      "More"
+    ]
+  }
+}

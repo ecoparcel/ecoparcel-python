@@ -1,0 +1,41 @@
+{
+  "arguments": [
+    "K7M2QX"
+  ],
+  "attempts": 1,
+  "error": "IdempotencyError",
+  "operationId": "pay_order",
+  "options": {},
+  "request": {
+    "body": {
+      "consignee_point": "184223",
+      "expected_total": "12.40",
+      "label_format": "pdf",
+      "label_size": "A6",
+      "shipper_point": "90211",
+      "wait_for_label": true
+    },
+    "idempotencyKey": "fixture-key-1",
+    "method": "POST",
+    "path": "/api/v2/orders/K7M2QX/pay",
+    "query": []
+  },
+  "responses": [
+    {
+      "body": {
+        "error": {
+          "code": "idempotency_conflict",
+          "details": {},
+          "errors": [],
+          "field": null,
+          "message": "This Idempotency-Key was already used for a different request.",
+          "request_id": "req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90"
+        }
+      },
+      "headers": {
+        "Request-Id": "req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90"
+      },
+      "status": 409
+    }
+  ]
+}

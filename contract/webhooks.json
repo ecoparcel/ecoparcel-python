@@ -1,0 +1,273 @@
+{
+  "now": 1799400000,
+  "secret": "whsec_Zml4dHVyZS1zZWNyZXQtb2YtMjQtYnl0",
+  "vectors": [
+    {
+      "absent": {
+        "collection_dates": [],
+        "consignee_point": null,
+        "shipper_point": null,
+        "warnings": []
+      },
+      "body": "{\"data\": {\"add_ons\": [], \"cancel\": {\"fee\": {\"amount\": \"2.00\", \"currency\": \"EUR\"}, \"refund\": {\"amount\": \"10.40\", \"currency\": \"EUR\"}}, \"collection_date\": \"2027-01-11\", \"consignee\": {\"address\": \"Invalidenstr. 117\", \"city\": \"Berlin\", \"company\": \"Muster GmbH\", \"contact_name\": \"Erika Mustermann\", \"country\": \"DE\", \"county\": \"Berlin\", \"email\": \"erika@example.com\", \"phone\": \"+4930000000\", \"postcode\": \"10115\"}, \"created_at\": \"2027-01-08T09:30:00Z\", \"customs_status\": \"not_required\", \"estimated_delivery_date\": \"2027-01-15\", \"id\": \"K7M2QX\", \"is_label_ready\": true, \"is_paid\": true, \"package_type\": \"parcel\", \"parcels\": [{\"description\": \"Books\", \"dropoff_code\": \"483920\", \"height\": 10, \"id\": \"K7M2QX01\", \"length\": 30, \"status\": \"new\", \"value\": {\"amount\": \"45.00\", \"currency\": \"EUR\"}, \"weight\": 2, \"width\": 20}], \"price\": {\"currency\": \"EUR\", \"net\": \"10.25\", \"total\": \"12.40\", \"vat\": \"2.15\"}, \"reference\": \"1042\", \"shipper\": {\"address\": \"Ozo g. 25\", \"city\": \"Vilnius\", \"company\": \"Example Shop\", \"contact_name\": \"Jonas Jonaitis\", \"country\": \"LT\", \"county\": null, \"email\": \"shop@example.com\", \"phone\": \"+37060000000\", \"postcode\": \"07150\"}, \"status\": \"new\", \"tracking_url\": \"https://www.ecoparcel.eu/tracking/K7M2QX/\", \"transportation_type\": \"door_to_door\", \"variant\": \"economy\"}, \"timestamp\": \"2027-01-08T09:31:00Z\", \"type\": \"label.ready\"}",
+      "headers": {
+        "webhook-id": "evt_7c211433f0",
+        "webhook-signature": "v1,2FCpIs2GutpCcNaseCCcYuq4RGzsXLAbtTZF8tjzOFE=",
+        "webhook-timestamp": "1799400000"
+      },
+      "name": "label.ready",
+      "valid": true
+    },
+    {
+      "absent": {
+        "collection_dates": [],
+        "consignee_point": null,
+        "shipper_point": null,
+        "warnings": []
+      },
+      "body": "{\"data\": {\"add_ons\": [], \"cancel\": {\"fee\": {\"amount\": \"2.00\", \"currency\": \"EUR\"}, \"refund\": {\"amount\": \"10.40\", \"currency\": \"EUR\"}}, \"collection_date\": \"2027-01-11\", \"consignee\": {\"address\": \"Invalidenstr. 117\", \"city\": \"Berlin\", \"company\": \"Muster GmbH\", \"contact_name\": \"Erika Mustermann\", \"country\": \"DE\", \"county\": \"Berlin\", \"email\": \"erika@example.com\", \"phone\": \"+4930000000\", \"postcode\": \"10115\"}, \"created_at\": \"2027-01-08T09:30:00Z\", \"customs_status\": \"not_required\", \"estimated_delivery_date\": \"2027-01-15\", \"id\": \"K7M2QX\", \"is_label_ready\": true, \"is_paid\": true, \"package_type\": \"parcel\", \"parcels\": [{\"description\": \"Books\", \"dropoff_code\": \"483920\", \"height\": 10, \"id\": \"K7M2QX01\", \"length\": 30, \"status\": \"new\", \"value\": {\"amount\": \"45.00\", \"currency\": \"EUR\"}, \"weight\": 2, \"width\": 20}], \"price\": {\"currency\": \"EUR\", \"net\": \"10.25\", \"total\": \"12.40\", \"vat\": \"2.15\"}, \"reference\": \"1042\", \"shipper\": {\"address\": \"Ozo g. 25\", \"city\": \"Vilnius\", \"company\": \"Example Shop\", \"contact_name\": \"Jonas Jonaitis\", \"country\": \"LT\", \"county\": null, \"email\": \"shop@example.com\", \"phone\": \"+37060000000\", \"postcode\": \"07150\"}, \"status\": \"new\", \"tracking_url\": \"https://www.ecoparcel.eu/tracking/K7M2QX/\", \"transportation_type\": \"door_to_door\", \"variant\": \"economy\"}, \"timestamp\": \"2027-01-08T09:31:00Z\", \"type\": \"order.booked\"}",
+      "headers": {
+        "webhook-id": "evt_7c211433f0",
+        "webhook-signature": "v1,FXaIPhQP8wQ3Uk6BCkkEORtrqRMkyNkaiOnWnKixEic=",
+        "webhook-timestamp": "1799400000"
+      },
+      "name": "order.booked",
+      "valid": true
+    },
+    {
+      "absent": {
+        "collection_dates": [],
+        "consignee_point": null,
+        "shipper_point": null,
+        "warnings": []
+      },
+      "body": "{\"data\": {\"add_ons\": [], \"cancel\": {\"fee\": {\"amount\": \"2.00\", \"currency\": \"EUR\"}, \"refund\": {\"amount\": \"10.40\", \"currency\": \"EUR\"}}, \"collection_date\": \"2027-01-11\", \"consignee\": {\"address\": \"Invalidenstr. 117\", \"city\": \"Berlin\", \"company\": \"Muster GmbH\", \"contact_name\": \"Erika Mustermann\", \"country\": \"DE\", \"county\": \"Berlin\", \"email\": \"erika@example.com\", \"phone\": \"+4930000000\", \"postcode\": \"10115\"}, \"created_at\": \"2027-01-08T09:30:00Z\", \"customs_status\": \"not_required\", \"estimated_delivery_date\": \"2027-01-15\", \"id\": \"K7M2QX\", \"is_label_ready\": true, \"is_paid\": true, \"package_type\": \"parcel\", \"parcels\": [{\"description\": \"Books\", \"dropoff_code\": \"483920\", \"height\": 10, \"id\": \"K7M2QX01\", \"length\": 30, \"status\": \"new\", \"value\": {\"amount\": \"45.00\", \"currency\": \"EUR\"}, \"weight\": 2, \"width\": 20}], \"price\": {\"currency\": \"EUR\", \"net\": \"10.25\", \"total\": \"12.40\", \"vat\": \"2.15\"}, \"reference\": \"1042\", \"shipper\": {\"address\": \"Ozo g. 25\", \"city\": \"Vilnius\", \"company\": \"Example Shop\", \"contact_name\": \"Jonas Jonaitis\", \"country\": \"LT\", \"county\": null, \"email\": \"shop@example.com\", \"phone\": \"+37060000000\", \"postcode\": \"07150\"}, \"status\": \"new\", \"tracking_url\": \"https://www.ecoparcel.eu/tracking/K7M2QX/\", \"transportation_type\": \"door_to_door\", \"variant\": \"economy\"}, \"timestamp\": \"2027-01-08T09:31:00Z\", \"type\": \"order.cancelled\"}",
+      "headers": {
+        "webhook-id": "evt_7c211433f0",
+        "webhook-signature": "v1,01yL0wBpYwmja/HzWuacYlLkH9YPR+fBO/+k2takeBg=",
+        "webhook-timestamp": "1799400000"
+      },
+      "name": "order.cancelled",
+      "valid": true
+    },
+    {
+      "body": "{\"data\": {\"collection_date\": \"2027-01-11\", \"destination_country\": \"DE\", \"estimated_delivery_date\": \"2027-01-15\", \"order_id\": \"K7M2QX\", \"origin_country\": \"LT\", \"parcels\": [{\"events\": [{\"city\": \"Kaunas\", \"code\": \"0301\", \"comment\": \"Hub Kaunas\", \"country\": \"LT\", \"description\": \"Parcel arrived at the sorting centre\", \"occurred_at\": \"2027-01-12T06:14:00Z\", \"status\": \"in_transit\"}], \"parcel_id\": \"K7M2QX01\", \"status\": \"in_transit\"}], \"status\": \"in_transit\"}, \"timestamp\": \"2027-01-08T09:31:00Z\", \"type\": \"order.delivered\"}",
+      "headers": {
+        "webhook-id": "evt_7c211433f0",
+        "webhook-signature": "v1,wkufS1OpKlyohBY03eKasEnhlybNykRFhSpCEOjj9OE=",
+        "webhook-timestamp": "1799400000"
+      },
+      "name": "order.delivered",
+      "valid": true
+    },
+    {
+      "absent": {
+        "collection_dates": [],
+        "consignee_point": null,
+        "shipper_point": null,
+        "warnings": []
+      },
+      "body": "{\"data\": {\"add_ons\": [], \"cancel\": {\"fee\": {\"amount\": \"2.00\", \"currency\": \"EUR\"}, \"refund\": {\"amount\": \"10.40\", \"currency\": \"EUR\"}}, \"collection_date\": \"2027-01-11\", \"consignee\": {\"address\": \"Invalidenstr. 117\", \"city\": \"Berlin\", \"company\": \"Muster GmbH\", \"contact_name\": \"Erika Mustermann\", \"country\": \"DE\", \"county\": \"Berlin\", \"email\": \"erika@example.com\", \"phone\": \"+4930000000\", \"postcode\": \"10115\"}, \"created_at\": \"2027-01-08T09:30:00Z\", \"customs_status\": \"not_required\", \"estimated_delivery_date\": \"2027-01-15\", \"id\": \"K7M2QX\", \"is_label_ready\": true, \"is_paid\": true, \"package_type\": \"parcel\", \"parcels\": [{\"description\": \"Books\", \"dropoff_code\": \"483920\", \"height\": 10, \"id\": \"K7M2QX01\", \"length\": 30, \"status\": \"new\", \"value\": {\"amount\": \"45.00\", \"currency\": \"EUR\"}, \"weight\": 2, \"width\": 20}], \"price\": {\"currency\": \"EUR\", \"net\": \"10.25\", \"total\": \"12.40\", \"vat\": \"2.15\"}, \"reference\": \"1042\", \"shipper\": {\"address\": \"Ozo g. 25\", \"city\": \"Vilnius\", \"company\": \"Example Shop\", \"contact_name\": \"Jonas Jonaitis\", \"country\": \"LT\", \"county\": null, \"email\": \"shop@example.com\", \"phone\": \"+37060000000\", \"postcode\": \"07150\"}, \"status\": \"new\", \"tracking_url\": \"https://www.ecoparcel.eu/tracking/K7M2QX/\", \"transportation_type\": \"door_to_door\", \"variant\": \"economy\"}, \"timestamp\": \"2027-01-08T09:31:00Z\", \"type\": \"order.paid\"}",
+      "headers": {
+        "webhook-id": "evt_7c211433f0",
+        "webhook-signature": "v1,ddiTXRiZ7IGC9gLVgbiwjnX7YZBn3WY+L0eNkW7gtz0=",
+        "webhook-timestamp": "1799400000"
+      },
+      "name": "order.paid",
+      "valid": true
+    },
+    {
+      "body": "{\"data\": {\"fee\": {\"amount\": \"12.40\", \"currency\": \"EUR\"}, \"order_id\": \"K7M2QX\", \"parcel_id\": \"K7M2QX01\", \"refund\": {\"amount\": \"12.40\", \"currency\": \"EUR\"}}, \"timestamp\": \"2027-01-08T09:31:00Z\", \"type\": \"order.refunded\"}",
+      "headers": {
+        "webhook-id": "evt_7c211433f0",
+        "webhook-signature": "v1,jwTF83EBLfpNwMFsXtf9BUA90pV7sKeajlpqCoHkn+s=",
+        "webhook-timestamp": "1799400000"
+      },
+      "name": "order.refunded",
+      "valid": true
+    },
+    {
+      "body": "{\"data\": {\"audited_weight\": 7.2, \"declared_weight\": 4.5, \"order_id\": \"K7M2QX\", \"total\": {\"amount\": \"12.40\", \"currency\": \"EUR\"}}, \"timestamp\": \"2027-01-08T09:31:00Z\", \"type\": \"surcharge.added\"}",
+      "headers": {
+        "webhook-id": "evt_7c211433f0",
+        "webhook-signature": "v1,oLAujGcOFkT7JzmzBOtDma3NVlO67qjCxdBTYgMuL1s=",
+        "webhook-timestamp": "1799400000"
+      },
+      "name": "surcharge.added",
+      "valid": true
+    },
+    {
+      "body": "{\"data\": {\"collection_date\": \"2027-01-11\", \"destination_country\": \"DE\", \"estimated_delivery_date\": \"2027-01-15\", \"order_id\": \"K7M2QX\", \"origin_country\": \"LT\", \"parcels\": [{\"events\": [{\"city\": \"Kaunas\", \"code\": \"0301\", \"comment\": \"Hub Kaunas\", \"country\": \"LT\", \"description\": \"Parcel arrived at the sorting centre\", \"occurred_at\": \"2027-01-12T06:14:00Z\", \"status\": \"in_transit\"}], \"parcel_id\": \"K7M2QX01\", \"status\": \"in_transit\"}], \"status\": \"in_transit\"}, \"timestamp\": \"2027-01-08T09:31:00Z\", \"type\": \"tracking.updated\"}",
+      "headers": {
+        "webhook-id": "evt_7c211433f0",
+        "webhook-signature": "v1,C36NLWz195ZUWd0ohDDGWmj6hrTldhwvtSbQLpNvNgY=",
+        "webhook-timestamp": "1799400000"
+      },
+      "name": "tracking.updated",
+      "valid": true
+    },
+    {
+      "absent": {
+        "collection_dates": [],
+        "consignee_point": null,
+        "shipper_point": null,
+        "warnings": []
+      },
+      "body": "{\"data\": {\"add_ons\": [], \"cancel\": {\"fee\": {\"amount\": \"2.00\", \"currency\": \"EUR\"}, \"refund\": {\"amount\": \"10.40\", \"currency\": \"EUR\"}}, \"collection_date\": \"2027-01-11\", \"consignee\": {\"address\": \"Invalidenstr. 117\", \"city\": \"Berlin\", \"company\": \"Muster GmbH\", \"contact_name\": \"Erika Mustermann\", \"country\": \"DE\", \"county\": \"Berlin\", \"email\": \"erika@example.com\", \"phone\": \"+4930000000\", \"postcode\": \"10115\"}, \"created_at\": \"2027-01-08T09:30:00Z\", \"customs_status\": \"not_required\", \"estimated_delivery_date\": \"2027-01-15\", \"id\": \"K7M2QX\", \"is_label_ready\": true, \"is_paid\": true, \"package_type\": \"parcel\", \"parcels\": [{\"description\": \"Books\", \"dropoff_code\": \"483920\", \"height\": 10, \"id\": \"K7M2QX01\", \"length\": 30, \"status\": \"new\", \"value\": {\"amount\": \"45.00\", \"currency\": \"EUR\"}, \"weight\": 2, \"width\": 20}], \"price\": {\"currency\": \"EUR\", \"net\": \"10.25\", \"total\": \"12.40\", \"vat\": \"2.15\"}, \"reference\": \"1042\", \"shipper\": {\"address\": \"Ozo g. 25\", \"city\": \"Vilnius\", \"company\": \"Example Shop\", \"contact_name\": \"Jonas Jonaitis\", \"country\": \"LT\", \"county\": null, \"email\": \"shop@example.com\", \"phone\": \"+37060000000\", \"postcode\": \"07150\"}, \"status\": \"new\", \"tracking_url\": \"https://www.ecoparcel.eu/tracking/K7M2QX/\", \"transportation_type\": \"door_to_door\", \"variant\": \"economy\"}, \"timestamp\": \"2027-01-08T09:31:00Z\", \"type\": \"label.ready\"}",
+      "headers": {
+        "webhook-id": "evt_7c211433f0",
+        "webhook-signature": "v1,iEwXue/XiGxrH/r4D9rkRv12nNgJDMA9a42Qe1MmPuE= v1,2FCpIs2GutpCcNaseCCcYuq4RGzsXLAbtTZF8tjzOFE=",
+        "webhook-timestamp": "1799400000"
+      },
+      "name": "second signature matches",
+      "valid": true
+    },
+    {
+      "body": "{\"type\": \"order.future\", \"data\": {\"id\": 1}}",
+      "headers": {
+        "webhook-id": "evt_7c211433f0",
+        "webhook-signature": "v1,ojXCNRPWCTB8iVAMPBONi6rBeSk/kz+aRBnpR+d0t18=",
+        "webhook-timestamp": "1799400000"
+      },
+      "name": "unknown event type",
+      "valid": true
+    },
+    {
+      "absent": {
+        "collection_dates": [],
+        "consignee_point": null,
+        "shipper_point": null,
+        "warnings": []
+      },
+      "body": "{\"data\": {\"add_ons\": [], \"cancel\": {\"fee\": {\"amount\": \"2.00\", \"currency\": \"EUR\"}, \"refund\": {\"amount\": \"10.40\", \"currency\": \"EUR\"}}, \"collection_date\": \"2027-01-11\", \"consignee\": {\"address\": \"Invalidenstr. 117\", \"city\": \"Berlin\", \"company\": \"Muster GmbH\", \"contact_name\": \"Erika Mustermann\", \"country\": \"DE\", \"county\": \"Berlin\", \"email\": \"erika@example.com\", \"phone\": \"+4930000000\", \"postcode\": \"10115\"}, \"created_at\": \"2027-01-08T09:30:00Z\", \"customs_status\": \"not_required\", \"estimated_delivery_date\": \"2027-01-15\", \"id\": \"K7M2QX\", \"is_label_ready\": true, \"is_paid\": true, \"package_type\": \"parcel\", \"parcels\": [{\"description\": \"Books\", \"dropoff_code\": \"483920\", \"height\": 10, \"id\": \"K7M2QX01\", \"length\": 30, \"status\": \"new\", \"value\": {\"amount\": \"45.00\", \"currency\": \"EUR\"}, \"weight\": 2, \"width\": 20}], \"price\": {\"currency\": \"EUR\", \"net\": \"10.25\", \"total\": \"12.40\", \"vat\": \"2.15\"}, \"reference\": \"1042\", \"shipper\": {\"address\": \"Ozo g. 25\", \"city\": \"Vilnius\", \"company\": \"Example Shop\", \"contact_name\": \"Jonas Jonaitis\", \"country\": \"LT\", \"county\": null, \"email\": \"shop@example.com\", \"phone\": \"+37060000000\", \"postcode\": \"07150\"}, \"status\": \"new\", \"tracking_url\": \"https://www.ecoparcel.eu/tracking/K7M2QX/\", \"transportation_type\": \"door_to_door\", \"variant\": \"economy\"}, \"timestamp\": \"2027-01-08T09:31:00Z\", \"type\": \"label.ready\"}",
+      "headers": {
+        "webhook-id": "evt_7c211433f0",
+        "webhook-signature": "v1,qQpv3N5xtTKbHv5kMl7uyEGBBwoZyxBhqPEHFt+VgvU=",
+        "webhook-timestamp": "1799399700"
+      },
+      "name": "oldest accepted timestamp",
+      "valid": true
+    },
+    {
+      "absent": {
+        "collection_dates": [],
+        "consignee_point": null,
+        "shipper_point": null,
+        "warnings": []
+      },
+      "body": "{\"data\": {\"add_ons\": [], \"cancel\": {\"fee\": {\"amount\": \"2.00\", \"currency\": \"EUR\"}, \"refund\": {\"amount\": \"10.40\", \"currency\": \"EUR\"}}, \"collection_date\": \"2027-01-11\", \"consignee\": {\"address\": \"Invalidenstr. 117\", \"city\": \"Berlin\", \"company\": \"Muster GmbH\", \"contact_name\": \"Erika Mustermann\", \"country\": \"DE\", \"county\": \"Berlin\", \"email\": \"erika@example.com\", \"phone\": \"+4930000000\", \"postcode\": \"10115\"}, \"created_at\": \"2027-01-08T09:30:00Z\", \"customs_status\": \"not_required\", \"estimated_delivery_date\": \"2027-01-15\", \"id\": \"K7M2QX\", \"is_label_ready\": true, \"is_paid\": true, \"package_type\": \"parcel\", \"parcels\": [{\"description\": \"Books\", \"dropoff_code\": \"483920\", \"height\": 10, \"id\": \"K7M2QX01\", \"length\": 30, \"status\": \"new\", \"value\": {\"amount\": \"45.00\", \"currency\": \"EUR\"}, \"weight\": 2, \"width\": 20}], \"price\": {\"currency\": \"EUR\", \"net\": \"10.25\", \"total\": \"12.40\", \"vat\": \"2.15\"}, \"reference\": \"1042\", \"shipper\": {\"address\": \"Ozo g. 25\", \"city\": \"Vilnius\", \"company\": \"Example Shop\", \"contact_name\": \"Jonas Jonaitis\", \"country\": \"LT\", \"county\": null, \"email\": \"shop@example.com\", \"phone\": \"+37060000000\", \"postcode\": \"07150\"}, \"status\": \"new\", \"tracking_url\": \"https://www.ecoparcel.eu/tracking/K7M2QX/\", \"transportation_type\": \"door_to_door\", \"variant\": \"economy\"}, \"timestamp\": \"2027-01-08T09:31:00Z\", \"type\": \"label.ready\"}",
+      "headers": {
+        "webhook-id": "evt_7c211433f0",
+        "webhook-signature": "v1,aQSqXYqytzuX4wWFmhYU8OkKFIa6hp8/ShWpuUdzX/E=",
+        "webhook-timestamp": "1799399699"
+      },
+      "name": "stale timestamp",
+      "valid": false
+    },
+    {
+      "absent": {
+        "collection_dates": [],
+        "consignee_point": null,
+        "shipper_point": null,
+        "warnings": []
+      },
+      "body": "{\"data\": {\"add_ons\": [], \"cancel\": {\"fee\": {\"amount\": \"2.00\", \"currency\": \"EUR\"}, \"refund\": {\"amount\": \"10.40\", \"currency\": \"EUR\"}}, \"collection_date\": \"2027-01-11\", \"consignee\": {\"address\": \"Invalidenstr. 117\", \"city\": \"Berlin\", \"company\": \"Muster GmbH\", \"contact_name\": \"Erika Mustermann\", \"country\": \"DE\", \"county\": \"Berlin\", \"email\": \"erika@example.com\", \"phone\": \"+4930000000\", \"postcode\": \"10115\"}, \"created_at\": \"2027-01-08T09:30:00Z\", \"customs_status\": \"not_required\", \"estimated_delivery_date\": \"2027-01-15\", \"id\": \"K7M2QX\", \"is_label_ready\": true, \"is_paid\": true, \"package_type\": \"parcel\", \"parcels\": [{\"description\": \"Books\", \"dropoff_code\": \"483920\", \"height\": 10, \"id\": \"K7M2QX01\", \"length\": 30, \"status\": \"new\", \"value\": {\"amount\": \"45.00\", \"currency\": \"EUR\"}, \"weight\": 2, \"width\": 20}], \"price\": {\"currency\": \"EUR\", \"net\": \"10.25\", \"total\": \"12.40\", \"vat\": \"2.15\"}, \"reference\": \"1042\", \"shipper\": {\"address\": \"Ozo g. 25\", \"city\": \"Vilnius\", \"company\": \"Example Shop\", \"contact_name\": \"Jonas Jonaitis\", \"country\": \"LT\", \"county\": null, \"email\": \"shop@example.com\", \"phone\": \"+37060000000\", \"postcode\": \"07150\"}, \"status\": \"new\", \"tracking_url\": \"https://www.ecoparcel.eu/tracking/K7M2QX/\", \"transportation_type\": \"door_to_door\", \"variant\": \"economy\"}, \"timestamp\": \"2027-01-08T09:31:00Z\", \"type\": \"label.ready\"}",
+      "headers": {
+        "webhook-id": "evt_7c211433f0",
+        "webhook-signature": "v1,wrXx3Ku/PvnHPo3wzVnCkEqUio/VhCcYH0wTfBs8vok=",
+        "webhook-timestamp": "1799400301"
+      },
+      "name": "timestamp from the future",
+      "valid": false
+    },
+    {
+      "absent": {
+        "collection_dates": [],
+        "consignee_point": null,
+        "shipper_point": null,
+        "warnings": []
+      },
+      "body": "{\"data\": {\"add_ons\": [], \"cancel\": {\"fee\": {\"amount\": \"2.00\", \"currency\": \"EUR\"}, \"refund\": {\"amount\": \"10.40\", \"currency\": \"EUR\"}}, \"collection_date\": \"2027-01-11\", \"consignee\": {\"address\": \"Invalidenstr. 117\", \"city\": \"Berlin\", \"company\": \"Muster GmbH\", \"contact_name\": \"Erika Mustermann\", \"country\": \"DE\", \"county\": \"Berlin\", \"email\": \"erika@example.com\", \"phone\": \"+4930000000\", \"postcode\": \"10115\"}, \"created_at\": \"2027-01-08T09:30:00Z\", \"customs_status\": \"not_required\", \"estimated_delivery_date\": \"2027-01-15\", \"id\": \"K7M2QX\", \"is_label_ready\": true, \"is_paid\": true, \"package_type\": \"parcel\", \"parcels\": [{\"description\": \"Books\", \"dropoff_code\": \"483920\", \"height\": 10, \"id\": \"K7M2QX01\", \"length\": 30, \"status\": \"new\", \"value\": {\"amount\": \"45.00\", \"currency\": \"EUR\"}, \"weight\": 2, \"width\": 20}], \"price\": {\"currency\": \"EUR\", \"net\": \"10.25\", \"total\": \"12.40\", \"vat\": \"2.15\"}, \"reference\": \"1042\", \"shipper\": {\"address\": \"Ozo g. 25\", \"city\": \"Vilnius\", \"company\": \"Example Shop\", \"contact_name\": \"Jonas Jonaitis\", \"country\": \"LT\", \"county\": null, \"email\": \"shop@example.com\", \"phone\": \"+37060000000\", \"postcode\": \"07150\"}, \"status\": \"new\", \"tracking_url\": \"https://www.ecoparcel.eu/tracking/K7M2QX/\", \"transportation_type\": \"door_to_door\", \"variant\": \"economy\"}, \"timestamp\": \"2027-01-08T09:31:00Z\", \"type\": \"label.ready\"}",
+      "headers": {
+        "webhook-id": "evt_7c211433f0",
+        "webhook-signature": "v1,2FCpIs2GutpCcNaseCCcYuq4RGzsXLAbtTZF8tjzOFE=",
+        "webhook-timestamp": "1e9"
+      },
+      "name": "timestamp is not a number",
+      "valid": false
+    },
+    {
+      "absent": {
+        "collection_dates": [],
+        "consignee_point": null,
+        "shipper_point": null,
+        "warnings": []
+      },
+      "body": "{\"data\": {\"add_ons\": [], \"cancel\": {\"fee\": {\"amount\": \"2.00\", \"currency\": \"EUR\"}, \"refund\": {\"amount\": \"10.40\", \"currency\": \"EUR\"}}, \"collection_date\": \"2027-01-11\", \"consignee\": {\"address\": \"Invalidenstr. 117\", \"city\": \"Berlin\", \"company\": \"Muster GmbH\", \"contact_name\": \"Erika Mustermann\", \"country\": \"DE\", \"county\": \"Berlin\", \"email\": \"erika@example.com\", \"phone\": \"+4930000000\", \"postcode\": \"10115\"}, \"created_at\": \"2027-01-08T09:30:00Z\", \"customs_status\": \"not_required\", \"estimated_delivery_date\": \"2027-01-15\", \"id\": \"K7M2QX\", \"is_label_ready\": true, \"is_paid\": true, \"package_type\": \"parcel\", \"parcels\": [{\"description\": \"Books\", \"dropoff_code\": \"483920\", \"height\": 10, \"id\": \"K7M2QX01\", \"length\": 30, \"status\": \"new\", \"value\": {\"amount\": \"45.00\", \"currency\": \"EUR\"}, \"weight\": 2, \"width\": 20}], \"price\": {\"currency\": \"EUR\", \"net\": \"10.25\", \"total\": \"12.40\", \"vat\": \"2.15\"}, \"reference\": \"1042\", \"shipper\": {\"address\": \"Ozo g. 25\", \"city\": \"Vilnius\", \"company\": \"Example Shop\", \"contact_name\": \"Jonas Jonaitis\", \"country\": \"LT\", \"county\": null, \"email\": \"shop@example.com\", \"phone\": \"+37060000000\", \"postcode\": \"07150\"}, \"status\": \"new\", \"tracking_url\": \"https://www.ecoparcel.eu/tracking/K7M2QX/\", \"transportation_type\": \"door_to_door\", \"variant\": \"economy\"}, \"timestamp\": \"2027-01-08T09:31:00Z\", \"type\": \"label.ready\"}",
+      "headers": {
+        "webhook-id": "evt_7c211433f0",
+        "webhook-signature": "v1,iEwXue/XiGxrH/r4D9rkRv12nNgJDMA9a42Qe1MmPuE=",
+        "webhook-timestamp": "1799400000"
+      },
+      "name": "wrong secret",
+      "valid": false
+    },
+    {
+      "body": "{\"data\": {\"add_ons\": [], \"cancel\": {\"fee\": {\"amount\": \"2.00\", \"currency\": \"EUR\"}, \"refund\": {\"amount\": \"10.40\", \"currency\": \"EUR\"}}, \"collection_date\": \"2027-01-11\", \"consignee\": {\"address\": \"Invalidenstr. 117\", \"city\": \"Berlin\", \"company\": \"Muster GmbH\", \"contact_name\": \"Erika Mustermann\", \"country\": \"DE\", \"county\": \"Berlin\", \"email\": \"erika@example.com\", \"phone\": \"+4930000000\", \"postcode\": \"10115\"}, \"created_at\": \"2027-01-08T09:30:00Z\", \"customs_status\": \"not_required\", \"estimated_delivery_date\": \"2027-01-15\", \"id\": \"K7M2QX\", \"is_label_ready\": true, \"is_paid\": true, \"package_type\": \"parcel\", \"parcels\": [{\"description\": \"Books\", \"dropoff_code\": \"483920\", \"height\": 10, \"id\": \"K7M2QX01\", \"length\": 30, \"status\": \"new\", \"value\": {\"amount\": \"45.00\", \"currency\": \"EUR\"}, \"weight\": 2, \"width\": 20}], \"price\": {\"currency\": \"EUR\", \"net\": \"10.25\", \"total\": \"12.40\", \"vat\": \"2.15\"}, \"reference\": \"1042\", \"shipper\": {\"address\": \"Ozo g. 25\", \"city\": \"Vilnius\", \"company\": \"Example Shop\", \"contact_name\": \"Jonas Jonaitis\", \"country\": \"LT\", \"county\": null, \"email\": \"shop@example.com\", \"phone\": \"+37060000000\", \"postcode\": \"07150\"}, \"status\": \"new\", \"tracking_url\": \"https://www.ecoparcel.eu/tracking/K7M2QX/\", \"transportation_type\": \"door_to_door\", \"variant\": \"economy\"}, \"timestamp\": \"2027-01-08T09:31:00Z\", \"type\": \"label.ready\"} ",
+      "headers": {
+        "webhook-id": "evt_7c211433f0",
+        "webhook-signature": "v1,2FCpIs2GutpCcNaseCCcYuq4RGzsXLAbtTZF8tjzOFE=",
+        "webhook-timestamp": "1799400000"
+      },
+      "name": "changed body",
+      "valid": false
+    },
+    {
+      "absent": {
+        "collection_dates": [],
+        "consignee_point": null,
+        "shipper_point": null,
+        "warnings": []
+      },
+      "body": "{\"data\": {\"add_ons\": [], \"cancel\": {\"fee\": {\"amount\": \"2.00\", \"currency\": \"EUR\"}, \"refund\": {\"amount\": \"10.40\", \"currency\": \"EUR\"}}, \"collection_date\": \"2027-01-11\", \"consignee\": {\"address\": \"Invalidenstr. 117\", \"city\": \"Berlin\", \"company\": \"Muster GmbH\", \"contact_name\": \"Erika Mustermann\", \"country\": \"DE\", \"county\": \"Berlin\", \"email\": \"erika@example.com\", \"phone\": \"+4930000000\", \"postcode\": \"10115\"}, \"created_at\": \"2027-01-08T09:30:00Z\", \"customs_status\": \"not_required\", \"estimated_delivery_date\": \"2027-01-15\", \"id\": \"K7M2QX\", \"is_label_ready\": true, \"is_paid\": true, \"package_type\": \"parcel\", \"parcels\": [{\"description\": \"Books\", \"dropoff_code\": \"483920\", \"height\": 10, \"id\": \"K7M2QX01\", \"length\": 30, \"status\": \"new\", \"value\": {\"amount\": \"45.00\", \"currency\": \"EUR\"}, \"weight\": 2, \"width\": 20}], \"price\": {\"currency\": \"EUR\", \"net\": \"10.25\", \"total\": \"12.40\", \"vat\": \"2.15\"}, \"reference\": \"1042\", \"shipper\": {\"address\": \"Ozo g. 25\", \"city\": \"Vilnius\", \"company\": \"Example Shop\", \"contact_name\": \"Jonas Jonaitis\", \"country\": \"LT\", \"county\": null, \"email\": \"shop@example.com\", \"phone\": \"+37060000000\", \"postcode\": \"07150\"}, \"status\": \"new\", \"tracking_url\": \"https://www.ecoparcel.eu/tracking/K7M2QX/\", \"transportation_type\": \"door_to_door\", \"variant\": \"economy\"}, \"timestamp\": \"2027-01-08T09:31:00Z\", \"type\": \"label.ready\"}",
+      "headers": {
+        "webhook-id": "evt_7c211433f0",
+        "webhook-signature": "v2,2FCpIs2GutpCcNaseCCcYuq4RGzsXLAbtTZF8tjzOFE=",
+        "webhook-timestamp": "1799400000"
+      },
+      "name": "another scheme version",
+      "valid": false
+    },
+    {
+      "absent": {
+        "collection_dates": [],
+        "consignee_point": null,
+        "shipper_point": null,
+        "warnings": []
+      },
+      "body": "{\"data\": {\"add_ons\": [], \"cancel\": {\"fee\": {\"amount\": \"2.00\", \"currency\": \"EUR\"}, \"refund\": {\"amount\": \"10.40\", \"currency\": \"EUR\"}}, \"collection_date\": \"2027-01-11\", \"consignee\": {\"address\": \"Invalidenstr. 117\", \"city\": \"Berlin\", \"company\": \"Muster GmbH\", \"contact_name\": \"Erika Mustermann\", \"country\": \"DE\", \"county\": \"Berlin\", \"email\": \"erika@example.com\", \"phone\": \"+4930000000\", \"postcode\": \"10115\"}, \"created_at\": \"2027-01-08T09:30:00Z\", \"customs_status\": \"not_required\", \"estimated_delivery_date\": \"2027-01-15\", \"id\": \"K7M2QX\", \"is_label_ready\": true, \"is_paid\": true, \"package_type\": \"parcel\", \"parcels\": [{\"description\": \"Books\", \"dropoff_code\": \"483920\", \"height\": 10, \"id\": \"K7M2QX01\", \"length\": 30, \"status\": \"new\", \"value\": {\"amount\": \"45.00\", \"currency\": \"EUR\"}, \"weight\": 2, \"width\": 20}], \"price\": {\"currency\": \"EUR\", \"net\": \"10.25\", \"total\": \"12.40\", \"vat\": \"2.15\"}, \"reference\": \"1042\", \"shipper\": {\"address\": \"Ozo g. 25\", \"city\": \"Vilnius\", \"company\": \"Example Shop\", \"contact_name\": \"Jonas Jonaitis\", \"country\": \"LT\", \"county\": null, \"email\": \"shop@example.com\", \"phone\": \"+37060000000\", \"postcode\": \"07150\"}, \"status\": \"new\", \"tracking_url\": \"https://www.ecoparcel.eu/tracking/K7M2QX/\", \"transportation_type\": \"door_to_door\", \"variant\": \"economy\"}, \"timestamp\": \"2027-01-08T09:31:00Z\", \"type\": \"label.ready\"}",
+      "headers": {
+        "webhook-id": "evt_7c211433f0",
+        "webhook-signature": "v1,***",
+        "webhook-timestamp": "1799400000"
+      },
+      "name": "signature is not base64",
+      "valid": false
+    },
+    {
+      "absent": {
+        "collection_dates": [],
+        "consignee_point": null,
+        "shipper_point": null,
+        "warnings": []
+      },
+      "body": "{\"data\": {\"add_ons\": [], \"cancel\": {\"fee\": {\"amount\": \"2.00\", \"currency\": \"EUR\"}, \"refund\": {\"amount\": \"10.40\", \"currency\": \"EUR\"}}, \"collection_date\": \"2027-01-11\", \"consignee\": {\"address\": \"Invalidenstr. 117\", \"city\": \"Berlin\", \"company\": \"Muster GmbH\", \"contact_name\": \"Erika Mustermann\", \"country\": \"DE\", \"county\": \"Berlin\", \"email\": \"erika@example.com\", \"phone\": \"+4930000000\", \"postcode\": \"10115\"}, \"created_at\": \"2027-01-08T09:30:00Z\", \"customs_status\": \"not_required\", \"estimated_delivery_date\": \"2027-01-15\", \"id\": \"K7M2QX\", \"is_label_ready\": true, \"is_paid\": true, \"package_type\": \"parcel\", \"parcels\": [{\"description\": \"Books\", \"dropoff_code\": \"483920\", \"height\": 10, \"id\": \"K7M2QX01\", \"length\": 30, \"status\": \"new\", \"value\": {\"amount\": \"45.00\", \"currency\": \"EUR\"}, \"weight\": 2, \"width\": 20}], \"price\": {\"currency\": \"EUR\", \"net\": \"10.25\", \"total\": \"12.40\", \"vat\": \"2.15\"}, \"reference\": \"1042\", \"shipper\": {\"address\": \"Ozo g. 25\", \"city\": \"Vilnius\", \"company\": \"Example Shop\", \"contact_name\": \"Jonas Jonaitis\", \"country\": \"LT\", \"county\": null, \"email\": \"shop@example.com\", \"phone\": \"+37060000000\", \"postcode\": \"07150\"}, \"status\": \"new\", \"tracking_url\": \"https://www.ecoparcel.eu/tracking/K7M2QX/\", \"transportation_type\": \"door_to_door\", \"variant\": \"economy\"}, \"timestamp\": \"2027-01-08T09:31:00Z\", \"type\": \"label.ready\"}",
+      "headers": {
+        "webhook-id": "evt_7c211433f0",
+        "webhook-timestamp": "1799400000"
+      },
+      "name": "no signature header",
+      "valid": false
+    }
+  ]
+}

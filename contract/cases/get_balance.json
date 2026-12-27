@@ -1,0 +1,29 @@
+{
+  "arguments": [],
+  "attempts": 1,
+  "operationId": "get_balance",
+  "options": {},
+  "request": {
+    "method": "GET",
+    "path": "/api/v2/balance",
+    "query": []
+  },
+  "responses": [
+    {
+      "body": {
+        "balance": {
+          "amount": "250.00",
+          "currency": "EUR"
+        },
+        "spendable": {
+          "amount": "250.00",
+          "currency": "EUR"
+        }
+      },
+      "headers": {
+        "Request-Id": "req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90"
+      },
+      "status": 200
+    }
+  ]
+}

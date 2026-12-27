@@ -1,0 +1,41 @@
+{
+  "arguments": [],
+  "attempts": 1,
+  "error": "RateLimitError",
+  "operationId": "create_webhook",
+  "options": {},
+  "request": {
+    "body": {
+      "events": [
+        "order.paid",
+        "tracking.updated"
+      ],
+      "url": "https://shop.example.com/webhooks/ecoparcel"
+    },
+    "method": "POST",
+    "path": "/api/v2/webhooks",
+    "query": []
+  },
+  "responses": [
+    {
+      "body": {
+        "error": {
+          "code": "rate_limited",
+          "details": {},
+          "errors": [],
+          "field": null,
+          "message": "Too many requests. Wait for the seconds in Retry-After.",
+          "request_id": "req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90"
+        }
+      },
+      "headers": {
+        "RateLimit-Limit": "120",
+        "RateLimit-Remaining": "0",
+        "RateLimit-Reset": "3",
+        "Request-Id": "req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90",
+        "Retry-After": "3"
+      },
+      "status": 429
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "arguments": [],
+  "attempts": 2,
+  "operationId": "get_quote",
+  "options": {},
+  "request": {
+    "body": {
+      "consignee": {
+        "country": "DE",
+        "postcode": "10115"
+      },
+      "parcels": [
+        {
+          "height": 10,
+          "length": 30,
+          "weight": 2,
+          "width": 20
+        }
+      ],
+      "shipper": {
+        "country": "LT",
+        "postcode": "07150"
+      }
+    },
+    "method": "POST",
+    "path": "/api/v2/quotes",
+    "query": []
+  },
+  "responses": [
+    {
+      "body": {
+        "error": {
+          "code": "rate_limited",
+          "details": {},
+          "errors": [],
+          "field": null,
+          "message": "Too many requests. Wait for the seconds in Retry-After.",
+          "request_id": "req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90"
+        }
+      },
+      "headers": {
+        "RateLimit-Limit": "120",
+        "RateLimit-Remaining": "0",
+        "RateLimit-Reset": "3",
+        "Request-Id": "req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90",
+        "Retry-After": "3"
+      },
+      "status": 429
+    },
+    {
+      "body": {
+        "customs_required": false,
+        "services": [
+          {
+            "add_ons": [
+              {
+                "code": "additional_protection",
+                "name": "Additional Parcel Protection",
+                "price": {
+                  "currency": "EUR",
+                  "net": "10.25",
+                  "total": "12.40",
+                  "vat": "2.15"
+                }
+              }
+            ],
+            "estimated_delivery_date": "2027-01-15",
+            "first_collection_date": "2027-01-11",
+            "incoterms": [],
+            "price": {
+              "currency": "EUR",
+              "net": "10.25",
+              "total": "12.40",
+              "vat": "2.15"
+            },
+            "printer_required": true,
+            "transit_days_max": 4,
+            "transit_days_min": 2,
+            "transportation_type": "door_to_door",
+            "variant": "economy"
+          }
+        ],
+        "unavailable": [
+          {
+            "message": "A parcel is heavier than we take.",
+            "reason": "too_heavy",
+            "transportation_type": "locker_to_locker"
+          }
+        ]
+      },
+      "headers": {
+        "Request-Id": "req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90"
+      },
+      "status": 200
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "arguments": [],
+  "attempts": 1,
+  "error": "PermissionDeniedError",
+  "operationId": "create_order",
+  "options": {},
+  "request": {
+    "body": {
+      "consignee": {
+        "address": "Invalidenstr. 117",
+        "city": "Berlin",
+        "contact_name": "Erika Mustermann",
+        "country": "DE",
+        "email": "erika@example.com",
+        "phone": "+4930000000",
+        "postcode": "10115"
+      },
+      "parcels": [
+        {
+          "description": "Books",
+          "height": 10,
+          "length": 30,
+          "value": "45.00",
+          "weight": 2,
+          "width": 20
+        }
+      ],
+      "pay": true,
+      "reference": "1042",
+      "shipper": {
+        "address": "Ozo g. 25",
+        "city": "Vilnius",
+        "contact_name": "Jonas Jonaitis",
+        "country": "LT",
+        "email": "shop@example.com",
+        "phone": "+37060000000",
+        "postcode": "07150"
+      },
+      "transportation_type": "door_to_door"
+    },
+    "idempotencyKey": "fixture-key-1",
+    "method": "POST",
+    "path": "/api/v2/orders",
+    "query": []
+  },
+  "responses": [
+    {
+      "body": {
+        "error": {
+          "code": "insufficient_scope",
+          "details": {},
+          "errors": [],
+          "field": null,
+          "message": "This key lacks the permission this call needs. It is named in details.",
+          "request_id": "req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90"
+        }
+      },
+      "headers": {
+        "Request-Id": "req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90"
+      },
+      "status": 403
+    }
+  ]
+}

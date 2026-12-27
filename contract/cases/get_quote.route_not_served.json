@@ -1,0 +1,48 @@
+{
+  "arguments": [],
+  "attempts": 1,
+  "error": "ValidationError",
+  "operationId": "get_quote",
+  "options": {},
+  "request": {
+    "body": {
+      "consignee": {
+        "country": "DE",
+        "postcode": "10115"
+      },
+      "parcels": [
+        {
+          "height": 10,
+          "length": 30,
+          "weight": 2,
+          "width": 20
+        }
+      ],
+      "shipper": {
+        "country": "LT",
+        "postcode": "07150"
+      }
+    },
+    "method": "POST",
+    "path": "/api/v2/quotes",
+    "query": []
+  },
+  "responses": [
+    {
+      "body": {
+        "error": {
+          "code": "route_not_served",
+          "details": {},
+          "errors": [],
+          "field": null,
+          "message": "We do not ship these parcels on this route.",
+          "request_id": "req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90"
+        }
+      },
+      "headers": {
+        "Request-Id": "req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90"
+      },
+      "status": 422
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "arguments": [
+    "K7M2QX"
+  ],
+  "attempts": 1,
+  "operationId": "pay_order",
+  "options": {},
+  "request": {
+    "body": {
+      "consignee_point": "184223",
+      "expected_total": "12.40",
+      "label_format": "pdf",
+      "label_size": "A6",
+      "shipper_point": "90211",
+      "wait_for_label": true
+    },
+    "idempotencyKey": "fixture-key-1",
+    "method": "POST",
+    "path": "/api/v2/orders/K7M2QX/pay",
+    "query": []
+  },
+  "responses": [
+    {
+      "absent": {
+        "collection_dates": [],
+        "warnings": []
+      },
+      "body": {
+        "collection_date": "2027-01-11",
+        "consignee_point": {
+          "address": "Invalidenstr. 50, 10557 Berlin",
+          "id": "184223",
+          "name": "Locker Invalidenstr."
+        },
+        "id": "K7M2QX",
+        "is_paid": true,
+        "label": "JVBERi0xLjcK",
+        "price": {
+          "currency": "EUR",
+          "net": "10.25",
+          "total": "12.40",
+          "vat": "2.15"
+        },
+        "reference": "1042",
+        "shipper_point": {
+          "address": "Ozo g. 18, 08243 Vilnius",
+          "id": "90211",
+          "name": "Parcel shop Ozas"
+        },
+        "status": "new",
+        "tracking_url": "https://www.ecoparcel.eu/tracking/K7M2QX/"
+      },
+      "headers": {
+        "Request-Id": "req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90"
+      },
+      "status": 200
+    }
+  ]
+}

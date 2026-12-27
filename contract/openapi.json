@@ -1,0 +1,6280 @@
+{
+  "components": {
+    "schemas": {
+      "AddOn": {
+        "description": "Extras an order can carry.",
+        "enum": [
+          "additional_protection",
+          "flexible_cancellation"
+        ],
+        "title": "AddOn",
+        "type": "string"
+      },
+      "Address": {
+        "description": "One end of an order.",
+        "properties": {
+          "address": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Street, house and flat.",
+            "examples": [
+              "Invalidenstr. 117"
+            ],
+            "title": "Address"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "City.",
+            "examples": [
+              "Berlin"
+            ],
+            "title": "City"
+          },
+          "company": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Company name.",
+            "examples": [
+              "Muster GmbH"
+            ],
+            "title": "Company"
+          },
+          "contact_name": {
+            "description": "Person the courier asks for.",
+            "examples": [
+              "Erika Mustermann"
+            ],
+            "title": "Contact Name",
+            "type": "string"
+          },
+          "country": {
+            "description": "Two-letter country code.",
+            "examples": [
+              "DE"
+            ],
+            "pattern": "^[A-Z]{2}$",
+            "title": "Country",
+            "type": "string"
+          },
+          "county": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "County or region.",
+            "examples": [
+              "Berlin"
+            ],
+            "title": "County"
+          },
+          "email": {
+            "description": "Email address.",
+            "examples": [
+              "erika@example.com"
+            ],
+            "title": "Email",
+            "type": "string"
+          },
+          "phone": {
+            "description": "Phone number.",
+            "examples": [
+              "+4930000000"
+            ],
+            "title": "Phone",
+            "type": "string"
+          },
+          "postcode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Postcode.",
+            "examples": [
+              "10115"
+            ],
+            "title": "Postcode"
+          }
+        },
+        "required": [
+          "contact_name",
+          "country",
+          "phone",
+          "email"
+        ],
+        "title": "Address",
+        "type": "object"
+      },
+      "Balance": {
+        "description": "Money on the account.",
+        "properties": {
+          "balance": {
+            "$ref": "#/components/schemas/Money",
+            "description": "Current balance; negative while an overdraft is used.",
+            "examples": [
+              {
+                "amount": "250.00",
+                "currency": "EUR"
+              }
+            ]
+          },
+          "spendable": {
+            "$ref": "#/components/schemas/Money",
+            "description": "What a payment can use now: the balance plus an unused overdraft.",
+            "examples": [
+              {
+                "amount": "250.00",
+                "currency": "EUR"
+              }
+            ]
+          }
+        },
+        "required": [
+          "balance",
+          "spendable"
+        ],
+        "title": "Balance",
+        "type": "object"
+      },
+      "CancelTerms": {
+        "description": "What cancelling costs now.",
+        "properties": {
+          "fee": {
+            "$ref": "#/components/schemas/Money",
+            "description": "What cancelling costs.",
+            "examples": [
+              {
+                "amount": "2.00",
+                "currency": "EUR"
+              }
+            ]
+          },
+          "refund": {
+            "$ref": "#/components/schemas/Money",
+            "description": "What you get back.",
+            "examples": [
+              {
+                "amount": "10.40",
+                "currency": "EUR"
+              }
+            ]
+          }
+        },
+        "required": [
+          "fee",
+          "refund"
+        ],
+        "title": "CancelTerms",
+        "type": "object"
+      },
+      "Cancellation": {
+        "description": "What came of a cancellation.",
+        "properties": {
+          "cancellation": {
+            "$ref": "#/components/schemas/CancellationState",
+            "description": "`waiting_for_courier`: send the same call later to get the refund.",
+            "examples": [
+              "done"
+            ]
+          },
+          "fee": {
+            "$ref": "#/components/schemas/Money",
+            "description": "What was kept back.",
+            "examples": [
+              {
+                "amount": "2.00",
+                "currency": "EUR"
+              }
+            ]
+          },
+          "id": {
+            "description": "Order id.",
+            "examples": [
+              "K7M2QX"
+            ],
+            "title": "Id",
+            "type": "string"
+          },
+          "refund": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Money"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What you got back. Empty while nothing was refunded.",
+            "examples": [
+              {
+                "amount": "10.40",
+                "currency": "EUR"
+              }
+            ]
+          },
+          "refunded_to": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RefundTo"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Where the money went. A card refund that is not possible stays on the balance.",
+            "examples": [
+              "balance"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "cancellation",
+          "fee"
+        ],
+        "title": "Cancellation",
+        "type": "object"
+      },
+      "CancellationState": {
+        "description": "`waiting_for_courier`: the courier has not confirmed yet, so nothing is refunded yet.",
+        "enum": [
+          "done",
+          "waiting_for_courier"
+        ],
+        "title": "CancellationState",
+        "type": "string"
+      },
+      "ContentsType": {
+        "description": "Reason for export.",
+        "enum": [
+          "sale_of_goods",
+          "gift",
+          "commercial_sample",
+          "returned_goods",
+          "personal_effects",
+          "temporary_export",
+          "not_sold",
+          "intra_company_transfer"
+        ],
+        "title": "ContentsType",
+        "type": "string"
+      },
+      "CustomsInput": {
+        "additionalProperties": false,
+        "description": "The whole declaration. It replaces an earlier one.",
+        "properties": {
+          "consignee": {
+            "$ref": "#/components/schemas/CustomsPartyInput",
+            "description": "The importer."
+          },
+          "contents_type": {
+            "$ref": "#/components/schemas/ContentsType",
+            "examples": [
+              "sale_of_goods"
+            ]
+          },
+          "incoterm": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Incoterm"
+              }
+            ],
+            "default": "dap",
+            "description": "Who pays import taxes and duties.",
+            "examples": [
+              "dap"
+            ]
+          },
+          "items": {
+            "description": "Every kind of goods.",
+            "items": {
+              "$ref": "#/components/schemas/CustomsItemInput"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Items",
+            "type": "array"
+          },
+          "shipper": {
+            "$ref": "#/components/schemas/CustomsPartyInput",
+            "description": "The exporter."
+          }
+        },
+        "required": [
+          "contents_type",
+          "shipper",
+          "consignee",
+          "items"
+        ],
+        "title": "CustomsInput",
+        "type": "object"
+      },
+      "CustomsItemInput": {
+        "additionalProperties": false,
+        "description": "One kind of goods in one parcel.",
+        "properties": {
+          "description": {
+            "description": "What it is, in English.",
+            "examples": [
+              "Cotton T-shirt, knitted"
+            ],
+            "maxLength": 200,
+            "title": "Description",
+            "type": "string"
+          },
+          "gtin": {
+            "anyOf": [
+              {
+                "maxLength": 14,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Barcode number (EAN, UPC).",
+            "examples": [
+              "4771234567890"
+            ],
+            "title": "Gtin"
+          },
+          "hs_code": {
+            "description": "Customs tariff number of 6, 8 or 10 digits.",
+            "examples": [
+              "610910"
+            ],
+            "pattern": "^(\\d{6}|\\d{8}|\\d{10})$",
+            "title": "Hs Code",
+            "type": "string"
+          },
+          "manufacturer_product_id": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The maker's product number.",
+            "examples": [
+              "MFG-4411"
+            ],
+            "title": "Manufacturer Product Id"
+          },
+          "merchant_product_id": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Your own product number.",
+            "examples": [
+              "TS-BLK-M"
+            ],
+            "title": "Merchant Product Id"
+          },
+          "net_weight": {
+            "description": "Weight of all pieces in kilograms, without packaging.",
+            "examples": [
+              0.6
+            ],
+            "exclusiveMinimum": 0,
+            "maximum": 99999,
+            "title": "Net Weight",
+            "type": "number"
+          },
+          "origin_country": {
+            "description": "Where the goods were made.",
+            "examples": [
+              "LT"
+            ],
+            "pattern": "^[A-Z]{2}$",
+            "title": "Origin Country",
+            "type": "string"
+          },
+          "parcel_index": {
+            "default": 0,
+            "description": "Which parcel holds it, counted from 0.",
+            "examples": [
+              0
+            ],
+            "minimum": 0,
+            "title": "Parcel Index",
+            "type": "integer"
+          },
+          "quantity": {
+            "description": "Number of pieces.",
+            "examples": [
+              3
+            ],
+            "minimum": 1,
+            "title": "Quantity",
+            "type": "integer"
+          },
+          "unit_value": {
+            "description": "Value of one piece in EUR.",
+            "examples": [
+              "12.50"
+            ],
+            "pattern": "^-?\\d+(\\.\\d{1,2})?$",
+            "title": "Unit Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "description",
+          "hs_code",
+          "quantity",
+          "unit_value",
+          "net_weight",
+          "origin_country"
+        ],
+        "title": "CustomsItemInput",
+        "type": "object"
+      },
+      "CustomsPartyInput": {
+        "additionalProperties": false,
+        "description": "What customs must know about the shipper or the consignee.",
+        "properties": {
+          "is_company": {
+            "description": "True for a company, false for a private person.",
+            "examples": [
+              true
+            ],
+            "title": "Is Company",
+            "type": "boolean"
+          },
+          "tax_ids": {
+            "description": "Tax numbers of this party. Left out for the shipper: the ones saved on your account. An empty list declares none.",
+            "items": {
+              "$ref": "#/components/schemas/TaxIdInput"
+            },
+            "title": "Tax Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "is_company"
+        ],
+        "title": "CustomsPartyInput",
+        "type": "object"
+      },
+      "CustomsStatus": {
+        "description": "Where an order stands on its customs declaration.",
+        "enum": [
+          "not_required",
+          "missing",
+          "complete"
+        ],
+        "title": "CustomsStatus",
+        "type": "string"
+      },
+      "ErrorBody": {
+        "description": "What went wrong, in words and as a code.",
+        "properties": {
+          "code": {
+            "description": "Stable code. Branch on this, never on the message.",
+            "examples": [
+              "validation_error"
+            ],
+            "title": "Code",
+            "type": "string"
+          },
+          "details": {
+            "additionalProperties": true,
+            "description": "Extra facts that belong to the code, such as the new price.",
+            "examples": [
+              {}
+            ],
+            "title": "Details",
+            "type": "object"
+          },
+          "errors": {
+            "description": "Every wrong or missing field.",
+            "items": {
+              "$ref": "#/components/schemas/FieldProblem"
+            },
+            "title": "Errors",
+            "type": "array"
+          },
+          "field": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The first input field that is wrong or missing.",
+            "examples": [
+              "parcels.0.value"
+            ],
+            "title": "Field"
+          },
+          "message": {
+            "description": "What is wrong and what to do.",
+            "examples": [
+              "The value of the parcel is missing. Send it, or set a default package in My Packages."
+            ],
+            "title": "Message",
+            "type": "string"
+          },
+          "request_id": {
+            "description": "Quote it to support.",
+            "examples": [
+              "req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90"
+            ],
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "request_id"
+        ],
+        "title": "ErrorBody",
+        "type": "object"
+      },
+      "ErrorEnvelope": {
+        "description": "The body of every response that is not a success.",
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorBody",
+            "description": "The refusal."
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "title": "ErrorEnvelope",
+        "type": "object"
+      },
+      "FieldProblem": {
+        "description": "One wrong or missing field.",
+        "properties": {
+          "field": {
+            "description": "The input field, as a dotted path.",
+            "examples": [
+              "parcels.0.value"
+            ],
+            "title": "Field",
+            "type": "string"
+          },
+          "message": {
+            "description": "What is wrong and what to do.",
+            "examples": [
+              "The value of the parcel is missing. Send it, or set a default package in My Packages."
+            ],
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "field",
+          "message"
+        ],
+        "title": "FieldProblem",
+        "type": "object"
+      },
+      "Incoterm": {
+        "description": "Who pays import taxes and duties: `dap` the consignee on delivery, `ddp` the shipper with the order.",
+        "enum": [
+          "dap",
+          "ddp"
+        ],
+        "title": "Incoterm",
+        "type": "string"
+      },
+      "LabelFormat": {
+        "description": "File type of a label. `qr` is the code that is scanned when you drop off without a printer.",
+        "enum": [
+          "pdf",
+          "zpl",
+          "qr"
+        ],
+        "title": "LabelFormat",
+        "type": "string"
+      },
+      "LabelReadyEvent": {
+        "description": "The label can be downloaded.",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Order",
+            "description": "The order after the change."
+          },
+          "timestamp": {
+            "description": "When it happened.",
+            "examples": [
+              "2027-01-08T09:31:00Z"
+            ],
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "type": {
+            "const": "label.ready",
+            "description": "Event type.",
+            "examples": [
+              "label.ready"
+            ],
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "timestamp",
+          "type",
+          "data"
+        ],
+        "title": "LabelReadyEvent",
+        "type": "object"
+      },
+      "LabelSize": {
+        "description": "Paper size of a PDF label.",
+        "enum": [
+          "A4",
+          "A5",
+          "A6"
+        ],
+        "title": "LabelSize",
+        "type": "string"
+      },
+      "Money": {
+        "description": "An amount with its currency.",
+        "properties": {
+          "amount": {
+            "description": "Decimal string with two decimals.",
+            "examples": [
+              "12.40"
+            ],
+            "pattern": "^-?\\d+(\\.\\d{1,2})?$",
+            "title": "Amount",
+            "type": "string"
+          },
+          "currency": {
+            "default": "EUR",
+            "description": "ISO 4217 currency code. Prices and payments are in EUR.",
+            "examples": [
+              "EUR"
+            ],
+            "pattern": "^[A-Z]{3}$",
+            "title": "Currency",
+            "type": "string"
+          }
+        },
+        "required": [
+          "amount"
+        ],
+        "title": "Money",
+        "type": "object"
+      },
+      "Order": {
+        "description": "The full order.",
+        "examples": [
+          {
+            "add_ons": [],
+            "cancel": {
+              "fee": {
+                "amount": "2.00",
+                "currency": "EUR"
+              },
+              "refund": {
+                "amount": "10.40",
+                "currency": "EUR"
+              }
+            },
+            "collection_date": "2027-01-11",
+            "consignee": {
+              "address": "Invalidenstr. 117",
+              "city": "Berlin",
+              "company": "Muster GmbH",
+              "contact_name": "Erika Mustermann",
+              "country": "DE",
+              "county": "Berlin",
+              "email": "erika@example.com",
+              "phone": "+4930000000",
+              "postcode": "10115"
+            },
+            "created_at": "2027-01-08T09:30:00Z",
+            "customs_status": "not_required",
+            "estimated_delivery_date": "2027-01-15",
+            "id": "K7M2QX",
+            "is_label_ready": true,
+            "is_paid": true,
+            "package_type": "parcel",
+            "parcels": [
+              {
+                "description": "Books",
+                "dropoff_code": "483920",
+                "height": 10,
+                "id": "K7M2QX01",
+                "length": 30,
+                "status": "new",
+                "value": {
+                  "amount": "45.00",
+                  "currency": "EUR"
+                },
+                "weight": 2,
+                "width": 20
+              }
+            ],
+            "price": {
+              "currency": "EUR",
+              "net": "10.25",
+              "total": "12.40",
+              "vat": "2.15"
+            },
+            "reference": "1042",
+            "shipper": {
+              "address": "Ozo g. 25",
+              "city": "Vilnius",
+              "company": "Example Shop",
+              "contact_name": "Jonas Jonaitis",
+              "country": "LT",
+              "county": null,
+              "email": "shop@example.com",
+              "phone": "+37060000000",
+              "postcode": "07150"
+            },
+            "status": "new",
+            "tracking_url": "https://www.ecoparcel.eu/tracking/K7M2QX/",
+            "transportation_type": "door_to_door",
+            "variant": "economy"
+          }
+        ],
+        "properties": {
+          "add_ons": {
+            "description": "Extras bought with the order.",
+            "examples": [
+              []
+            ],
+            "items": {
+              "$ref": "#/components/schemas/AddOn"
+            },
+            "title": "Add Ons",
+            "type": "array"
+          },
+          "cancel": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CancelTerms"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What cancelling costs now. Empty when the order cannot be cancelled."
+          },
+          "collection_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Pickup or drop-off day.",
+            "examples": [
+              "2027-01-11"
+            ],
+            "title": "Collection Date"
+          },
+          "collection_dates": {
+            "description": "Only for an unpaid order: the days the courier can come. Change `collection_date` to one of them.",
+            "examples": [
+              [
+                "2027-01-11",
+                "2027-01-12"
+              ]
+            ],
+            "items": {
+              "format": "date",
+              "type": "string"
+            },
+            "title": "Collection Dates",
+            "type": "array"
+          },
+          "consignee": {
+            "$ref": "#/components/schemas/Address",
+            "description": "Who receives."
+          },
+          "consignee_point": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OrderPoint"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Only when the recipient uses a locker or parcel shop: where to collect it."
+          },
+          "created_at": {
+            "description": "When the order was made.",
+            "examples": [
+              "2027-01-08T09:30:00Z"
+            ],
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "customs_status": {
+            "$ref": "#/components/schemas/CustomsStatus",
+            "description": "`missing` means the order needs `customs` before it can be paid.",
+            "examples": [
+              "not_required"
+            ]
+          },
+          "estimated_delivery_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Expected delivery day.",
+            "examples": [
+              "2027-01-15"
+            ],
+            "title": "Estimated Delivery Date"
+          },
+          "id": {
+            "description": "Order id.",
+            "examples": [
+              "K7M2QX"
+            ],
+            "title": "Id",
+            "type": "string"
+          },
+          "is_label_ready": {
+            "description": "True when the label can be downloaded.",
+            "examples": [
+              true
+            ],
+            "title": "Is Label Ready",
+            "type": "boolean"
+          },
+          "is_paid": {
+            "description": "True once the order is paid.",
+            "examples": [
+              true
+            ],
+            "title": "Is Paid",
+            "type": "boolean"
+          },
+          "package_type": {
+            "$ref": "#/components/schemas/PackageType",
+            "description": "Parcels or pallets.",
+            "examples": [
+              "parcel"
+            ]
+          },
+          "parcels": {
+            "description": "Every parcel.",
+            "items": {
+              "$ref": "#/components/schemas/OrderParcel"
+            },
+            "title": "Parcels",
+            "type": "array"
+          },
+          "price": {
+            "$ref": "#/components/schemas/Price",
+            "description": "Total with extras and fees."
+          },
+          "reference": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Your own number for the order.",
+            "examples": [
+              "1042"
+            ],
+            "title": "Reference"
+          },
+          "shipper": {
+            "$ref": "#/components/schemas/Address",
+            "description": "Who sends.",
+            "examples": [
+              {
+                "address": "Ozo g. 25",
+                "city": "Vilnius",
+                "company": "Example Shop",
+                "contact_name": "Jonas Jonaitis",
+                "country": "LT",
+                "county": null,
+                "email": "shop@example.com",
+                "phone": "+37060000000",
+                "postcode": "07150"
+              }
+            ]
+          },
+          "shipper_point": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OrderPoint"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Only when the sender uses a locker or parcel shop: where to drop the parcel off."
+          },
+          "status": {
+            "$ref": "#/components/schemas/OrderStatus",
+            "description": "Where the order stands.",
+            "examples": [
+              "new"
+            ]
+          },
+          "tracking_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Only for a paid order: the tracking page to share with the recipient.",
+            "examples": [
+              "https://www.ecoparcel.eu/tracking/K7M2QX/"
+            ],
+            "title": "Tracking Url"
+          },
+          "transportation_type": {
+            "$ref": "#/components/schemas/TransportationType",
+            "description": "How the parcel travels.",
+            "examples": [
+              "door_to_door"
+            ]
+          },
+          "variant": {
+            "$ref": "#/components/schemas/ServiceVariant",
+            "description": "Version of the service. An express order reads as `economy`.",
+            "examples": [
+              "economy"
+            ]
+          },
+          "warnings": {
+            "description": "Only when there is something to know about the call you just made.",
+            "examples": [
+              [
+                "You already made this order with this reference."
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "is_paid",
+          "price",
+          "created_at",
+          "transportation_type",
+          "variant",
+          "package_type",
+          "shipper",
+          "consignee",
+          "parcels",
+          "add_ons",
+          "customs_status",
+          "is_label_ready"
+        ],
+        "title": "Order",
+        "type": "object"
+      },
+      "OrderAddress": {
+        "additionalProperties": false,
+        "description": "One end of a shipment.",
+        "properties": {
+          "address": {
+            "description": "Street, house and flat in one line.",
+            "examples": [
+              "Invalidenstr. 117"
+            ],
+            "maxLength": 70,
+            "title": "Address",
+            "type": "string"
+          },
+          "city": {
+            "description": "City.",
+            "examples": [
+              "Berlin"
+            ],
+            "maxLength": 50,
+            "title": "City",
+            "type": "string"
+          },
+          "company": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Company name.",
+            "examples": [
+              "Muster GmbH"
+            ],
+            "title": "Company"
+          },
+          "contact_name": {
+            "description": "Person the courier asks for.",
+            "examples": [
+              "Erika Mustermann"
+            ],
+            "maxLength": 128,
+            "title": "Contact Name",
+            "type": "string"
+          },
+          "country": {
+            "description": "Two-letter country code.",
+            "examples": [
+              "DE"
+            ],
+            "pattern": "^[A-Z]{2}$",
+            "title": "Country",
+            "type": "string"
+          },
+          "county": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "County or region, where the country uses one.",
+            "examples": [
+              "Berlin"
+            ],
+            "title": "County"
+          },
+          "email": {
+            "description": "Gets the tracking messages.",
+            "examples": [
+              "erika@example.com"
+            ],
+            "maxLength": 128,
+            "title": "Email",
+            "type": "string"
+          },
+          "phone": {
+            "description": "Phone number with country code.",
+            "examples": [
+              "+4930000000"
+            ],
+            "maxLength": 32,
+            "title": "Phone",
+            "type": "string"
+          },
+          "postcode": {
+            "description": "Postcode as written locally.",
+            "examples": [
+              "10115"
+            ],
+            "maxLength": 16,
+            "title": "Postcode",
+            "type": "string"
+          }
+        },
+        "required": [
+          "contact_name",
+          "address",
+          "city",
+          "postcode",
+          "country",
+          "phone",
+          "email"
+        ],
+        "title": "OrderAddress",
+        "type": "object"
+      },
+      "OrderBookedEvent": {
+        "description": "An order was booked.",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Order",
+            "description": "The order after the change."
+          },
+          "timestamp": {
+            "description": "When it happened.",
+            "examples": [
+              "2027-01-08T09:31:00Z"
+            ],
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "type": {
+            "const": "order.booked",
+            "description": "Event type.",
+            "examples": [
+              "order.booked"
+            ],
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "timestamp",
+          "type",
+          "data"
+        ],
+        "title": "OrderBookedEvent",
+        "type": "object"
+      },
+      "OrderCancel": {
+        "additionalProperties": false,
+        "description": "An empty body cancels and refunds to the balance.",
+        "properties": {
+          "expected_fee": {
+            "anyOf": [
+              {
+                "pattern": "^-?\\d+(\\.\\d{1,2})?$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The fee you agreed to, in EUR. If it is another one now, nothing is cancelled.",
+            "examples": [
+              "2.00"
+            ],
+            "title": "Expected Fee"
+          },
+          "refund_to": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RefundTo"
+              }
+            ],
+            "default": "balance",
+            "description": "Where the money goes.",
+            "examples": [
+              "balance"
+            ]
+          }
+        },
+        "title": "OrderCancel",
+        "type": "object"
+      },
+      "OrderCancelledEvent": {
+        "description": "An order was cancelled.",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Order",
+            "description": "The order after the change."
+          },
+          "timestamp": {
+            "description": "When it happened.",
+            "examples": [
+              "2027-01-08T09:31:00Z"
+            ],
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "type": {
+            "const": "order.cancelled",
+            "description": "Event type.",
+            "examples": [
+              "order.cancelled"
+            ],
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "timestamp",
+          "type",
+          "data"
+        ],
+        "title": "OrderCancelledEvent",
+        "type": "object"
+      },
+      "OrderCreate": {
+        "additionalProperties": false,
+        "description": "A new order. Sender and parcels can be left out when you have a default for them.",
+        "examples": [
+          {
+            "consignee": {
+              "address": "Invalidenstr. 117",
+              "city": "Berlin",
+              "contact_name": "Erika Mustermann",
+              "country": "DE",
+              "email": "erika@example.com",
+              "phone": "+4930000000",
+              "postcode": "10115"
+            },
+            "parcels": [
+              {
+                "description": "Books",
+                "height": 10,
+                "length": 30,
+                "value": "45.00",
+                "weight": 2,
+                "width": 20
+              }
+            ],
+            "pay": true,
+            "reference": "1042",
+            "shipper": {
+              "address": "Ozo g. 25",
+              "city": "Vilnius",
+              "contact_name": "Jonas Jonaitis",
+              "country": "LT",
+              "email": "shop@example.com",
+              "phone": "+37060000000",
+              "postcode": "07150"
+            },
+            "transportation_type": "door_to_door"
+          }
+        ],
+        "properties": {
+          "add_ons": {
+            "description": "Extras to buy with the order.",
+            "examples": [
+              [
+                "flexible_cancellation"
+              ]
+            ],
+            "items": {
+              "$ref": "#/components/schemas/AddOn"
+            },
+            "title": "Add Ons",
+            "type": "array"
+          },
+          "collection_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Pickup day. Empty means the first possible one.",
+            "examples": [
+              "2027-01-11"
+            ],
+            "title": "Collection Date"
+          },
+          "consignee": {
+            "$ref": "#/components/schemas/OrderAddress",
+            "description": "Who receives."
+          },
+          "customs": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CustomsInput"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Declaration for a route out of the EU. Needed before the order is paid."
+          },
+          "expected_total": {
+            "anyOf": [
+              {
+                "pattern": "^-?\\d+(\\.\\d{1,2})?$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The total you showed your customer, in EUR. If the price is no longer this, nothing is charged.",
+            "examples": [
+              "12.40"
+            ],
+            "title": "Expected Total"
+          },
+          "label_format": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LabelFormat"
+              }
+            ],
+            "default": "pdf",
+            "description": "File type of `label`.",
+            "examples": [
+              "pdf"
+            ]
+          },
+          "label_size": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LabelSize"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Paper size of `label`. Empty means your account's setting.",
+            "examples": [
+              "A6"
+            ]
+          },
+          "package_type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PackageType"
+              }
+            ],
+            "default": "parcel",
+            "description": "Parcels or pallets.",
+            "examples": [
+              "parcel"
+            ]
+          },
+          "parcels": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Parcel"
+                },
+                "maxItems": 20,
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "One entry for every parcel or pallet, at most 20. Needed unless you have a default package in My Packages.",
+            "title": "Parcels"
+          },
+          "pay": {
+            "default": false,
+            "description": "Pay now: from your balance, and from your saved card what the balance does not cover. Without it the order is saved unpaid and nothing is charged.",
+            "examples": [
+              true
+            ],
+            "title": "Pay",
+            "type": "boolean"
+          },
+          "reference": {
+            "anyOf": [
+              {
+                "maxLength": 32,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Your own number for the order. It works wherever the order id does, and stops double orders.",
+            "examples": [
+              "1042"
+            ],
+            "title": "Reference"
+          },
+          "shipper": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OrderAddress"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Who sends. Needed unless you have a default sender in My Addresses."
+          },
+          "transportation_type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TransportationType"
+              }
+            ],
+            "default": "door_to_door",
+            "description": "How the parcel travels.",
+            "examples": [
+              "door_to_door"
+            ]
+          },
+          "variant": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ServiceVariant"
+              }
+            ],
+            "default": "economy",
+            "description": "`economy` is the cheapest.",
+            "examples": [
+              "economy"
+            ]
+          },
+          "wait_for_label": {
+            "default": true,
+            "description": "Wait up to 60 seconds for the label. Send false to get the answer at once and the label later.",
+            "examples": [
+              true
+            ],
+            "title": "Wait For Label",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "consignee"
+        ],
+        "title": "OrderCreate",
+        "type": "object"
+      },
+      "OrderDeliveredEvent": {
+        "description": "Every parcel of the order was delivered.",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Tracking",
+            "description": "The tracking after the change."
+          },
+          "timestamp": {
+            "description": "When it happened.",
+            "examples": [
+              "2027-01-08T09:31:00Z"
+            ],
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "type": {
+            "const": "order.delivered",
+            "description": "Event type.",
+            "examples": [
+              "order.delivered"
+            ],
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "timestamp",
+          "type",
+          "data"
+        ],
+        "title": "OrderDeliveredEvent",
+        "type": "object"
+      },
+      "OrderPaidEvent": {
+        "description": "An order was paid.",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Order",
+            "description": "The order after the change."
+          },
+          "timestamp": {
+            "description": "When it happened.",
+            "examples": [
+              "2027-01-08T09:31:00Z"
+            ],
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "type": {
+            "const": "order.paid",
+            "description": "Event type.",
+            "examples": [
+              "order.paid"
+            ],
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "timestamp",
+          "type",
+          "data"
+        ],
+        "title": "OrderPaidEvent",
+        "type": "object"
+      },
+      "OrderParcel": {
+        "description": "One parcel of an order.",
+        "properties": {
+          "description": {
+            "description": "What is inside.",
+            "examples": [
+              "Books"
+            ],
+            "title": "Description",
+            "type": "string"
+          },
+          "dropoff_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Code that opens the locker for the sender.",
+            "examples": [
+              "483920"
+            ],
+            "title": "Dropoff Code"
+          },
+          "height": {
+            "description": "Height in centimetres.",
+            "examples": [
+              10
+            ],
+            "title": "Height",
+            "type": "number"
+          },
+          "id": {
+            "description": "Parcel id. It can be tracked too.",
+            "examples": [
+              "K7M2QX01"
+            ],
+            "title": "Id",
+            "type": "string"
+          },
+          "length": {
+            "description": "Length in centimetres.",
+            "examples": [
+              30
+            ],
+            "title": "Length",
+            "type": "number"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ParcelStatus",
+            "description": "Where the parcel stands.",
+            "examples": [
+              "new"
+            ]
+          },
+          "value": {
+            "$ref": "#/components/schemas/Money",
+            "description": "Value of the contents.",
+            "examples": [
+              {
+                "amount": "45.00",
+                "currency": "EUR"
+              }
+            ]
+          },
+          "weight": {
+            "description": "Weight in kilograms.",
+            "examples": [
+              2
+            ],
+            "title": "Weight",
+            "type": "number"
+          },
+          "width": {
+            "description": "Width in centimetres.",
+            "examples": [
+              20
+            ],
+            "title": "Width",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "weight",
+          "length",
+          "width",
+          "height",
+          "description",
+          "value"
+        ],
+        "title": "OrderParcel",
+        "type": "object"
+      },
+      "OrderPay": {
+        "additionalProperties": false,
+        "description": "How to pay an unpaid order. An empty body pays it as it is.",
+        "properties": {
+          "consignee_point": {
+            "anyOf": [
+              {
+                "maxLength": 32,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Where the parcel is collected: an `id` from `GET /service-points`.",
+            "examples": [
+              "184223"
+            ],
+            "title": "Consignee Point"
+          },
+          "expected_total": {
+            "anyOf": [
+              {
+                "pattern": "^-?\\d+(\\.\\d{1,2})?$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The total you showed your customer, in EUR. If the price is no longer this, nothing is charged.",
+            "examples": [
+              "12.40"
+            ],
+            "title": "Expected Total"
+          },
+          "label_format": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LabelFormat"
+              }
+            ],
+            "default": "pdf",
+            "description": "File type of `label`.",
+            "examples": [
+              "pdf"
+            ]
+          },
+          "label_size": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LabelSize"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Paper size of `label`. Empty means your account's setting.",
+            "examples": [
+              "A6"
+            ]
+          },
+          "shipper_point": {
+            "anyOf": [
+              {
+                "maxLength": 32,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Where the parcel is dropped off: an `id` from `GET /service-points`.",
+            "examples": [
+              "90211"
+            ],
+            "title": "Shipper Point"
+          },
+          "wait_for_label": {
+            "default": true,
+            "description": "Wait up to 60 seconds for the label. Send false to get the answer at once and the label later.",
+            "examples": [
+              true
+            ],
+            "title": "Wait For Label",
+            "type": "boolean"
+          }
+        },
+        "title": "OrderPay",
+        "type": "object"
+      },
+      "OrderPoint": {
+        "description": "The locker or parcel shop of an order.",
+        "properties": {
+          "address": {
+            "description": "The whole address in one line.",
+            "examples": [
+              "Invalidenstr. 50, 10557 Berlin"
+            ],
+            "title": "Address",
+            "type": "string"
+          },
+          "id": {
+            "description": "Its id.",
+            "examples": [
+              "184223"
+            ],
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "description": "Its name.",
+            "examples": [
+              "Locker Invalidenstr."
+            ],
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "address"
+        ],
+        "title": "OrderPoint",
+        "type": "object"
+      },
+      "OrderReceipt": {
+        "description": "What you need after creating or paying an order. The rest is in `GET /orders/{order}`.",
+        "examples": [
+          {
+            "collection_date": "2027-01-11",
+            "id": "K7M2QX",
+            "is_paid": true,
+            "label": "JVBERi0xLjcK",
+            "price": {
+              "currency": "EUR",
+              "net": "10.25",
+              "total": "12.40",
+              "vat": "2.15"
+            },
+            "reference": "1042",
+            "status": "new",
+            "tracking_url": "https://www.ecoparcel.eu/tracking/K7M2QX/"
+          }
+        ],
+        "properties": {
+          "collection_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Pickup or drop-off day.",
+            "examples": [
+              "2027-01-11"
+            ],
+            "title": "Collection Date"
+          },
+          "collection_dates": {
+            "description": "Only for an unpaid order: the days the courier can come. Change `collection_date` to one of them.",
+            "examples": [
+              [
+                "2027-01-11",
+                "2027-01-12"
+              ]
+            ],
+            "items": {
+              "format": "date",
+              "type": "string"
+            },
+            "title": "Collection Dates",
+            "type": "array"
+          },
+          "consignee_point": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OrderPoint"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Only when the recipient uses a locker or parcel shop: where to collect it."
+          },
+          "id": {
+            "description": "Order id.",
+            "examples": [
+              "K7M2QX"
+            ],
+            "title": "Id",
+            "type": "string"
+          },
+          "is_paid": {
+            "description": "True once the order is paid.",
+            "examples": [
+              true
+            ],
+            "title": "Is Paid",
+            "type": "boolean"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The label file as base64. Only for a paid order whose label was ready in time: later it is in `GET /orders/{order}/label`.",
+            "examples": [
+              "JVBERi0xLjcK"
+            ],
+            "title": "Label"
+          },
+          "price": {
+            "$ref": "#/components/schemas/Price",
+            "description": "Total with extras and fees."
+          },
+          "reference": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Your own number for the order.",
+            "examples": [
+              "1042"
+            ],
+            "title": "Reference"
+          },
+          "shipper_point": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OrderPoint"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Only when the sender uses a locker or parcel shop: where to drop the parcel off."
+          },
+          "status": {
+            "$ref": "#/components/schemas/OrderStatus",
+            "description": "Where the order stands.",
+            "examples": [
+              "new"
+            ]
+          },
+          "tracking_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Only for a paid order: the tracking page to share with the recipient.",
+            "examples": [
+              "https://www.ecoparcel.eu/tracking/K7M2QX/"
+            ],
+            "title": "Tracking Url"
+          },
+          "warnings": {
+            "description": "Only when there is something to know about the call you just made.",
+            "examples": [
+              [
+                "You already made this order with this reference."
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "is_paid",
+          "price"
+        ],
+        "title": "OrderReceipt",
+        "type": "object"
+      },
+      "OrderRefundedEvent": {
+        "description": "Money for an order was paid back.",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Refund",
+            "description": "The refund."
+          },
+          "timestamp": {
+            "description": "When it happened.",
+            "examples": [
+              "2027-01-08T09:31:00Z"
+            ],
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "type": {
+            "const": "order.refunded",
+            "description": "Event type.",
+            "examples": [
+              "order.refunded"
+            ],
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "timestamp",
+          "type",
+          "data"
+        ],
+        "title": "OrderRefundedEvent",
+        "type": "object"
+      },
+      "OrderSource": {
+        "description": "Where an order was made.",
+        "enum": [
+          "web",
+          "api",
+          "woocommerce",
+          "prestashop",
+          "shopify",
+          "etsy",
+          "bigcommerce",
+          "odoo"
+        ],
+        "title": "OrderSource",
+        "type": "string"
+      },
+      "OrderStatus": {
+        "description": "Where an order stands. `draft` is not paid yet, `in_queue` is paid and being booked, `new` is booked.",
+        "enum": [
+          "draft",
+          "in_queue",
+          "new",
+          "in_transit",
+          "partially_completed",
+          "completed",
+          "rejected",
+          "cancelled",
+          "refunded"
+        ],
+        "title": "OrderStatus",
+        "type": "string"
+      },
+      "OrderSummary": {
+        "description": "An order as a list shows it.",
+        "properties": {
+          "collection_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Pickup or drop-off day.",
+            "examples": [
+              "2027-01-11"
+            ],
+            "title": "Collection Date"
+          },
+          "consignee_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Who receives.",
+            "examples": [
+              "Erika Mustermann"
+            ],
+            "title": "Consignee Name"
+          },
+          "created_at": {
+            "description": "When the order was made.",
+            "examples": [
+              "2027-01-08T09:30:00Z"
+            ],
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "destination_country": {
+            "description": "Country it is sent to.",
+            "examples": [
+              "DE"
+            ],
+            "pattern": "^[A-Z]{2}$",
+            "title": "Destination Country",
+            "type": "string"
+          },
+          "id": {
+            "description": "Order id.",
+            "examples": [
+              "K7M2QX"
+            ],
+            "title": "Id",
+            "type": "string"
+          },
+          "is_paid": {
+            "description": "True once the order is paid.",
+            "examples": [
+              true
+            ],
+            "title": "Is Paid",
+            "type": "boolean"
+          },
+          "price": {
+            "$ref": "#/components/schemas/Price",
+            "description": "Total with extras and fees."
+          },
+          "reference": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Your own number for the order.",
+            "examples": [
+              "1042"
+            ],
+            "title": "Reference"
+          },
+          "source": {
+            "$ref": "#/components/schemas/OrderSource",
+            "description": "Where the order was made.",
+            "examples": [
+              "api"
+            ]
+          },
+          "status": {
+            "$ref": "#/components/schemas/OrderStatus",
+            "description": "Where the order stands.",
+            "examples": [
+              "new"
+            ]
+          },
+          "transportation_type": {
+            "$ref": "#/components/schemas/TransportationType",
+            "description": "How the parcel travels.",
+            "examples": [
+              "door_to_door"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "is_paid",
+          "price",
+          "transportation_type",
+          "destination_country",
+          "source",
+          "created_at"
+        ],
+        "title": "OrderSummary",
+        "type": "object"
+      },
+      "OrderUpdate": {
+        "additionalProperties": false,
+        "description": "What to change on an unpaid order. What you leave out stays.",
+        "properties": {
+          "add_ons": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/AddOn"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Replaces the extras; an empty list removes them.",
+            "examples": [
+              [
+                "flexible_cancellation"
+              ]
+            ],
+            "title": "Add Ons"
+          },
+          "collection_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Pickup day.",
+            "examples": [
+              "2027-01-11"
+            ],
+            "title": "Collection Date"
+          },
+          "consignee": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OrderAddress"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Replaces the whole address."
+          },
+          "consignee_point": {
+            "anyOf": [
+              {
+                "maxLength": 32,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Where the parcel is collected: an `id` from `GET /service-points`.",
+            "examples": [
+              "184223"
+            ],
+            "title": "Consignee Point"
+          },
+          "customs": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CustomsInput"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Replaces the whole declaration."
+          },
+          "parcels": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Parcel"
+                },
+                "maxItems": 20,
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Replaces every parcel.",
+            "title": "Parcels"
+          },
+          "reference": {
+            "anyOf": [
+              {
+                "maxLength": 32,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Your own number for the order.",
+            "examples": [
+              "1042"
+            ],
+            "title": "Reference"
+          },
+          "shipper": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OrderAddress"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Replaces the whole address."
+          },
+          "shipper_point": {
+            "anyOf": [
+              {
+                "maxLength": 32,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Where the parcel is dropped off: an `id` from `GET /service-points`.",
+            "examples": [
+              "90211"
+            ],
+            "title": "Shipper Point"
+          },
+          "transportation_type": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TransportationType"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How the parcel travels.",
+            "examples": [
+              "door_to_door"
+            ]
+          },
+          "variant": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ServiceVariant"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`economy` is the cheapest.",
+            "examples": [
+              "economy"
+            ]
+          }
+        },
+        "title": "OrderUpdate",
+        "type": "object"
+      },
+      "PackageType": {
+        "description": "What is sent.",
+        "enum": [
+          "parcel",
+          "pallet"
+        ],
+        "title": "PackageType",
+        "type": "string"
+      },
+      "PagedOrderSummary": {
+        "description": "One page of a list of OrderSummary.",
+        "properties": {
+          "count": {
+            "description": "Rows that match in total, not only on this page.",
+            "examples": [
+              128
+            ],
+            "title": "Count",
+            "type": "integer"
+          },
+          "items": {
+            "description": "The rows of this page.",
+            "items": {
+              "$ref": "#/components/schemas/OrderSummary"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items",
+          "count"
+        ],
+        "title": "PagedOrderSummary",
+        "type": "object"
+      },
+      "Parcel": {
+        "additionalProperties": false,
+        "description": "One parcel or pallet, packaging included. What you leave out comes from your default package in My Packages.",
+        "properties": {
+          "description": {
+            "anyOf": [
+              {
+                "maxLength": 70,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What is inside, in a few words.",
+            "examples": [
+              "Books"
+            ],
+            "title": "Description"
+          },
+          "height": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "maximum": 99999,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Height in centimetres.",
+            "examples": [
+              10
+            ],
+            "title": "Height"
+          },
+          "length": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "maximum": 99999,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Length in centimetres.",
+            "examples": [
+              30
+            ],
+            "title": "Length"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "pattern": "^-?\\d+(\\.\\d{1,2})?$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Value of the contents in EUR.",
+            "examples": [
+              "45.00"
+            ],
+            "title": "Value"
+          },
+          "weight": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "maximum": 99999,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Weight in kilograms.",
+            "examples": [
+              2
+            ],
+            "title": "Weight"
+          },
+          "width": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "maximum": 99999,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Width in centimetres.",
+            "examples": [
+              20
+            ],
+            "title": "Width"
+          }
+        },
+        "title": "Parcel",
+        "type": "object"
+      },
+      "ParcelStatus": {
+        "description": "Where one parcel stands. `delivery_ready` waits at a locker or parcel shop; `completed` is delivered.",
+        "enum": [
+          "draft",
+          "in_queue",
+          "new",
+          "prepared",
+          "accepted",
+          "in_transit",
+          "delivery_ready",
+          "completed",
+          "cancelled",
+          "refunded",
+          "problem",
+          "refund_failed"
+        ],
+        "title": "ParcelStatus",
+        "type": "string"
+      },
+      "ParcelTracking": {
+        "description": "The way of one parcel.",
+        "properties": {
+          "events": {
+            "description": "Newest first.",
+            "items": {
+              "$ref": "#/components/schemas/TrackingEvent"
+            },
+            "title": "Events",
+            "type": "array"
+          },
+          "parcel_id": {
+            "description": "Parcel id.",
+            "examples": [
+              "K7M2QX01"
+            ],
+            "title": "Parcel Id",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ParcelStatus",
+            "description": "Where the parcel stands.",
+            "examples": [
+              "in_transit"
+            ]
+          }
+        },
+        "required": [
+          "parcel_id",
+          "status",
+          "events"
+        ],
+        "title": "ParcelTracking",
+        "type": "object"
+      },
+      "Price": {
+        "description": "A price with its VAT shown apart.",
+        "properties": {
+          "currency": {
+            "default": "EUR",
+            "description": "ISO 4217 currency code.",
+            "examples": [
+              "EUR"
+            ],
+            "pattern": "^[A-Z]{3}$",
+            "title": "Currency",
+            "type": "string"
+          },
+          "net": {
+            "description": "Price without VAT.",
+            "examples": [
+              "10.25"
+            ],
+            "pattern": "^-?\\d+(\\.\\d{1,2})?$",
+            "title": "Net",
+            "type": "string"
+          },
+          "total": {
+            "description": "What is charged: net plus VAT.",
+            "examples": [
+              "12.40"
+            ],
+            "pattern": "^-?\\d+(\\.\\d{1,2})?$",
+            "title": "Total",
+            "type": "string"
+          },
+          "vat": {
+            "description": "VAT part of the total.",
+            "examples": [
+              "2.15"
+            ],
+            "pattern": "^-?\\d+(\\.\\d{1,2})?$",
+            "title": "Vat",
+            "type": "string"
+          }
+        },
+        "required": [
+          "net",
+          "vat",
+          "total"
+        ],
+        "title": "Price",
+        "type": "object"
+      },
+      "Quote": {
+        "description": "The prices of this moment. No order is made.",
+        "properties": {
+          "customs_required": {
+            "description": "True when the order will need `customs`.",
+            "examples": [
+              false
+            ],
+            "title": "Customs Required",
+            "type": "boolean"
+          },
+          "services": {
+            "description": "Cheapest first.",
+            "items": {
+              "$ref": "#/components/schemas/QuotedService"
+            },
+            "title": "Services",
+            "type": "array"
+          },
+          "unavailable": {
+            "description": "What this shipment cannot be sent with, and why.",
+            "items": {
+              "$ref": "#/components/schemas/UnavailableService"
+            },
+            "title": "Unavailable",
+            "type": "array"
+          }
+        },
+        "required": [
+          "services",
+          "customs_required",
+          "unavailable"
+        ],
+        "title": "Quote",
+        "type": "object"
+      },
+      "QuoteAddress": {
+        "additionalProperties": false,
+        "description": "One end of a shipment. For a price the country is enough, and a postcode makes it exact.",
+        "properties": {
+          "address": {
+            "anyOf": [
+              {
+                "maxLength": 70,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Street, house and flat in one line.",
+            "examples": [
+              "Invalidenstr. 117"
+            ],
+            "title": "Address"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "maxLength": 50,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "City.",
+            "examples": [
+              "Berlin"
+            ],
+            "title": "City"
+          },
+          "company": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Company name.",
+            "examples": [
+              "Muster GmbH"
+            ],
+            "title": "Company"
+          },
+          "contact_name": {
+            "default": "",
+            "description": "Person the courier asks for.",
+            "examples": [
+              "Erika Mustermann"
+            ],
+            "maxLength": 128,
+            "title": "Contact Name",
+            "type": "string"
+          },
+          "country": {
+            "description": "Two-letter country code.",
+            "examples": [
+              "DE"
+            ],
+            "pattern": "^[A-Z]{2}$",
+            "title": "Country",
+            "type": "string"
+          },
+          "county": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "County or region, where the country uses one.",
+            "examples": [
+              "Berlin"
+            ],
+            "title": "County"
+          },
+          "email": {
+            "default": "",
+            "description": "Gets the tracking messages.",
+            "examples": [
+              "erika@example.com"
+            ],
+            "maxLength": 128,
+            "title": "Email",
+            "type": "string"
+          },
+          "phone": {
+            "default": "",
+            "description": "Phone number with country code.",
+            "examples": [
+              "+4930000000"
+            ],
+            "maxLength": 32,
+            "title": "Phone",
+            "type": "string"
+          },
+          "postcode": {
+            "anyOf": [
+              {
+                "maxLength": 16,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Postcode as written locally.",
+            "examples": [
+              "10115"
+            ],
+            "title": "Postcode"
+          }
+        },
+        "required": [
+          "country"
+        ],
+        "title": "QuoteAddress",
+        "type": "object"
+      },
+      "QuoteCreate": {
+        "additionalProperties": false,
+        "description": "What is sent, from where to where.",
+        "examples": [
+          {
+            "consignee": {
+              "country": "DE",
+              "postcode": "10115"
+            },
+            "parcels": [
+              {
+                "height": 10,
+                "length": 30,
+                "weight": 2,
+                "width": 20
+              }
+            ],
+            "shipper": {
+              "country": "LT",
+              "postcode": "07150"
+            }
+          }
+        ],
+        "properties": {
+          "collection_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Pickup day. Empty means the first possible one.",
+            "examples": [
+              "2027-01-11"
+            ],
+            "title": "Collection Date"
+          },
+          "consignee": {
+            "$ref": "#/components/schemas/QuoteAddress",
+            "description": "Where the parcel goes."
+          },
+          "package_type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PackageType"
+              }
+            ],
+            "default": "parcel",
+            "description": "Parcels or pallets.",
+            "examples": [
+              "parcel"
+            ]
+          },
+          "parcels": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Parcel"
+                },
+                "maxItems": 20,
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "One entry for every parcel or pallet, at most 20. Needed unless you have a default package in My Packages.",
+            "title": "Parcels"
+          },
+          "shipper": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QuoteAddress"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Where it is sent from. Needed unless you have a default sender in My Addresses."
+          },
+          "transportation_type": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TransportationType"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Only this service. Empty returns all of them.",
+            "examples": [
+              "door_to_door"
+            ]
+          }
+        },
+        "required": [
+          "consignee"
+        ],
+        "title": "QuoteCreate",
+        "type": "object"
+      },
+      "QuotedAddOn": {
+        "description": "An extra and its price for this shipment.",
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/AddOn",
+            "description": "Send this in `add_ons` of the order.",
+            "examples": [
+              "additional_protection"
+            ]
+          },
+          "name": {
+            "description": "Name to show.",
+            "examples": [
+              "Additional Parcel Protection"
+            ],
+            "title": "Name",
+            "type": "string"
+          },
+          "price": {
+            "$ref": "#/components/schemas/Price",
+            "description": "Price for the whole shipment."
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "price"
+        ],
+        "title": "QuotedAddOn",
+        "type": "object"
+      },
+      "QuotedService": {
+        "description": "One service with its full price.",
+        "properties": {
+          "add_ons": {
+            "description": "Extras you can add to the order.",
+            "items": {
+              "$ref": "#/components/schemas/QuotedAddOn"
+            },
+            "title": "Add Ons",
+            "type": "array"
+          },
+          "estimated_delivery_date": {
+            "description": "Expected delivery when collected on that day.",
+            "examples": [
+              "2027-01-15"
+            ],
+            "format": "date",
+            "title": "Estimated Delivery Date",
+            "type": "string"
+          },
+          "first_collection_date": {
+            "description": "First day we can take the parcels.",
+            "examples": [
+              "2027-01-11"
+            ],
+            "format": "date",
+            "title": "First Collection Date",
+            "type": "string"
+          },
+          "incoterms": {
+            "description": "Who can pay import taxes. Empty when the route needs no customs.",
+            "examples": [
+              []
+            ],
+            "items": {
+              "$ref": "#/components/schemas/Incoterm"
+            },
+            "title": "Incoterms",
+            "type": "array"
+          },
+          "price": {
+            "$ref": "#/components/schemas/Price",
+            "description": "Price of all parcels, without extras."
+          },
+          "printer_required": {
+            "description": "True when the sender must print a label.",
+            "examples": [
+              true
+            ],
+            "title": "Printer Required",
+            "type": "boolean"
+          },
+          "transit_days_max": {
+            "description": "Most working days on the way.",
+            "examples": [
+              4
+            ],
+            "title": "Transit Days Max",
+            "type": "integer"
+          },
+          "transit_days_min": {
+            "description": "Fewest working days on the way.",
+            "examples": [
+              2
+            ],
+            "title": "Transit Days Min",
+            "type": "integer"
+          },
+          "transportation_type": {
+            "$ref": "#/components/schemas/TransportationType",
+            "description": "Send this in the order.",
+            "examples": [
+              "door_to_door"
+            ]
+          },
+          "variant": {
+            "$ref": "#/components/schemas/ServiceVariant",
+            "description": "Send this in the order. `economy` is the cheapest.",
+            "examples": [
+              "economy"
+            ]
+          }
+        },
+        "required": [
+          "transportation_type",
+          "variant",
+          "price",
+          "transit_days_min",
+          "transit_days_max",
+          "first_collection_date",
+          "estimated_delivery_date",
+          "printer_required",
+          "add_ons",
+          "incoterms"
+        ],
+        "title": "QuotedService",
+        "type": "object"
+      },
+      "Refund": {
+        "description": "Money of one parcel that was paid back.",
+        "properties": {
+          "fee": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Money"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The cancellation fee, taken from the balance. Empty when there was none."
+          },
+          "order_id": {
+            "description": "Order id.",
+            "examples": [
+              "K7M2QX"
+            ],
+            "title": "Order Id",
+            "type": "string"
+          },
+          "parcel_id": {
+            "description": "The refunded parcel.",
+            "examples": [
+              "K7M2QX01"
+            ],
+            "title": "Parcel Id",
+            "type": "string"
+          },
+          "refund": {
+            "$ref": "#/components/schemas/Money",
+            "description": "What was paid back, before the fee."
+          }
+        },
+        "required": [
+          "order_id",
+          "parcel_id",
+          "refund"
+        ],
+        "title": "Refund",
+        "type": "object"
+      },
+      "RefundTo": {
+        "description": "Where refunded money goes: the Ecoparcel balance, or the card that paid.",
+        "enum": [
+          "balance",
+          "card"
+        ],
+        "title": "RefundTo",
+        "type": "string"
+      },
+      "ServicePoint": {
+        "description": "A locker or parcel shop.",
+        "properties": {
+          "address": {
+            "description": "Street and number.",
+            "examples": [
+              "Invalidenstr. 50"
+            ],
+            "title": "Address",
+            "type": "string"
+          },
+          "city": {
+            "description": "City.",
+            "examples": [
+              "Berlin"
+            ],
+            "title": "City",
+            "type": "string"
+          },
+          "country": {
+            "description": "Two-letter country code.",
+            "examples": [
+              "DE"
+            ],
+            "pattern": "^[A-Z]{2}$",
+            "title": "Country",
+            "type": "string"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Often opening hours or how to find it.",
+            "examples": [
+              "08:00-20:00"
+            ],
+            "title": "Description"
+          },
+          "distance_km": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Kilometres from the address of the order.",
+            "examples": [
+              0.4
+            ],
+            "title": "Distance Km"
+          },
+          "id": {
+            "description": "Send this as `shipper_point` or `consignee_point`.",
+            "examples": [
+              "184223"
+            ],
+            "title": "Id",
+            "type": "string"
+          },
+          "latitude": {
+            "description": "Latitude.",
+            "examples": [
+              52.5273
+            ],
+            "title": "Latitude",
+            "type": "number"
+          },
+          "longitude": {
+            "description": "Longitude.",
+            "examples": [
+              13.3724
+            ],
+            "title": "Longitude",
+            "type": "number"
+          },
+          "name": {
+            "description": "Its name.",
+            "examples": [
+              "Locker Invalidenstr."
+            ],
+            "title": "Name",
+            "type": "string"
+          },
+          "postcode": {
+            "description": "Postcode.",
+            "examples": [
+              "10557"
+            ],
+            "title": "Postcode",
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/ServicePointType",
+            "description": "Kind of point.",
+            "examples": [
+              "locker"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "name",
+          "address",
+          "city",
+          "postcode",
+          "country",
+          "latitude",
+          "longitude"
+        ],
+        "title": "ServicePoint",
+        "type": "object"
+      },
+      "ServicePointType": {
+        "description": "Kind of service point.",
+        "enum": [
+          "locker",
+          "shop",
+          "post_office",
+          "warehouse"
+        ],
+        "title": "ServicePointType",
+        "type": "string"
+      },
+      "ServicePoints": {
+        "description": "The points this order can use, nearest first. A side where the courier comes to the door is empty.",
+        "properties": {
+          "consignee_points": {
+            "description": "Where the recipient can collect it.",
+            "items": {
+              "$ref": "#/components/schemas/ServicePoint"
+            },
+            "title": "Consignee Points",
+            "type": "array"
+          },
+          "shipper_points": {
+            "description": "Where the sender can drop the parcel off.",
+            "items": {
+              "$ref": "#/components/schemas/ServicePoint"
+            },
+            "title": "Shipper Points",
+            "type": "array"
+          }
+        },
+        "required": [
+          "shipper_points",
+          "consignee_points"
+        ],
+        "title": "ServicePoints",
+        "type": "object"
+      },
+      "ServiceVariant": {
+        "description": "The version of a service: the cheapest, the fast one, or the one that needs no printer.",
+        "enum": [
+          "economy",
+          "express",
+          "no_printer"
+        ],
+        "title": "ServiceVariant",
+        "type": "string"
+      },
+      "Surcharge": {
+        "description": "An extra charge for a parcel heavier than declared.",
+        "properties": {
+          "audited_weight": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Weight that was measured, in kilograms.",
+            "examples": [
+              7.2
+            ],
+            "title": "Audited Weight"
+          },
+          "declared_weight": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Weight in the order, in kilograms.",
+            "examples": [
+              4.5
+            ],
+            "title": "Declared Weight"
+          },
+          "order_id": {
+            "description": "Order id.",
+            "examples": [
+              "K7M2QX"
+            ],
+            "title": "Order Id",
+            "type": "string"
+          },
+          "total": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Money"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The surcharge with VAT."
+          }
+        },
+        "required": [
+          "order_id"
+        ],
+        "title": "Surcharge",
+        "type": "object"
+      },
+      "SurchargeAddedEvent": {
+        "description": "A weight surcharge was added to an order.",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Surcharge",
+            "description": "The surcharge."
+          },
+          "timestamp": {
+            "description": "When it happened.",
+            "examples": [
+              "2027-01-08T09:31:00Z"
+            ],
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "type": {
+            "const": "surcharge.added",
+            "description": "Event type.",
+            "examples": [
+              "surcharge.added"
+            ],
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "timestamp",
+          "type",
+          "data"
+        ],
+        "title": "SurchargeAddedEvent",
+        "type": "object"
+      },
+      "TaxIdInput": {
+        "additionalProperties": false,
+        "description": "A tax identifier of one party.",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/TaxIdType",
+            "description": "Kind of number.",
+            "examples": [
+              "eori"
+            ]
+          },
+          "value": {
+            "description": "The number itself.",
+            "examples": [
+              "LT123456789"
+            ],
+            "maxLength": 64,
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "value"
+        ],
+        "title": "TaxIdInput",
+        "type": "object"
+      },
+      "TaxIdType": {
+        "description": "Kind of tax identifier.",
+        "enum": [
+          "eori",
+          "vat",
+          "ioss",
+          "voec",
+          "personal_id"
+        ],
+        "title": "TaxIdType",
+        "type": "string"
+      },
+      "Tracking": {
+        "description": "Where a shipment is. Holds no names or street addresses.",
+        "properties": {
+          "collection_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Planned pickup day.",
+            "examples": [
+              "2027-01-11"
+            ],
+            "title": "Collection Date"
+          },
+          "destination_country": {
+            "description": "Country it is sent to.",
+            "examples": [
+              "DE"
+            ],
+            "pattern": "^[A-Z]{2}$",
+            "title": "Destination Country",
+            "type": "string"
+          },
+          "estimated_delivery_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Expected delivery day.",
+            "examples": [
+              "2027-01-15"
+            ],
+            "title": "Estimated Delivery Date"
+          },
+          "order_id": {
+            "description": "Order id.",
+            "examples": [
+              "K7M2QX"
+            ],
+            "title": "Order Id",
+            "type": "string"
+          },
+          "origin_country": {
+            "description": "Country it is sent from.",
+            "examples": [
+              "LT"
+            ],
+            "pattern": "^[A-Z]{2}$",
+            "title": "Origin Country",
+            "type": "string"
+          },
+          "parcels": {
+            "description": "Every parcel.",
+            "items": {
+              "$ref": "#/components/schemas/ParcelTracking"
+            },
+            "title": "Parcels",
+            "type": "array"
+          },
+          "status": {
+            "$ref": "#/components/schemas/OrderStatus",
+            "description": "Where the order stands.",
+            "examples": [
+              "in_transit"
+            ]
+          }
+        },
+        "required": [
+          "order_id",
+          "status",
+          "origin_country",
+          "destination_country",
+          "parcels"
+        ],
+        "title": "Tracking",
+        "type": "object"
+      },
+      "TrackingEvent": {
+        "description": "One scan or status change.",
+        "properties": {
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "City, when known.",
+            "examples": [
+              "Kaunas"
+            ],
+            "title": "City"
+          },
+          "code": {
+            "description": "Ecoparcel event code, the same for every service.",
+            "examples": [
+              "0301"
+            ],
+            "title": "Code",
+            "type": "string"
+          },
+          "comment": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A note on the event. Only for your own orders.",
+            "examples": [
+              "Hub Kaunas"
+            ],
+            "title": "Comment"
+          },
+          "country": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Z]{2}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Where it happened.",
+            "examples": [
+              "LT"
+            ],
+            "title": "Country"
+          },
+          "description": {
+            "description": "The event in words.",
+            "examples": [
+              "Parcel arrived at the sorting centre"
+            ],
+            "title": "Description",
+            "type": "string"
+          },
+          "occurred_at": {
+            "description": "When it happened.",
+            "examples": [
+              "2027-01-12T06:14:00Z"
+            ],
+            "format": "date-time",
+            "title": "Occurred At",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ParcelStatus",
+            "description": "Parcel status after this event.",
+            "examples": [
+              "in_transit"
+            ]
+          }
+        },
+        "required": [
+          "occurred_at",
+          "code",
+          "status",
+          "description"
+        ],
+        "title": "TrackingEvent",
+        "type": "object"
+      },
+      "TrackingUpdatedEvent": {
+        "description": "A parcel's tracking status changed.",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Tracking",
+            "description": "The tracking after the change."
+          },
+          "timestamp": {
+            "description": "When it happened.",
+            "examples": [
+              "2027-01-08T09:31:00Z"
+            ],
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          },
+          "type": {
+            "const": "tracking.updated",
+            "description": "Event type.",
+            "examples": [
+              "tracking.updated"
+            ],
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "timestamp",
+          "type",
+          "data"
+        ],
+        "title": "TrackingUpdatedEvent",
+        "type": "object"
+      },
+      "TransportationType": {
+        "description": "How the parcel is handed over and delivered. A locker is any self-service locker or parcel shop.",
+        "enum": [
+          "door_to_door",
+          "door_to_locker",
+          "locker_to_locker",
+          "locker_to_door"
+        ],
+        "title": "TransportationType",
+        "type": "string"
+      },
+      "UnavailableReason": {
+        "description": "Why a transportation type is missing from a quote.",
+        "enum": [
+          "route_not_served",
+          "postcode_not_served",
+          "too_heavy",
+          "too_large",
+          "too_many_parcels",
+          "package_type_not_served",
+          "business_only"
+        ],
+        "title": "UnavailableReason",
+        "type": "string"
+      },
+      "UnavailableService": {
+        "description": "A service this shipment cannot be sent with.",
+        "properties": {
+          "message": {
+            "description": "Why, in words.",
+            "examples": [
+              "A parcel is heavier than we take."
+            ],
+            "title": "Message",
+            "type": "string"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/UnavailableReason",
+            "description": "Why, as a code.",
+            "examples": [
+              "too_heavy"
+            ]
+          },
+          "transportation_type": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TransportationType"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The service; empty means all of them.",
+            "examples": [
+              "locker_to_locker"
+            ]
+          }
+        },
+        "required": [
+          "reason",
+          "message"
+        ],
+        "title": "UnavailableService",
+        "type": "object"
+      },
+      "Webhook": {
+        "description": "An address events are sent to.",
+        "properties": {
+          "created_at": {
+            "description": "When it was made.",
+            "examples": [
+              "2027-01-08T09:00:00Z"
+            ],
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "events": {
+            "description": "Events it receives.",
+            "examples": [
+              [
+                "order.paid",
+                "tracking.updated"
+              ]
+            ],
+            "items": {
+              "$ref": "#/components/schemas/WebhookEventType"
+            },
+            "title": "Events",
+            "type": "array"
+          },
+          "is_active": {
+            "description": "False once it failed for days in a row and was switched off. Delete it and create it again.",
+            "examples": [
+              true
+            ],
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "url": {
+            "description": "Address events are sent to.",
+            "examples": [
+              "https://shop.example.com/webhooks/ecoparcel"
+            ],
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "events",
+          "is_active",
+          "created_at"
+        ],
+        "title": "Webhook",
+        "type": "object"
+      },
+      "WebhookCreate": {
+        "additionalProperties": false,
+        "description": "Where to send events.",
+        "properties": {
+          "events": {
+            "description": "Events to receive.",
+            "examples": [
+              [
+                "order.paid",
+                "tracking.updated"
+              ]
+            ],
+            "items": {
+              "$ref": "#/components/schemas/WebhookEventType"
+            },
+            "minItems": 1,
+            "title": "Events",
+            "type": "array"
+          },
+          "url": {
+            "description": "Public HTTPS address of your server.",
+            "examples": [
+              "https://shop.example.com/webhooks/ecoparcel"
+            ],
+            "format": "uri",
+            "maxLength": 2083,
+            "minLength": 1,
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "events"
+        ],
+        "title": "WebhookCreate",
+        "type": "object"
+      },
+      "WebhookEventType": {
+        "description": "Events a webhook endpoint can receive.",
+        "enum": [
+          "order.paid",
+          "order.booked",
+          "label.ready",
+          "tracking.updated",
+          "order.delivered",
+          "order.cancelled",
+          "order.refunded",
+          "surcharge.added"
+        ],
+        "title": "WebhookEventType",
+        "type": "string"
+      },
+      "WebhookList": {
+        "description": "Every webhook of the account.",
+        "properties": {
+          "items": {
+            "description": "Newest first.",
+            "items": {
+              "$ref": "#/components/schemas/Webhook"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "WebhookList",
+        "type": "object"
+      },
+      "WebhookWithSecret": {
+        "description": "A new webhook with its signing secret, which is shown only this once.",
+        "properties": {
+          "created_at": {
+            "description": "When it was made.",
+            "examples": [
+              "2027-01-08T09:00:00Z"
+            ],
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "events": {
+            "description": "Events it receives.",
+            "examples": [
+              [
+                "order.paid",
+                "tracking.updated"
+              ]
+            ],
+            "items": {
+              "$ref": "#/components/schemas/WebhookEventType"
+            },
+            "title": "Events",
+            "type": "array"
+          },
+          "is_active": {
+            "description": "False once it failed for days in a row and was switched off. Delete it and create it again.",
+            "examples": [
+              true
+            ],
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "secret": {
+            "description": "Signs every event by the Standard Webhooks scheme. Keep it on your server.",
+            "examples": [
+              "whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw"
+            ],
+            "title": "Secret",
+            "type": "string"
+          },
+          "url": {
+            "description": "Address events are sent to.",
+            "examples": [
+              "https://shop.example.com/webhooks/ecoparcel"
+            ],
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "events",
+          "is_active",
+          "created_at",
+          "secret"
+        ],
+        "title": "WebhookWithSecret",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "BearerAuth": {
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "description": "Ecoparcel is a courier. We collect parcels and pallets across Europe and deliver them to a door, a locker or a parcel shop. With this API your shop or system books with us directly.\n\nThe address is `https://www.ecoparcel.eu/api/v2`. JSON goes in and comes out.\n\n## Get Your Key\n\nSign in on ecoparcel.eu, open My Integrations, then API. Send a key with every call as `Authorization: Bearer <key>`.\n\n- **Sandbox key** (`ecp_test_`): your key and your fields are checked, and you get sample answers and a sample label. Nothing is booked, charged or stored.\n- **Production key** (`ecp_live_`): orders and payments are real.\n\nKeep both on your server. A key that a web page sends is refused.\n\n## Create Your First Order\n\nOne call books, pays and returns the label. Try it with the Sandbox key first.\n\n```bash\ncurl https://www.ecoparcel.eu/api/v2/orders \\\n  -H \"Authorization: Bearer $ECOPARCEL_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"shipper\": {\n      \"contact_name\": \"Jonas Jonaitis\", \"address\": \"Ozo g. 25\", \"city\": \"Vilnius\",\n      \"postcode\": \"07150\", \"country\": \"LT\", \"phone\": \"+37060000000\", \"email\": \"shop@example.com\"\n    },\n    \"consignee\": {\n      \"contact_name\": \"Erika Mustermann\", \"address\": \"Invalidenstr. 117\", \"city\": \"Berlin\",\n      \"postcode\": \"10115\", \"country\": \"DE\", \"phone\": \"+4930000000\", \"email\": \"erika@example.com\"\n    },\n    \"parcels\": [{\n      \"weight\": 2, \"length\": 30, \"width\": 20, \"height\": 10,\n      \"description\": \"Books\", \"value\": \"45.00\"\n    }],\n    \"reference\": \"1042\",\n    \"pay\": true\n  }'\n```\n\nYou may leave out `shipper` when your account has a default sender in My Addresses, and `parcels`, or part of a parcel, when it has a default package in My Packages. Without that default the error names what is missing.\n\nThe answer:\n\n```json\n{\n  \"id\": \"K7M2QX\",\n  \"reference\": \"1042\",\n  \"status\": \"new\",\n  \"is_paid\": true,\n  \"price\": {\"net\": \"10.25\", \"vat\": \"2.15\", \"total\": \"12.40\", \"currency\": \"EUR\"},\n  \"collection_date\": \"2027-01-11\",\n  \"tracking_url\": \"https://www.ecoparcel.eu/tracking/K7M2QX/\",\n  \"label\": \"JVBERi0xLjcK...\"\n}\n```\n\n- **Payment:** from your balance, and from your saved card what the balance does not cover. Without `pay` the order is saved unpaid, without `label` and `tracking_url`, and nothing is charged.\n- **Label:** `label` is the PDF as base64. The call waits up to 60 seconds for it, so set your timeout above that. When it takes longer the answer comes without `label`: get it from `GET /orders/{order}/label`.\n- **No double orders:** the same `reference` again returns the first order and charges nothing.\n- **Everything else about an order** is in `GET /orders/{order}`, where `{order}` is our order id or your own `reference`.\n\n## Errors\n\n```json\n{\n  \"error\": {\n    \"code\": \"validation_error\",\n    \"message\": \"The value of the parcel is missing. Send it, or set a default package in My Packages.\",\n    \"field\": \"parcels.0.value\",\n    \"errors\": [{\n      \"field\": \"parcels.0.value\",\n      \"message\": \"The value of the parcel is missing. Send it, or set a default package in My Packages.\"\n    }],\n    \"details\": {},\n    \"request_id\": \"req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90\"\n  }\n}\n```\n\n`errors` lists every wrong or missing field at once, with what to do. Branch on `code`, never on the message. Quote `request_id` when you write to us.\n\n| Status | Means |\n|---|---|\n| 401 | The key is missing, wrong or deleted. |\n| 402 | The payment was refused. Nothing was charged. |\n| 404 | No such order on your account. |\n| 409 | The order does not allow this now, or the price is no longer the one you expected. |\n| 422 | A field is wrong or missing. |\n| 429 | Too many requests. `Retry-After` says how many seconds to wait. |\n| 500 | Our fault. Read the order before you send it again. |\n\n## Good To Know\n\n- Weights are kilograms, sizes centimetres, amounts EUR, times UTC. Countries are two letters.\n- 120 requests a minute per key, 60 per IP address without one.\n- New fields can appear in answers at any time: ignore the ones you do not know.\n- Ready-made clients for Python, TypeScript, PHP and C#, and a skill for AI coding assistants: [SDKs](https://www.ecoparcel.eu/docs/sdk/).\n- [API v1](https://www.ecoparcel.eu/docs/api/v1/) is no longer maintained.\n",
+    "title": "Ecoparcel API",
+    "version": "2.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v2/balance": {
+      "get": {
+        "description": "Your balance and what a payment can use now.",
+        "operationId": "get_balance",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Balance"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `key_expired`, `key_revoked`, `unauthorized`."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `browser_origin_refused`, `forbidden`, `insufficient_scope`."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `validation_error`."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `rate_limited`."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `internal_error`."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Get the balance",
+        "tags": [
+          "More"
+        ],
+        "x-ecoparcel-errors": [
+          "browser_origin_refused",
+          "forbidden",
+          "insufficient_scope",
+          "internal_error",
+          "key_expired",
+          "key_revoked",
+          "rate_limited",
+          "unauthorized",
+          "validation_error"
+        ],
+        "x-ecoparcel-public": false,
+        "x-ecoparcel-scope": "account:read"
+      }
+    },
+    "/api/v2/orders": {
+      "get": {
+        "description": "Your orders, newest first, wherever they were made: the API, the website or a shop.",
+        "operationId": "list_orders",
+        "parameters": [
+          {
+            "description": "Text in the id, reference, names or cities.",
+            "examples": {
+              "example0": {
+                "value": "Mustermann"
+              }
+            },
+            "in": "query",
+            "name": "search",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Text in the id, reference, names or cities.",
+              "examples": [
+                "Mustermann"
+              ],
+              "title": "Search"
+            }
+          },
+          {
+            "description": "Any of these; repeat the parameter.",
+            "examples": {
+              "example0": {
+                "value": [
+                  "in_transit"
+                ]
+              }
+            },
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "description": "Any of these; repeat the parameter.",
+              "examples": [
+                [
+                  "in_transit"
+                ]
+              ],
+              "items": {
+                "description": "Where an order stands. `draft` is not paid yet, `in_queue` is paid and being booked, `new` is booked.",
+                "enum": [
+                  "draft",
+                  "in_queue",
+                  "new",
+                  "in_transit",
+                  "partially_completed",
+                  "completed",
+                  "rejected",
+                  "cancelled",
+                  "refunded"
+                ],
+                "title": "OrderStatus",
+                "type": "string"
+              },
+              "title": "Status",
+              "type": "array"
+            }
+          },
+          {
+            "description": "`true` for paid orders only, `false` for unpaid ones only.",
+            "examples": {
+              "example0": {
+                "value": true
+              }
+            },
+            "in": "query",
+            "name": "is_paid",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "`true` for paid orders only, `false` for unpaid ones only.",
+              "examples": [
+                true
+              ],
+              "title": "Is Paid"
+            }
+          },
+          {
+            "description": "Only orders made here.",
+            "examples": {
+              "example0": {
+                "value": "woocommerce"
+              }
+            },
+            "in": "query",
+            "name": "source",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/OrderSource"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only orders made here.",
+              "examples": [
+                "woocommerce"
+              ]
+            }
+          },
+          {
+            "description": "Made on this day (UTC) or later.",
+            "examples": {
+              "example0": {
+                "value": "2027-01-01"
+              }
+            },
+            "in": "query",
+            "name": "created_from",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Made on this day (UTC) or later.",
+              "examples": [
+                "2027-01-01"
+              ],
+              "title": "Created From"
+            }
+          },
+          {
+            "description": "Made on this day (UTC) or earlier.",
+            "examples": {
+              "example0": {
+                "value": "2027-01-31"
+              }
+            },
+            "in": "query",
+            "name": "created_to",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Made on this day (UTC) or earlier.",
+              "examples": [
+                "2027-01-31"
+              ],
+              "title": "Created To"
+            }
+          },
+          {
+            "description": "Rows per page, at most 100.",
+            "examples": {
+              "example0": {
+                "value": 50
+              }
+            },
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "description": "Rows per page, at most 100.",
+              "examples": [
+                50
+              ],
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Rows to skip, at most 100000.",
+            "examples": {
+              "example0": {
+                "value": 0
+              }
+            },
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "description": "Rows to skip, at most 100000.",
+              "examples": [
+                0
+              ],
+              "maximum": 100000,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedOrderSummary"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `key_expired`, `key_revoked`, `unauthorized`."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `browser_origin_refused`, `forbidden`, `insufficient_scope`."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `validation_error`."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `rate_limited`."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `internal_error`."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "List orders",
+        "tags": [
+          "Start"
+        ],
+        "x-ecoparcel-errors": [
+          "browser_origin_refused",
+          "forbidden",
+          "insufficient_scope",
+          "internal_error",
+          "key_expired",
+          "key_revoked",
+          "rate_limited",
+          "unauthorized",
+          "validation_error"
+        ],
+        "x-ecoparcel-public": false,
+        "x-ecoparcel-scope": "orders:read"
+      },
+      "post": {
+        "description": "Send who sends, who receives and one entry for every parcel. With `pay: true` the answer is the paid order with its `label`.\n\n- **Without `pay`** the order is saved unpaid, with the status `draft`, and nothing is charged. Its answer has no `label` and no `tracking_url`.\n  An order nobody pays is deleted after 14 days.\n- **Left out:** `shipper` comes from your default sender in My Addresses, and `parcels`, or part of a parcel, from your default package in\n  My Packages. Without that default the order is refused, nothing is saved or charged, and the error names every missing field.\n- **No double orders:** the same `reference` again returns the first order and charges nothing, while that order is unpaid or waits for the courier.\n  Its label comes along when it is ready. With another recipient, address, parcel or service the same `reference` is a 409. Once the first order\n  is on its way, cancelled or refunded, the `reference` can start a new order. Without a `reference` every call is a new order.\n- **Lockers:** send a `transportation_type` with a locker and the nearest points are taken. To let your customer pick, save the order\n  without `pay`, show the points of `GET /service-points` and pay with the chosen ones. With no point nearby the order is saved without one,\n  and it cannot be paid until it has a point or a door service.\n- **Balance and card are not enough:** a 402. Nothing is saved or charged.\n- **202:** the payment is not confirmed yet and the order is kept. Do not pay again, read the order.\n- **The answer is short.** Everything else about the order is in `GET /orders/{order}`.",
+        "operationId": "create_order",
+        "parameters": [
+          {
+            "description": "Optional. Your own unique value for this write, so that sending it again is safe: the same key with the same body returns the first answer. With another body it is a 409.",
+            "example": "order-1042-attempt-1",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "maxLength": 255,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderReceipt"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "collection_date": "2027-01-11",
+                  "collection_dates": [
+                    "2027-01-11",
+                    "2027-01-12"
+                  ],
+                  "id": "K7M2QX",
+                  "is_paid": false,
+                  "price": {
+                    "currency": "EUR",
+                    "net": "10.25",
+                    "total": "12.40",
+                    "vat": "2.15"
+                  },
+                  "reference": "1042",
+                  "status": "draft"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/OrderReceipt"
+                }
+              }
+            },
+            "description": "Accepted"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `bad_request`."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `key_expired`, `key_revoked`, `unauthorized`."
+          },
+          "402": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `insufficient_balance`, `payment_failed`."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `browser_origin_refused`, `forbidden`, `insufficient_scope`."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `action_not_allowed`, `conflict`, `customs_not_applicable`, `customs_required`, `idempotency_conflict`, `idempotency_in_progress`, `idempotency_outcome_unknown`, `payment_in_progress`, `price_changed`."
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `payload_too_large`."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `route_not_served`, `validation_error`."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `rate_limited`."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `internal_error`."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Create an order",
+        "tags": [
+          "Start"
+        ],
+        "x-ecoparcel-errors": [
+          "action_not_allowed",
+          "bad_request",
+          "browser_origin_refused",
+          "conflict",
+          "customs_not_applicable",
+          "customs_required",
+          "forbidden",
+          "idempotency_conflict",
+          "idempotency_in_progress",
+          "idempotency_outcome_unknown",
+          "insufficient_balance",
+          "insufficient_scope",
+          "internal_error",
+          "key_expired",
+          "key_revoked",
+          "payload_too_large",
+          "payment_failed",
+          "payment_in_progress",
+          "price_changed",
+          "rate_limited",
+          "route_not_served",
+          "unauthorized",
+          "validation_error"
+        ],
+        "x-ecoparcel-idempotency": "optional",
+        "x-ecoparcel-public": false,
+        "x-ecoparcel-scope": "orders:write"
+      }
+    },
+    "/api/v2/orders/{order}": {
+      "get": {
+        "description": "The full order. `cancel` says what cancelling costs now.",
+        "operationId": "get_order",
+        "parameters": [
+          {
+            "description": "The order's id or your own `reference`.",
+            "examples": {
+              "example0": {
+                "value": "K7M2QX"
+              }
+            },
+            "in": "path",
+            "name": "order",
+            "required": true,
+            "schema": {
+              "description": "The order's id or your own `reference`.",
+              "examples": [
+                "K7M2QX"
+              ],
+              "maxLength": 32,
+              "title": "Order",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Order"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `key_expired`, `key_revoked`, `unauthorized`."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `browser_origin_refused`, `forbidden`, `insufficient_scope`."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `not_found`."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `validation_error`."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `rate_limited`."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `internal_error`."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Get an order",
+        "tags": [
+          "Start"
+        ],
+        "x-ecoparcel-errors": [
+          "browser_origin_refused",
+          "forbidden",
+          "insufficient_scope",
+          "internal_error",
+          "key_expired",
+          "key_revoked",
+          "not_found",
+          "rate_limited",
+          "unauthorized",
+          "validation_error"
+        ],
+        "x-ecoparcel-public": false,
+        "x-ecoparcel-scope": "orders:read"
+      },
+      "put": {
+        "description": "Send only what changes. The answer is the order with its new price. A paid order cannot be changed.",
+        "operationId": "update_order",
+        "parameters": [
+          {
+            "description": "The order's id or your own `reference`.",
+            "examples": {
+              "example0": {
+                "value": "K7M2QX"
+              }
+            },
+            "in": "path",
+            "name": "order",
+            "required": true,
+            "schema": {
+              "description": "The order's id or your own `reference`.",
+              "examples": [
+                "K7M2QX"
+              ],
+              "maxLength": 32,
+              "title": "Order",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Order"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `bad_request`."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `key_expired`, `key_revoked`, `unauthorized`."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `browser_origin_refused`, `forbidden`, `insufficient_scope`."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `not_found`."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `action_not_allowed`, `customs_not_applicable`, `payment_in_progress`."
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `payload_too_large`."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `route_not_served`, `validation_error`."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `rate_limited`."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `internal_error`."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Change an unpaid order",
+        "tags": [
+          "More"
+        ],
+        "x-ecoparcel-errors": [
+          "action_not_allowed",
+          "bad_request",
+          "browser_origin_refused",
+          "customs_not_applicable",
+          "forbidden",
+          "insufficient_scope",
+          "internal_error",
+          "key_expired",
+          "key_revoked",
+          "not_found",
+          "payload_too_large",
+          "payment_in_progress",
+          "rate_limited",
+          "route_not_served",
+          "unauthorized",
+          "validation_error"
+        ],
+        "x-ecoparcel-public": false,
+        "x-ecoparcel-scope": "orders:write"
+      }
+    },
+    "/api/v2/orders/{order}/cancel": {
+      "post": {
+        "description": "A paid order is cancelled and refunded in the same call, less the fee. `cancel` of the order shows the fee and the refund before you call.\n\n- **An unpaid order** is deleted.\n- **`waiting_for_courier`:** the courier has not confirmed yet, so nothing is refunded yet. Send the same call later to get the refund.\n- **An order the courier cancelled** is refunded with this call.",
+        "operationId": "cancel_order",
+        "parameters": [
+          {
+            "description": "The order's id or your own `reference`.",
+            "examples": {
+              "example0": {
+                "value": "K7M2QX"
+              }
+            },
+            "in": "path",
+            "name": "order",
+            "required": true,
+            "schema": {
+              "description": "The order's id or your own `reference`.",
+              "examples": [
+                "K7M2QX"
+              ],
+              "maxLength": 32,
+              "title": "Order",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Optional. Your own unique value for this write, so that sending it again is safe: the same key with the same body returns the first answer. With another body it is a 409.",
+            "example": "order-1042-attempt-1",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "maxLength": 255,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderCancel"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Cancellation"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `bad_request`."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `key_expired`, `key_revoked`, `unauthorized`."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `browser_origin_refused`, `forbidden`, `insufficient_scope`."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `not_found`."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `action_not_allowed`, `idempotency_conflict`, `idempotency_in_progress`, `idempotency_outcome_unknown`, `payment_in_progress`, `price_changed`."
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `payload_too_large`."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `validation_error`."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `rate_limited`."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `internal_error`."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `support_unavailable`."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Cancel an order",
+        "tags": [
+          "Start"
+        ],
+        "x-ecoparcel-errors": [
+          "action_not_allowed",
+          "bad_request",
+          "browser_origin_refused",
+          "forbidden",
+          "idempotency_conflict",
+          "idempotency_in_progress",
+          "idempotency_outcome_unknown",
+          "insufficient_scope",
+          "internal_error",
+          "key_expired",
+          "key_revoked",
+          "not_found",
+          "payload_too_large",
+          "payment_in_progress",
+          "price_changed",
+          "rate_limited",
+          "support_unavailable",
+          "unauthorized",
+          "validation_error"
+        ],
+        "x-ecoparcel-idempotency": "optional",
+        "x-ecoparcel-public": false,
+        "x-ecoparcel-scope": "orders:write"
+      }
+    },
+    "/api/v2/orders/{order}/label": {
+      "get": {
+        "description": "The label of every parcel of the order in one file. Name more orders in `orders` to print them together.",
+        "operationId": "get_label",
+        "parameters": [
+          {
+            "description": "The order's id or your own `reference`.",
+            "examples": {
+              "example0": {
+                "value": "K7M2QX"
+              }
+            },
+            "in": "path",
+            "name": "order",
+            "required": true,
+            "schema": {
+              "description": "The order's id or your own `reference`.",
+              "examples": [
+                "K7M2QX"
+              ],
+              "maxLength": 32,
+              "title": "Order",
+              "type": "string"
+            }
+          },
+          {
+            "description": "`zpl` is for label printers, `qr` for drop-off without a printer.",
+            "examples": {
+              "example0": {
+                "value": "pdf"
+              }
+            },
+            "in": "query",
+            "name": "format",
+            "required": false,
+            "schema": {
+              "allOf": [
+                {
+                  "description": "File type of a label. `qr` is the code that is scanned when you drop off without a printer.",
+                  "enum": [
+                    "pdf",
+                    "zpl",
+                    "qr"
+                  ],
+                  "title": "LabelFormat",
+                  "type": "string"
+                }
+              ],
+              "default": "pdf",
+              "description": "`zpl` is for label printers, `qr` for drop-off without a printer.",
+              "examples": [
+                "pdf"
+              ]
+            }
+          },
+          {
+            "description": "Paper size. Empty means your account's setting.",
+            "examples": {
+              "example0": {
+                "value": "A6"
+              }
+            },
+            "in": "query",
+            "name": "size",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/LabelSize"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Paper size. Empty means your account's setting.",
+              "examples": [
+                "A6"
+              ]
+            }
+          },
+          {
+            "description": "More orders for the same file; repeat the parameter.",
+            "examples": {
+              "example0": {
+                "value": [
+                  "P3T9WD"
+                ]
+              }
+            },
+            "in": "query",
+            "name": "orders",
+            "required": false,
+            "schema": {
+              "description": "More orders for the same file; repeat the parameter.",
+              "examples": [
+                [
+                  "P3T9WD"
+                ]
+              ],
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 49,
+              "title": "Orders",
+              "type": "array"
+            }
+          },
+          {
+            "description": "`customs_invoice` is the paper that travels with a parcel across the EU border.",
+            "examples": {
+              "example0": {
+                "value": "label"
+              }
+            },
+            "in": "query",
+            "name": "document",
+            "required": false,
+            "schema": {
+              "allOf": [
+                {
+                  "description": "Which file of an order: its label, or the customs invoice that travels with a parcel across the EU border.",
+                  "enum": [
+                    "label",
+                    "customs_invoice"
+                  ],
+                  "title": "OrderFile",
+                  "type": "string"
+                }
+              ],
+              "default": "label",
+              "description": "`customs_invoice` is the paper that travels with a parcel across the EU border.",
+              "examples": [
+                "label"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              },
+              "application/zpl": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              },
+              "image/png": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "The file."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `key_expired`, `key_revoked`, `unauthorized`."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `browser_origin_refused`, `forbidden`, `insufficient_scope`."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `not_found`."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `action_not_allowed`, `customs_not_applicable`, `document_not_ready`."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `validation_error`."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `rate_limited`."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `internal_error`."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Download the label",
+        "tags": [
+          "Start"
+        ],
+        "x-ecoparcel-errors": [
+          "action_not_allowed",
+          "browser_origin_refused",
+          "customs_not_applicable",
+          "document_not_ready",
+          "forbidden",
+          "insufficient_scope",
+          "internal_error",
+          "key_expired",
+          "key_revoked",
+          "not_found",
+          "rate_limited",
+          "unauthorized",
+          "validation_error"
+        ],
+        "x-ecoparcel-public": false,
+        "x-ecoparcel-scope": "orders:read"
+      }
+    },
+    "/api/v2/orders/{order}/pay": {
+      "post": {
+        "description": "Pay from your balance, and from your saved card what the balance does not cover. The answer is the paid order with its `label`.\n\n- **Lockers:** send the points your customer chose as `shipper_point` and `consignee_point`. An order that needs a point and has none is a 409.\n- **A refused payment** is a 402: nothing is charged, and the order stays unpaid with the chosen points.\n- **202:** the payment is not confirmed yet. Do not pay again, read the order.",
+        "operationId": "pay_order",
+        "parameters": [
+          {
+            "description": "The order's id or your own `reference`.",
+            "examples": {
+              "example0": {
+                "value": "K7M2QX"
+              }
+            },
+            "in": "path",
+            "name": "order",
+            "required": true,
+            "schema": {
+              "description": "The order's id or your own `reference`.",
+              "examples": [
+                "K7M2QX"
+              ],
+              "maxLength": 32,
+              "title": "Order",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Optional. Your own unique value for this write, so that sending it again is safe: the same key with the same body returns the first answer. With another body it is a 409.",
+            "example": "order-1042-attempt-1",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "maxLength": 255,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderPay"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderReceipt"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "collection_date": "2027-01-11",
+                  "collection_dates": [
+                    "2027-01-11",
+                    "2027-01-12"
+                  ],
+                  "id": "K7M2QX",
+                  "is_paid": false,
+                  "price": {
+                    "currency": "EUR",
+                    "net": "10.25",
+                    "total": "12.40",
+                    "vat": "2.15"
+                  },
+                  "reference": "1042",
+                  "status": "draft"
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/OrderReceipt"
+                }
+              }
+            },
+            "description": "Accepted"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `bad_request`."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `key_expired`, `key_revoked`, `unauthorized`."
+          },
+          "402": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `insufficient_balance`, `payment_failed`."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `browser_origin_refused`, `forbidden`, `insufficient_scope`."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `not_found`."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `action_not_allowed`, `customs_required`, `idempotency_conflict`, `idempotency_in_progress`, `idempotency_outcome_unknown`, `payment_in_progress`, `price_changed`."
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `payload_too_large`."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `validation_error`."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `rate_limited`."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `internal_error`."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Pay an unpaid order",
+        "tags": [
+          "More"
+        ],
+        "x-ecoparcel-errors": [
+          "action_not_allowed",
+          "bad_request",
+          "browser_origin_refused",
+          "customs_required",
+          "forbidden",
+          "idempotency_conflict",
+          "idempotency_in_progress",
+          "idempotency_outcome_unknown",
+          "insufficient_balance",
+          "insufficient_scope",
+          "internal_error",
+          "key_expired",
+          "key_revoked",
+          "not_found",
+          "payload_too_large",
+          "payment_failed",
+          "payment_in_progress",
+          "price_changed",
+          "rate_limited",
+          "unauthorized",
+          "validation_error"
+        ],
+        "x-ecoparcel-idempotency": "optional",
+        "x-ecoparcel-public": false,
+        "x-ecoparcel-scope": "payments:write"
+      }
+    },
+    "/api/v2/quotes": {
+      "post": {
+        "description": "What a shipment costs with each service that can take it, cheapest first. No order is made.\n\nA country and a postcode are enough as an address. Works without a key too, at the price for a private customer: then send `shipper` and\n`parcels`, because a visitor has no defaults.",
+        "operationId": "get_quote",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuoteCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Quote"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `bad_request`."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `key_expired`, `key_revoked`, `unauthorized`."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `browser_origin_refused`, `insufficient_scope`."
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `payload_too_large`."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `route_not_served`, `validation_error`."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `rate_limited`."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `internal_error`."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {}
+        ],
+        "summary": "Get a price",
+        "tags": [
+          "Start"
+        ],
+        "x-ecoparcel-errors": [
+          "bad_request",
+          "browser_origin_refused",
+          "insufficient_scope",
+          "internal_error",
+          "key_expired",
+          "key_revoked",
+          "payload_too_large",
+          "rate_limited",
+          "route_not_served",
+          "unauthorized",
+          "validation_error"
+        ],
+        "x-ecoparcel-public": true,
+        "x-ecoparcel-read-only": true,
+        "x-ecoparcel-scope": "quotes:read"
+      }
+    },
+    "/api/v2/service-points": {
+      "get": {
+        "description": "The lockers and parcel shops this order can use, within 10 km of each address, nearest first. Send the chosen `id`s when you pay.",
+        "operationId": "list_service_points",
+        "parameters": [
+          {
+            "description": "The order's id or your own `reference`.",
+            "examples": {
+              "example0": {
+                "value": "K7M2QX"
+              }
+            },
+            "in": "query",
+            "name": "order",
+            "required": true,
+            "schema": {
+              "description": "The order's id or your own `reference`.",
+              "examples": [
+                "K7M2QX"
+              ],
+              "maxLength": 32,
+              "title": "Order",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServicePoints"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `key_expired`, `key_revoked`, `unauthorized`."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `browser_origin_refused`, `forbidden`, `insufficient_scope`."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `not_found`."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `validation_error`."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `rate_limited`."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `internal_error`."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Find lockers for an order",
+        "tags": [
+          "Start"
+        ],
+        "x-ecoparcel-errors": [
+          "browser_origin_refused",
+          "forbidden",
+          "insufficient_scope",
+          "internal_error",
+          "key_expired",
+          "key_revoked",
+          "not_found",
+          "rate_limited",
+          "unauthorized",
+          "validation_error"
+        ],
+        "x-ecoparcel-public": false,
+        "x-ecoparcel-scope": "orders:read"
+      }
+    },
+    "/api/v2/tracking/{code}": {
+      "get": {
+        "description": "Where a shipment is, parcel by parcel. Your own order needs only its code. For any other shipment, or without a key, add the `postcode` of either address.",
+        "operationId": "get_tracking",
+        "parameters": [
+          {
+            "description": "Order id, parcel id or your own `reference`.",
+            "examples": {
+              "example0": {
+                "value": "K7M2QX"
+              }
+            },
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "schema": {
+              "description": "Order id, parcel id or your own `reference`.",
+              "examples": [
+                "K7M2QX"
+              ],
+              "maxLength": 32,
+              "title": "Code",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Postcode of either address. Only for a shipment that is not yours.",
+            "examples": {
+              "example0": {
+                "value": "10115"
+              }
+            },
+            "in": "query",
+            "name": "postcode",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 16,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Postcode of either address. Only for a shipment that is not yours.",
+              "examples": [
+                "10115"
+              ],
+              "title": "Postcode"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Tracking"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `key_expired`, `key_revoked`, `unauthorized`."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `browser_origin_refused`, `insufficient_scope`."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `not_found`."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `validation_error`."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `rate_limited`, `too_many_invalid_lookups`."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `internal_error`."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {}
+        ],
+        "summary": "Track a parcel",
+        "tags": [
+          "Start"
+        ],
+        "x-ecoparcel-errors": [
+          "browser_origin_refused",
+          "insufficient_scope",
+          "internal_error",
+          "key_expired",
+          "key_revoked",
+          "not_found",
+          "rate_limited",
+          "too_many_invalid_lookups",
+          "unauthorized",
+          "validation_error"
+        ],
+        "x-ecoparcel-public": true,
+        "x-ecoparcel-scope": "orders:read"
+      }
+    },
+    "/api/v2/webhooks": {
+      "delete": {
+        "description": "Stop sending events to an address.",
+        "operationId": "delete_webhook",
+        "parameters": [
+          {
+            "description": "The address to stop sending to.",
+            "examples": {
+              "example0": {
+                "value": "https://shop.example.com/webhooks/ecoparcel"
+              }
+            },
+            "in": "query",
+            "name": "url",
+            "required": true,
+            "schema": {
+              "description": "The address to stop sending to.",
+              "examples": [
+                "https://shop.example.com/webhooks/ecoparcel"
+              ],
+              "format": "uri",
+              "maxLength": 2083,
+              "minLength": 1,
+              "title": "Url",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `key_expired`, `key_revoked`, `unauthorized`."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `browser_origin_refused`, `forbidden`, `insufficient_scope`."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `not_found`."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `validation_error`."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `rate_limited`."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `internal_error`."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Delete a webhook",
+        "tags": [
+          "More"
+        ],
+        "x-ecoparcel-errors": [
+          "browser_origin_refused",
+          "forbidden",
+          "insufficient_scope",
+          "internal_error",
+          "key_expired",
+          "key_revoked",
+          "not_found",
+          "rate_limited",
+          "unauthorized",
+          "validation_error"
+        ],
+        "x-ecoparcel-public": false,
+        "x-ecoparcel-scope": "webhooks:write"
+      },
+      "get": {
+        "description": "Every address that receives events, newest first.",
+        "operationId": "list_webhooks",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebhookList"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `key_expired`, `key_revoked`, `unauthorized`."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `browser_origin_refused`, `forbidden`, `insufficient_scope`."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `validation_error`."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `rate_limited`."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `internal_error`."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "List webhooks",
+        "tags": [
+          "More"
+        ],
+        "x-ecoparcel-errors": [
+          "browser_origin_refused",
+          "forbidden",
+          "insufficient_scope",
+          "internal_error",
+          "key_expired",
+          "key_revoked",
+          "rate_limited",
+          "unauthorized",
+          "validation_error"
+        ],
+        "x-ecoparcel-public": false,
+        "x-ecoparcel-scope": "webhooks:write"
+      },
+      "post": {
+        "description": "We POST an event to your address when something happens to an order. The answer holds the signing secret, shown only this once.\n\n- **Answer with a 2xx within 10 seconds.** Anything else is tried again, up to five more times.\n- **Check the signature** before you trust an event. It follows [Standard Webhooks](https://www.standardwebhooks.com/), with the headers\n  `webhook-id`, `webhook-timestamp` and `webhook-signature`. Every SDK checks it in one call.\n- **The same event can arrive twice.** Its `webhook-id` is the same both times.\n- **To change the events** of an address, delete its webhook and create it again.",
+        "operationId": "create_webhook",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WebhookCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebhookWithSecret"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `bad_request`."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `key_expired`, `key_revoked`, `unauthorized`."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `browser_origin_refused`, `forbidden`, `insufficient_scope`."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `conflict`, `webhook_limit`."
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `payload_too_large`."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `validation_error`."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `rate_limited`."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `internal_error`."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Create a webhook",
+        "tags": [
+          "More"
+        ],
+        "x-ecoparcel-errors": [
+          "bad_request",
+          "browser_origin_refused",
+          "conflict",
+          "forbidden",
+          "insufficient_scope",
+          "internal_error",
+          "key_expired",
+          "key_revoked",
+          "payload_too_large",
+          "rate_limited",
+          "unauthorized",
+          "validation_error",
+          "webhook_limit"
+        ],
+        "x-ecoparcel-public": false,
+        "x-ecoparcel-scope": "webhooks:write"
+      }
+    }
+  },
+  "servers": [
+    {
+      "description": "Production",
+      "url": "https://www.ecoparcel.eu"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Start"
+    },
+    {
+      "name": "More"
+    }
+  ],
+  "webhooks": {
+    "label.ready": {
+      "post": {
+        "description": "The label can be downloaded.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LabelReadyEvent"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "summary": "label.ready",
+        "tags": [
+          "Webhook events"
+        ]
+      }
+    },
+    "order.booked": {
+      "post": {
+        "description": "An order was booked.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderBookedEvent"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "summary": "order.booked",
+        "tags": [
+          "Webhook events"
+        ]
+      }
+    },
+    "order.cancelled": {
+      "post": {
+        "description": "An order was cancelled.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderCancelledEvent"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "summary": "order.cancelled",
+        "tags": [
+          "Webhook events"
+        ]
+      }
+    },
+    "order.delivered": {
+      "post": {
+        "description": "Every parcel of the order was delivered.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderDeliveredEvent"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "summary": "order.delivered",
+        "tags": [
+          "Webhook events"
+        ]
+      }
+    },
+    "order.paid": {
+      "post": {
+        "description": "An order was paid.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderPaidEvent"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "summary": "order.paid",
+        "tags": [
+          "Webhook events"
+        ]
+      }
+    },
+    "order.refunded": {
+      "post": {
+        "description": "Money for an order was paid back.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderRefundedEvent"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "summary": "order.refunded",
+        "tags": [
+          "Webhook events"
+        ]
+      }
+    },
+    "surcharge.added": {
+      "post": {
+        "description": "A weight surcharge was added to an order.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SurchargeAddedEvent"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "summary": "surcharge.added",
+        "tags": [
+          "Webhook events"
+        ]
+      }
+    },
+    "tracking.updated": {
+      "post": {
+        "description": "A parcel's tracking status changed.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TrackingUpdatedEvent"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "summary": "tracking.updated",
+        "tags": [
+          "Webhook events"
+        ]
+      }
+    }
+  }
+}

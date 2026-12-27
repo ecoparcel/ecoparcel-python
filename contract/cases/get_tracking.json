@@ -1,0 +1,53 @@
+{
+  "arguments": [
+    "K7M2QX"
+  ],
+  "attempts": 1,
+  "operationId": "get_tracking",
+  "options": {
+    "postcode": "10115"
+  },
+  "request": {
+    "method": "GET",
+    "path": "/api/v2/tracking/K7M2QX",
+    "query": [
+      [
+        "postcode",
+        "10115"
+      ]
+    ]
+  },
+  "responses": [
+    {
+      "body": {
+        "collection_date": "2027-01-11",
+        "destination_country": "DE",
+        "estimated_delivery_date": "2027-01-15",
+        "order_id": "K7M2QX",
+        "origin_country": "LT",
+        "parcels": [
+          {
+            "events": [
+              {
+                "city": "Kaunas",
+                "code": "0301",
+                "comment": "Hub Kaunas",
+                "country": "LT",
+                "description": "Parcel arrived at the sorting centre",
+                "occurred_at": "2027-01-12T06:14:00Z",
+                "status": "in_transit"
+              }
+            ],
+            "parcel_id": "K7M2QX01",
+            "status": "in_transit"
+          }
+        ],
+        "status": "in_transit"
+      },
+      "headers": {
+        "Request-Id": "req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90"
+      },
+      "status": 200
+    }
+  ]
+}

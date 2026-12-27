@@ -1,0 +1,142 @@
+{
+  "action_not_allowed": {
+    "family": "ConflictError",
+    "message": "The order does not allow this now.",
+    "status": 409
+  },
+  "bad_request": {
+    "family": "BadRequestError",
+    "message": "The request could not be read.",
+    "status": 400
+  },
+  "browser_origin_refused": {
+    "family": "PermissionDeniedError",
+    "message": "An API key must never be sent from a web page. Delete this key in My Integrations and call the API from your server.",
+    "status": 403
+  },
+  "conflict": {
+    "family": "ConflictError",
+    "message": "The current state of the resource does not allow this.",
+    "status": 409
+  },
+  "customs_not_applicable": {
+    "family": "ConflictError",
+    "message": "This route needs no customs declaration.",
+    "status": 409
+  },
+  "customs_required": {
+    "family": "ConflictError",
+    "message": "This route needs a customs declaration before the order can be paid.",
+    "status": 409
+  },
+  "document_not_ready": {
+    "family": "ConflictError",
+    "message": "The file is not ready yet. Ask again later.",
+    "status": 409
+  },
+  "forbidden": {
+    "family": "PermissionDeniedError",
+    "message": "This key may not make this call.",
+    "status": 403
+  },
+  "idempotency_conflict": {
+    "family": "IdempotencyError",
+    "message": "This Idempotency-Key was already used for a different request.",
+    "status": 409
+  },
+  "idempotency_in_progress": {
+    "family": "IdempotencyError",
+    "message": "The first request with this Idempotency-Key has not finished.",
+    "status": 409
+  },
+  "idempotency_outcome_unknown": {
+    "family": "ConflictError",
+    "message": "The first request with this Idempotency-Key never finished. Read the order to see what happened before you send a new one.",
+    "status": 409
+  },
+  "insufficient_balance": {
+    "family": "PaymentError",
+    "message": "Your balance does not cover the total and there is no saved card. Nothing was charged. Top up your balance or save a card.",
+    "status": 402
+  },
+  "insufficient_scope": {
+    "family": "PermissionDeniedError",
+    "message": "This key lacks the permission this call needs. It is named in details.",
+    "status": 403
+  },
+  "internal_error": {
+    "family": "ServerError",
+    "message": "Something failed on our side. Read the order before you send it again.",
+    "status": 500
+  },
+  "key_expired": {
+    "family": "AuthenticationError",
+    "message": "This API key has expired.",
+    "status": 401
+  },
+  "key_revoked": {
+    "family": "AuthenticationError",
+    "message": "This API key was stopped. Create a new one in My Integrations.",
+    "status": 401
+  },
+  "not_found": {
+    "family": "NotFoundError",
+    "message": "Nothing with this id belongs to your account.",
+    "status": 404
+  },
+  "payload_too_large": {
+    "family": "ApiError",
+    "message": "The request body is too large.",
+    "status": 413
+  },
+  "payment_failed": {
+    "family": "PaymentError",
+    "message": "The payment was refused. Nothing was charged.",
+    "status": 402
+  },
+  "payment_in_progress": {
+    "family": "ConflictError",
+    "message": "Another payment for this order is under way. Nothing was charged now.",
+    "status": 409
+  },
+  "price_changed": {
+    "family": "PriceChangedError",
+    "message": "The price is no longer the expected total. Nothing was charged; the new price is in details.",
+    "status": 409
+  },
+  "rate_limited": {
+    "family": "RateLimitError",
+    "message": "Too many requests. Wait for the seconds in Retry-After.",
+    "status": 429
+  },
+  "route_not_served": {
+    "family": "ValidationError",
+    "message": "We do not ship these parcels on this route.",
+    "status": 422
+  },
+  "support_unavailable": {
+    "family": "ServerError",
+    "message": "The request could not be handed to our team, so nothing was changed. Try again later.",
+    "status": 503
+  },
+  "too_many_invalid_lookups": {
+    "family": "RateLimitError",
+    "message": "Too many wrong tracking codes or postcodes from this address. Try again in an hour.",
+    "status": 429
+  },
+  "unauthorized": {
+    "family": "AuthenticationError",
+    "message": "Send a valid API key or access token as \"Authorization: Bearer <key>\".",
+    "status": 401
+  },
+  "validation_error": {
+    "family": "ValidationError",
+    "message": "The request does not match the schema.",
+    "status": 422
+  },
+  "webhook_limit": {
+    "family": "ConflictError",
+    "message": "An account can have 10 webhooks. Delete one first.",
+    "status": 409
+  }
+}

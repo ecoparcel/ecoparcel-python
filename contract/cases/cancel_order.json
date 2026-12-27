@@ -1,0 +1,39 @@
+{
+  "arguments": [
+    "K7M2QX"
+  ],
+  "attempts": 1,
+  "operationId": "cancel_order",
+  "options": {},
+  "request": {
+    "body": {
+      "expected_fee": "2.00",
+      "refund_to": "balance"
+    },
+    "idempotencyKey": "fixture-key-1",
+    "method": "POST",
+    "path": "/api/v2/orders/K7M2QX/cancel",
+    "query": []
+  },
+  "responses": [
+    {
+      "body": {
+        "cancellation": "done",
+        "fee": {
+          "amount": "2.00",
+          "currency": "EUR"
+        },
+        "id": "K7M2QX",
+        "refund": {
+          "amount": "10.40",
+          "currency": "EUR"
+        },
+        "refunded_to": "balance"
+      },
+      "headers": {
+        "Request-Id": "req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90"
+      },
+      "status": 200
+    }
+  ]
+}

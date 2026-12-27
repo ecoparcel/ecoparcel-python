@@ -1,0 +1,87 @@
+{
+  "arguments": [
+    "K7M2QX"
+  ],
+  "attempts": 3,
+  "operationId": "pay_order",
+  "options": {},
+  "request": {
+    "body": {
+      "consignee_point": "184223",
+      "expected_total": "12.40",
+      "label_format": "pdf",
+      "label_size": "A6",
+      "shipper_point": "90211",
+      "wait_for_label": true
+    },
+    "idempotencyKey": "fixture-key-1",
+    "method": "POST",
+    "path": "/api/v2/orders/K7M2QX/pay",
+    "query": []
+  },
+  "responses": [
+    {
+      "body": {
+        "error": {
+          "code": "internal_error",
+          "details": {},
+          "errors": [],
+          "field": null,
+          "message": "Something failed on our side. Read the order before you send it again.",
+          "request_id": "req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90"
+        }
+      },
+      "headers": {
+        "Request-Id": "req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90"
+      },
+      "status": 500
+    },
+    {
+      "body": {
+        "error": {
+          "code": "rate_limited",
+          "details": {},
+          "errors": [],
+          "field": null,
+          "message": "Too many requests. Wait for the seconds in Retry-After.",
+          "request_id": "req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90"
+        }
+      },
+      "headers": {
+        "RateLimit-Limit": "120",
+        "RateLimit-Remaining": "0",
+        "RateLimit-Reset": "3",
+        "Request-Id": "req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90",
+        "Retry-After": "3"
+      },
+      "status": 429
+    },
+    {
+      "absent": {
+        "collection_dates": [],
+        "consignee_point": null,
+        "shipper_point": null,
+        "warnings": []
+      },
+      "body": {
+        "collection_date": "2027-01-11",
+        "id": "K7M2QX",
+        "is_paid": true,
+        "label": "JVBERi0xLjcK",
+        "price": {
+          "currency": "EUR",
+          "net": "10.25",
+          "total": "12.40",
+          "vat": "2.15"
+        },
+        "reference": "1042",
+        "status": "new",
+        "tracking_url": "https://www.ecoparcel.eu/tracking/K7M2QX/"
+      },
+      "headers": {
+        "Request-Id": "req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90"
+      },
+      "status": 200
+    }
+  ]
+}

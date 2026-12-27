@@ -1,0 +1,74 @@
+{
+  "arguments": [],
+  "attempts": 1,
+  "operationId": "create_order",
+  "options": {},
+  "request": {
+    "body": {
+      "consignee": {
+        "address": "Invalidenstr. 117",
+        "city": "Berlin",
+        "contact_name": "Erika Mustermann",
+        "country": "DE",
+        "email": "erika@example.com",
+        "phone": "+4930000000",
+        "postcode": "10115"
+      },
+      "parcels": [
+        {
+          "description": "Books",
+          "height": 10,
+          "length": 30,
+          "value": "45.00",
+          "weight": 2,
+          "width": 20
+        }
+      ],
+      "pay": true,
+      "reference": "1042",
+      "shipper": {
+        "address": "Ozo g. 25",
+        "city": "Vilnius",
+        "contact_name": "Jonas Jonaitis",
+        "country": "LT",
+        "email": "shop@example.com",
+        "phone": "+37060000000",
+        "postcode": "07150"
+      },
+      "transportation_type": "door_to_door"
+    },
+    "idempotencyKey": "fixture-key-1",
+    "method": "POST",
+    "path": "/api/v2/orders",
+    "query": []
+  },
+  "responses": [
+    {
+      "absent": {
+        "collection_dates": [],
+        "consignee_point": null,
+        "shipper_point": null,
+        "warnings": []
+      },
+      "body": {
+        "collection_date": "2027-01-11",
+        "id": "K7M2QX",
+        "is_paid": true,
+        "label": "JVBERi0xLjcK",
+        "price": {
+          "currency": "EUR",
+          "net": "10.25",
+          "total": "12.40",
+          "vat": "2.15"
+        },
+        "reference": "1042",
+        "status": "new",
+        "tracking_url": "https://www.ecoparcel.eu/tracking/K7M2QX/"
+      },
+      "headers": {
+        "Request-Id": "req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90"
+      },
+      "status": 201
+    }
+  ]
+}

@@ -24,6 +24,7 @@ ORDER: models.OrderCreate = {
         'email': 'erika@example.com',
     },
     'parcels': [{'weight': 2, 'length': 30, 'width': 20, 'height': 10, 'description': 'Books', 'value': '45.00'}],
+    'currency': 'EUR',
     'reference': '1042',
     'expected_total': '12.40',
     'pay': True,

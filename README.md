@@ -104,6 +104,7 @@ Each file runs on its own and reads the key from `ECOPARCEL_API_KEY`, for exampl
 
 - **Input and answers.** Input is keyword arguments and dictionaries, answers are dataclasses, and both are typed. An order kept in one dictionary is sent as `client.create_order(**order)`.
 - **Label.** `order.label` is the PDF as base64. An unpaid order has no label, and a paid one has none when the label took longer than 60 seconds: then call `client.get_label(order.id)` later.
+- **Currency.** Values are in EUR unless the call names another currency: `currency='PLN'` on a quote, an order or a parcel estimate means every value sent in that call is in that currency, and a quote answers its prices in it too. Payments are always in EUR.
 - **Errors.** Every refusal is an `ApiError` with `code`, `message`, `field`, `errors`, `details`, `status` and `request_id`. `errors` lists every wrong or missing field. Catch a class (`ValidationError`, `PriceChangedError`, `PaymentError`, `RateLimitError`) or compare `code`. A call that got no answer raises `TransportError`.
 - **Retries.** A failed call is sent again up to two times, only where that is safe: nothing is ordered or charged twice. Each attempt waits up to 90 seconds, because an order waits up to 60 for its label. Change both with `Ecoparcel(key, timeout=..., retries=...)`.
 - **Lists.** `paginate(client.list_orders, is_paid=True)` walks every page.

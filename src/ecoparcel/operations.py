@@ -17,6 +17,41 @@ class Operations:
     def __init__(self, connection: Connection) -> None:
         self.connection = connection
 
+    def list_addresses(self, /, *, limit: int | None = None, offset: int | None = None) -> models.PagedSavedAddress:
+        """List saved addresses.
+
+        The addresses of My Addresses, the default sender first, then the newest. To send from one, put it in `shipper` of a price or an order.
+        """
+        return self.connection.call(models.PagedSavedAddress, 'GET', '/api/v2/addresses', query={'limit': limit, 'offset': offset})
+
+    def create_address(self, /, **body: Unpack[models.AddressCreate]) -> models.SavedAddress:
+        """Save an address.
+
+        Add an address to My Addresses. One you already have is not saved twice: the answer is the saved one.
+        """
+        return self.connection.call(models.SavedAddress, 'POST', '/api/v2/addresses', body=body)
+
+    def find_addresses(self, query: str, /, *, country: str | None = None, limit: int | None = None) -> models.FoundAddresses:
+        """Find an address.
+
+        Addresses that match a text, with their coordinates: for a search box above a map of lockers. Data © OpenStreetMap contributors.
+        """
+        return self.connection.call(models.FoundAddresses, 'GET', '/api/v2/addresses/search', query={'query': query, 'country': country, 'limit': limit})
+
+    def delete_address(self, address_id: str, /) -> None:
+        """Delete a saved address.
+
+        Take an address out of My Addresses. Orders you already made keep their addresses.
+        """
+        self.connection.send('DELETE', path_with('/api/v2/addresses/{address_id}', address_id))
+
+    def update_address(self, address_id: str, /, **body: Unpack[models.AddressUpdate]) -> models.SavedAddress:
+        """Change a saved address.
+
+        Send only what changes. Orders you already made keep their addresses.
+        """
+        return self.connection.call(models.SavedAddress, 'PUT', path_with('/api/v2/addresses/{address_id}', address_id), body=body)
+
     def get_balance(self, /) -> models.Balance:
         """Get the balance.
 
@@ -65,6 +100,8 @@ class Operations:
 
         - **Without `pay`** the order is saved unpaid, with the status `draft`, and nothing is charged. Its answer has no `label` and no `tracking_url`.
           An order nobody pays is deleted after 14 days.
+        - **Recipient not known yet:** without `pay` a `consignee` with only its `country` is enough. Send the rest with `PUT /orders/{order}`; the price can
+          change with the postcode. Until the recipient is complete paying is a 409, and `errors` names every missing field.
         - **Left out:** `shipper` comes from your default sender in My Addresses, and `parcels`, or part of a parcel, from your default package in
           My Packages. Without that default the order is refused, nothing is saved or charged, and the error names every missing field.
         - **No double orders:** the same `reference` again returns the first order and charges nothing, while that order is unpaid or waits for the courier.
@@ -90,6 +127,8 @@ class Operations:
         """Change an unpaid order.
 
         Send only what changes. The answer is the order with its new price. A paid order cannot be changed.
+
+        When the address or the parcels leave an order without a service, its next change needs a `transportation_type`.
         """
         return self.connection.call(models.Order, 'PUT', path_with('/api/v2/orders/{order}', order), body=body)
 
@@ -130,12 +169,55 @@ class Operations:
         Pay from your balance, and from your saved card what the balance does not cover. The answer is the paid order with its `label`.
 
         - **Lockers:** send the points your customer chose as `shipper_point` and `consignee_point`. An order that needs a point and has none is a 409.
+        - **An incomplete order** is a 409, and `errors` names every missing or wrong field.
         - **A refused payment** is a 402: nothing is charged, and the order stays unpaid with the chosen points.
         - **202:** the payment is not confirmed yet. Do not pay again, read the order.
         """
         return self.connection.call(
             models.OrderReceipt, 'POST', path_with('/api/v2/orders/{order}/pay', order), body=body, idempotency_key=key_or_new(idempotency_key)
         )
+
+    def list_packages(self, /) -> models.PackageList:
+        """List packages.
+
+        The packages of My Packages. `POST /packages/estimate` packs your products into them.
+        """
+        return self.connection.call(models.PackageList, 'GET', '/api/v2/packages')
+
+    def create_package(self, /, **body: Unpack[models.PackageCreate]) -> models.Package:
+        """Save a package.
+
+        Add a package to My Packages.
+        """
+        return self.connection.call(models.Package, 'POST', '/api/v2/packages', body=body)
+
+    def estimate_parcels(self, /, **body: Unpack[models.ItemsToPack]) -> models.EstimatedParcels:
+        """Estimate the parcels.
+
+        Which parcels your products travel in: send the products, and use the answer as `parcels` of a price or an order, with the same `currency`.
+        Nothing is saved.
+
+        - **The package:** the smallest one of My Packages that holds all products by volume, less its `packing_share`, and is as long as the longest one.
+        - **More than one parcel:** when no package holds them all, the largest is filled first. A parcel weighs at most 30 kg, unless one product alone is
+          heavier. A product that fits no package is a parcel of its own size.
+        - **No packages in My Packages:** the products are stacked, and each parcel has the size of its stack, up to 30 kg.
+        - **A product without all three sizes:** all products are one parcel in your default package. Without a default package that is a 422.
+        """
+        return self.connection.call(models.EstimatedParcels, 'POST', '/api/v2/packages/estimate', body=body, read_only=True)
+
+    def delete_package(self, package_id: str, /) -> None:
+        """Delete a package.
+
+        Take a package out of My Packages. Orders you already made keep their parcels.
+        """
+        self.connection.send('DELETE', path_with('/api/v2/packages/{package_id}', package_id))
+
+    def update_package(self, package_id: str, /, **body: Unpack[models.PackageUpdate]) -> models.Package:
+        """Change a package.
+
+        Send only what changes. Orders you already made keep their parcels.
+        """
+        return self.connection.call(models.Package, 'PUT', path_with('/api/v2/packages/{package_id}', package_id), body=body)
 
     def get_quote(self, /, **body: Unpack[models.QuoteCreate]) -> models.Quote:
         """Get a price.
@@ -147,12 +229,18 @@ class Operations:
         """
         return self.connection.call(models.Quote, 'POST', '/api/v2/quotes', body=body, read_only=True)
 
-    def list_service_points(self, order: str, /) -> models.ServicePoints:
+    def list_service_points(
+        self, order: str, /, *, latitude: float | None = None, longitude: float | None = None, limit: int | None = None
+    ) -> models.ServicePoints:
         """Find lockers for an order.
 
         The lockers and parcel shops this order can use, within 10 km of each address, nearest first. Send the chosen `id`s when you pay.
+
+        With `latitude` and `longitude` both sides are searched around that spot, for example one from `GET /addresses/search`.
         """
-        return self.connection.call(models.ServicePoints, 'GET', '/api/v2/service-points', query={'order': order})
+        return self.connection.call(
+            models.ServicePoints, 'GET', '/api/v2/service-points', query={'order': order, 'latitude': latitude, 'longitude': longitude, 'limit': limit}
+        )
 
     def get_tracking(self, code: str, /, *, postcode: str | None = None) -> models.Tracking:
         """Track a parcel.

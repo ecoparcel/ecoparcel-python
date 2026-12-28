@@ -1,0 +1,47 @@
+{
+  "arguments": [],
+  "attempts": 1,
+  "operationId": "estimate_parcels",
+  "options": {},
+  "request": {
+    "body": {
+      "currency": "EUR",
+      "items": [
+        {
+          "height": 2,
+          "length": 25,
+          "name": "Cotton T-shirt",
+          "quantity": 2,
+          "value": "22.50",
+          "weight": 0.2,
+          "width": 20
+        }
+      ]
+    },
+    "method": "POST",
+    "path": "/api/v2/packages/estimate",
+    "query": []
+  },
+  "responses": [
+    {
+      "body": {
+        "parcels": [
+          {
+            "description": "Cotton T-shirt",
+            "height": 10,
+            "length": 30,
+            "name": "Small box",
+            "package": "4821",
+            "value": "45.00",
+            "weight": 0.4,
+            "width": 20
+          }
+        ]
+      },
+      "headers": {
+        "Request-Id": "req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90"
+      },
+      "status": 200
+    }
+  ]
+}

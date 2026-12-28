@@ -1,0 +1,50 @@
+{
+  "arguments": [
+    "Invalidenstr. 117, Berlin"
+  ],
+  "attempts": 1,
+  "operationId": "find_addresses",
+  "options": {
+    "country": "DE",
+    "limit": 5
+  },
+  "request": {
+    "method": "GET",
+    "path": "/api/v2/addresses/search",
+    "query": [
+      [
+        "query",
+        "Invalidenstr. 117, Berlin"
+      ],
+      [
+        "country",
+        "DE"
+      ],
+      [
+        "limit",
+        "5"
+      ]
+    ]
+  },
+  "responses": [
+    {
+      "body": {
+        "items": [
+          {
+            "address": "Invalidenstr. 117",
+            "city": "Berlin",
+            "country": "DE",
+            "label": "Invalidenstr. 117, 10115 Berlin, Deutschland",
+            "latitude": 52.5308,
+            "longitude": 13.3847,
+            "postcode": "10115"
+          }
+        ]
+      },
+      "headers": {
+        "Request-Id": "req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90"
+      },
+      "status": 200
+    }
+  ]
+}

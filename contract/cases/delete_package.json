@@ -1,0 +1,21 @@
+{
+  "arguments": [
+    "4821"
+  ],
+  "attempts": 1,
+  "operationId": "delete_package",
+  "options": {},
+  "request": {
+    "method": "DELETE",
+    "path": "/api/v2/packages/4821",
+    "query": []
+  },
+  "responses": [
+    {
+      "headers": {
+        "Request-Id": "req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90"
+      },
+      "status": 204
+    }
+  ]
+}

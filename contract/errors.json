@@ -4,6 +4,11 @@
     "message": "The order does not allow this now.",
     "status": 409
   },
+  "address_search_unavailable": {
+    "family": "ServerError",
+    "message": "The address search does not answer now. Try again later.",
+    "status": 503
+  },
   "bad_request": {
     "family": "BadRequestError",
     "message": "The request could not be read.",

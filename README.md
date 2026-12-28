@@ -6,7 +6,7 @@
 
 [Ecoparcel](https://www.ecoparcel.eu/) · [Developer docs](https://www.ecoparcel.eu/docs/) · [API reference](https://www.ecoparcel.eu/docs/api/) · [All SDKs](https://www.ecoparcel.eu/docs/sdk/)
 
-Ecoparcel is a courier for parcels and pallets across Europe. This SDK has one method for each of the 14 calls of the Ecoparcel API v2. Python 3.11 or newer; the only dependency is `httpx`.
+Ecoparcel is a courier for parcels and pallets across Europe. This SDK has one method for each of the 24 calls of the Ecoparcel API v2. Python 3.11 or newer; the only dependency is `httpx`.
 
 ```bash
 pip install ecoparcel
@@ -72,8 +72,18 @@ Wherever a call takes an `order`, pass our order id or your own `reference`.
 | `client.get_label(order)` | Download the label file |
 | `client.get_tracking(code)` | Track a shipment |
 | `client.list_service_points(order)` | Lockers and parcel shops for an order |
+| `client.find_addresses(query)` | Find an address and its coordinates |
 | `client.update_order(order, ...)` | Change an unpaid order |
 | `client.pay_order(order, ...)` | Pay an unpaid order |
+| `client.list_packages()` | List the packages of My Packages |
+| `client.create_package(...)` | Save a package |
+| `client.update_package(package_id, ...)` | Change a package |
+| `client.delete_package(package_id)` | Delete a package |
+| `client.estimate_parcels(items=[...])` | Which parcels your products travel in |
+| `client.list_addresses(...)` | List the addresses of My Addresses |
+| `client.create_address(...)` | Save an address |
+| `client.update_address(address_id, ...)` | Change a saved address |
+| `client.delete_address(address_id)` | Delete a saved address |
 | `client.get_balance()` | Your balance and what a payment can use |
 | `client.list_webhooks()` | List webhooks |
 | `client.create_webhook(url=..., events=[...])` | Add a webhook. Its `secret` is shown once |

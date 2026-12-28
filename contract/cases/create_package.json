@@ -1,0 +1,40 @@
+{
+  "arguments": [],
+  "attempts": 1,
+  "operationId": "create_package",
+  "options": {},
+  "request": {
+    "body": {
+      "height": 10,
+      "is_default": true,
+      "length": 30,
+      "name": "Small box",
+      "packing_share": 10,
+      "value": "45.00",
+      "weight": 2,
+      "width": 20
+    },
+    "method": "POST",
+    "path": "/api/v2/packages",
+    "query": []
+  },
+  "responses": [
+    {
+      "body": {
+        "height": 10,
+        "id": "4821",
+        "is_default": true,
+        "length": 30,
+        "name": "Small box",
+        "packing_share": 10,
+        "value": "45.00",
+        "weight": 2,
+        "width": 20
+      },
+      "headers": {
+        "Request-Id": "req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90"
+      },
+      "status": 201
+    }
+  ]
+}

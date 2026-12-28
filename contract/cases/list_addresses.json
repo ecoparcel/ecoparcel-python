@@ -1,0 +1,50 @@
+{
+  "arguments": [],
+  "attempts": 1,
+  "operationId": "list_addresses",
+  "options": {
+    "limit": 50,
+    "offset": 0
+  },
+  "request": {
+    "method": "GET",
+    "path": "/api/v2/addresses",
+    "query": [
+      [
+        "limit",
+        "50"
+      ],
+      [
+        "offset",
+        "0"
+      ]
+    ]
+  },
+  "responses": [
+    {
+      "body": {
+        "count": 128,
+        "items": [
+          {
+            "address": "Calle Mayor 5",
+            "city": "Madrid",
+            "company": "Example Shop",
+            "contact_name": "Carlos Moreno",
+            "country": "ES",
+            "county": "Madrid",
+            "email": "shop@example.com",
+            "id": "7305",
+            "is_default_recipient": false,
+            "is_default_sender": true,
+            "phone": "+34910000000",
+            "postcode": "28013"
+          }
+        ]
+      },
+      "headers": {
+        "Request-Id": "req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90"
+      },
+      "status": 200
+    }
+  ]
+}

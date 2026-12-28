@@ -36,6 +36,35 @@
       "Orders"
     ]
   },
+  "create_address": {
+    "errors": [
+      "bad_request",
+      "browser_origin_refused",
+      "forbidden",
+      "insufficient_scope",
+      "internal_error",
+      "key_expired",
+      "key_revoked",
+      "payload_too_large",
+      "rate_limited",
+      "unauthorized",
+      "validation_error"
+    ],
+    "http_method": "POST",
+    "idempotency": "none",
+    "paginated": false,
+    "path": "/api/v2/addresses",
+    "public": false,
+    "read_only": false,
+    "request": "AddressCreate",
+    "responses": {
+      "201": "SavedAddress"
+    },
+    "scope": "account:write",
+    "tags": [
+      "Addresses"
+    ]
+  },
   "create_order": {
     "errors": [
       "action_not_allowed",
@@ -78,6 +107,35 @@
       "Orders"
     ]
   },
+  "create_package": {
+    "errors": [
+      "bad_request",
+      "browser_origin_refused",
+      "forbidden",
+      "insufficient_scope",
+      "internal_error",
+      "key_expired",
+      "key_revoked",
+      "payload_too_large",
+      "rate_limited",
+      "unauthorized",
+      "validation_error"
+    ],
+    "http_method": "POST",
+    "idempotency": "none",
+    "paginated": false,
+    "path": "/api/v2/packages",
+    "public": false,
+    "read_only": false,
+    "request": "PackageCreate",
+    "responses": {
+      "201": "Package"
+    },
+    "scope": "account:write",
+    "tags": [
+      "Packages"
+    ]
+  },
   "create_webhook": {
     "errors": [
       "bad_request",
@@ -109,6 +167,62 @@
       "Webhooks"
     ]
   },
+  "delete_address": {
+    "errors": [
+      "browser_origin_refused",
+      "forbidden",
+      "insufficient_scope",
+      "internal_error",
+      "key_expired",
+      "key_revoked",
+      "not_found",
+      "rate_limited",
+      "unauthorized",
+      "validation_error"
+    ],
+    "http_method": "DELETE",
+    "idempotency": "none",
+    "paginated": false,
+    "path": "/api/v2/addresses/{address_id}",
+    "public": false,
+    "read_only": false,
+    "request": null,
+    "responses": {
+      "204": null
+    },
+    "scope": "account:write",
+    "tags": [
+      "Addresses"
+    ]
+  },
+  "delete_package": {
+    "errors": [
+      "browser_origin_refused",
+      "forbidden",
+      "insufficient_scope",
+      "internal_error",
+      "key_expired",
+      "key_revoked",
+      "not_found",
+      "rate_limited",
+      "unauthorized",
+      "validation_error"
+    ],
+    "http_method": "DELETE",
+    "idempotency": "none",
+    "paginated": false,
+    "path": "/api/v2/packages/{package_id}",
+    "public": false,
+    "read_only": false,
+    "request": null,
+    "responses": {
+      "204": null
+    },
+    "scope": "account:write",
+    "tags": [
+      "Packages"
+    ]
+  },
   "delete_webhook": {
     "errors": [
       "browser_origin_refused",
@@ -135,6 +249,63 @@
     "scope": "webhooks:write",
     "tags": [
       "Webhooks"
+    ]
+  },
+  "estimate_parcels": {
+    "errors": [
+      "bad_request",
+      "browser_origin_refused",
+      "forbidden",
+      "insufficient_scope",
+      "internal_error",
+      "key_expired",
+      "key_revoked",
+      "payload_too_large",
+      "rate_limited",
+      "unauthorized",
+      "validation_error"
+    ],
+    "http_method": "POST",
+    "idempotency": "none",
+    "paginated": false,
+    "path": "/api/v2/packages/estimate",
+    "public": false,
+    "read_only": true,
+    "request": "ItemsToPack",
+    "responses": {
+      "200": "EstimatedParcels"
+    },
+    "scope": "quotes:read",
+    "tags": [
+      "Packages"
+    ]
+  },
+  "find_addresses": {
+    "errors": [
+      "address_search_unavailable",
+      "browser_origin_refused",
+      "forbidden",
+      "insufficient_scope",
+      "internal_error",
+      "key_expired",
+      "key_revoked",
+      "rate_limited",
+      "unauthorized",
+      "validation_error"
+    ],
+    "http_method": "GET",
+    "idempotency": "none",
+    "paginated": false,
+    "path": "/api/v2/addresses/search",
+    "public": false,
+    "read_only": true,
+    "request": null,
+    "responses": {
+      "200": "FoundAddresses"
+    },
+    "scope": "quotes:read",
+    "tags": [
+      "Lockers"
     ]
   },
   "get_balance": {
@@ -280,6 +451,33 @@
       "Tracking"
     ]
   },
+  "list_addresses": {
+    "errors": [
+      "browser_origin_refused",
+      "forbidden",
+      "insufficient_scope",
+      "internal_error",
+      "key_expired",
+      "key_revoked",
+      "rate_limited",
+      "unauthorized",
+      "validation_error"
+    ],
+    "http_method": "GET",
+    "idempotency": "none",
+    "paginated": true,
+    "path": "/api/v2/addresses",
+    "public": false,
+    "read_only": true,
+    "request": null,
+    "responses": {
+      "200": "PagedSavedAddress"
+    },
+    "scope": "account:read",
+    "tags": [
+      "Addresses"
+    ]
+  },
   "list_orders": {
     "errors": [
       "browser_origin_refused",
@@ -305,6 +503,33 @@
     "scope": "orders:read",
     "tags": [
       "Orders"
+    ]
+  },
+  "list_packages": {
+    "errors": [
+      "browser_origin_refused",
+      "forbidden",
+      "insufficient_scope",
+      "internal_error",
+      "key_expired",
+      "key_revoked",
+      "rate_limited",
+      "unauthorized",
+      "validation_error"
+    ],
+    "http_method": "GET",
+    "idempotency": "none",
+    "paginated": false,
+    "path": "/api/v2/packages",
+    "public": false,
+    "read_only": true,
+    "request": null,
+    "responses": {
+      "200": "PackageList"
+    },
+    "scope": "account:read",
+    "tags": [
+      "Packages"
     ]
   },
   "list_service_points": {
@@ -402,6 +627,36 @@
       "Orders"
     ]
   },
+  "update_address": {
+    "errors": [
+      "bad_request",
+      "browser_origin_refused",
+      "forbidden",
+      "insufficient_scope",
+      "internal_error",
+      "key_expired",
+      "key_revoked",
+      "not_found",
+      "payload_too_large",
+      "rate_limited",
+      "unauthorized",
+      "validation_error"
+    ],
+    "http_method": "PUT",
+    "idempotency": "none",
+    "paginated": false,
+    "path": "/api/v2/addresses/{address_id}",
+    "public": false,
+    "read_only": false,
+    "request": "AddressUpdate",
+    "responses": {
+      "200": "SavedAddress"
+    },
+    "scope": "account:write",
+    "tags": [
+      "Addresses"
+    ]
+  },
   "update_order": {
     "errors": [
       "action_not_allowed",
@@ -434,6 +689,36 @@
     "scope": "orders:write",
     "tags": [
       "Orders"
+    ]
+  },
+  "update_package": {
+    "errors": [
+      "bad_request",
+      "browser_origin_refused",
+      "forbidden",
+      "insufficient_scope",
+      "internal_error",
+      "key_expired",
+      "key_revoked",
+      "not_found",
+      "payload_too_large",
+      "rate_limited",
+      "unauthorized",
+      "validation_error"
+    ],
+    "http_method": "PUT",
+    "idempotency": "none",
+    "paginated": false,
+    "path": "/api/v2/packages/{package_id}",
+    "public": false,
+    "read_only": false,
+    "request": "PackageUpdate",
+    "responses": {
+      "200": "Package"
+    },
+    "scope": "account:write",
+    "tags": [
+      "Packages"
     ]
   }
 }

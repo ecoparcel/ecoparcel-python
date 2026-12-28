@@ -23,6 +23,7 @@
         "postcode": "10115"
       },
       "consignee_point": "184223",
+      "currency": "EUR",
       "customs": {
         "consignee": {
           "is_company": true,

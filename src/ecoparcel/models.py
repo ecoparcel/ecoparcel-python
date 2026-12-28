@@ -51,6 +51,60 @@ WebhookEventType = Literal[
 ]
 
 
+class AddressCreate(TypedDict):
+    """An address to save in My Addresses."""
+
+    address: str
+    """Street, house and flat in one line."""
+    city: str
+    """City."""
+    contact_name: str
+    """Person the courier asks for."""
+    country: str
+    """Two-letter country code."""
+    email: str
+    """Email address."""
+    phone: str
+    """Phone number. Without a country code it is read as a number of `country`."""
+    postcode: str
+    """Postcode as written locally."""
+    company: NotRequired[str | None]
+    """Company name."""
+    county: NotRequired[str | None]
+    """County or region, where the country uses one."""
+    is_default_recipient: NotRequired[bool | None]
+    """Mark it as the default recipient. The one before stops being it."""
+    is_default_sender: NotRequired[bool | None]
+    """Make it the sender of every order that names none. The one before stops being it."""
+
+
+class AddressUpdate(TypedDict):
+    """What to change on a saved address. What you leave out stays; an empty text clears `company` or `county`."""
+
+    address: NotRequired[str | None]
+    """Street, house and flat in one line."""
+    city: NotRequired[str | None]
+    """City."""
+    company: NotRequired[str | None]
+    """Company name."""
+    contact_name: NotRequired[str | None]
+    """Person the courier asks for."""
+    country: NotRequired[str | None]
+    """Two-letter country code."""
+    county: NotRequired[str | None]
+    """County or region, where the country uses one."""
+    email: NotRequired[str | None]
+    """Email address."""
+    is_default_recipient: NotRequired[bool | None]
+    """`true` marks it as the default recipient. The one before stops being it."""
+    is_default_sender: NotRequired[bool | None]
+    """`true` makes it the sender of every order that names none. The one before stops being it."""
+    phone: NotRequired[str | None]
+    """Phone number. Without a country code it is read as a number of `country`."""
+    postcode: NotRequired[str | None]
+    """Postcode as written locally."""
+
+
 class CustomsInput(TypedDict):
     """The whole declaration. It replaces an earlier one."""
 
@@ -80,7 +134,7 @@ class CustomsItemInput(TypedDict):
     quantity: int
     """Number of pieces."""
     unit_value: str
-    """Value of one piece in EUR."""
+    """Value of one piece, in the `currency` of the call. Without one it is EUR."""
     gtin: NotRequired[str | None]
     """Barcode number (EAN, UPC)."""
     manufacturer_product_id: NotRequired[str | None]
@@ -100,27 +154,55 @@ class CustomsPartyInput(TypedDict):
     """Tax numbers of this party. Left out for the shipper: the ones saved on your account. An empty list declares none."""
 
 
-class OrderAddress(TypedDict):
-    """One end of a shipment."""
+class Item(TypedDict):
+    """A product to send. Weight, sizes and value are of one piece."""
 
-    address: str
-    """Street, house and flat in one line."""
-    city: str
-    """City."""
-    contact_name: str
-    """Person the courier asks for."""
+    name: str
+    """Its name. The names of the products in a parcel become its `description`."""
+    quantity: int
+    """How many pieces."""
+    weight: float
+    """Weight of one piece in kilograms."""
+    height: NotRequired[float | None]
+    """Height of one piece in centimetres."""
+    length: NotRequired[float | None]
+    """Length of one piece in centimetres."""
+    value: NotRequired[str | None]
+    """Value of one piece, in the `currency` of the call. Without one it is EUR."""
+    width: NotRequired[float | None]
+    """Width of one piece in centimetres."""
+
+
+class ItemsToPack(TypedDict):
+    """The products of one shipment."""
+
+    items: Sequence[Item]
+    """Every product of the shipment."""
+    currency: NotRequired[str | None]
+    """Currency of every `value` in this call and in its answer. Nothing is converted. Empty means EUR."""
+
+
+class OrderAddress(TypedDict):
+    """One end of a shipment. The sender needs every field but `company` and `county`. So does the recipient when the order is paid; an unpaid order can do with the country."""
+
     country: str
     """Two-letter country code."""
-    email: str
-    """Gets the tracking messages."""
-    phone: str
-    """Phone number with country code."""
-    postcode: str
-    """Postcode as written locally."""
+    address: NotRequired[str]
+    """Street, house and flat in one line."""
+    city: NotRequired[str]
+    """City."""
     company: NotRequired[str | None]
     """Company name."""
+    contact_name: NotRequired[str]
+    """Person the courier asks for."""
     county: NotRequired[str | None]
     """County or region, where the country uses one."""
+    email: NotRequired[str]
+    """Gets the tracking messages."""
+    phone: NotRequired[str]
+    """Phone number. Without a country code it is read as a number of `country`."""
+    postcode: NotRequired[str]
+    """Postcode as written locally."""
 
 
 class OrderCancel(TypedDict):
@@ -136,11 +218,13 @@ class OrderCreate(TypedDict):
     """A new order. Sender and parcels can be left out when you have a default for them."""
 
     consignee: OrderAddress
-    """Who receives."""
+    """Who receives. Without `pay` the country is enough and the rest can come later."""
     add_ons: NotRequired[Sequence[AddOn]]
     """Extras to buy with the order."""
     collection_date: NotRequired[str | None]
     """Pickup day. Empty means the first possible one."""
+    currency: NotRequired[str | None]
+    """Currency of this call: of every `value` of `parcels` and `unit_value` of `customs`. We turn them into EUR at our daily rate. Empty means EUR. Prices, `expected_total` and every charge stay in EUR."""
     customs: NotRequired[CustomsInput | None]
     """Declaration for a route out of the EU. Needed before the order is paid."""
     expected_total: NotRequired[str | None]
@@ -195,6 +279,8 @@ class OrderUpdate(TypedDict):
     """Replaces the whole address."""
     consignee_point: NotRequired[str | None]
     """Where the parcel is collected: an `id` from `GET /service-points`."""
+    currency: NotRequired[str | None]
+    """Currency of this call: of every `value` of `parcels` and `unit_value` of `customs`. We turn them into EUR at our daily rate. Empty means EUR. Prices, `expected_total` and every charge stay in EUR."""
     customs: NotRequired[CustomsInput | None]
     """Replaces the whole declaration."""
     parcels: NotRequired[Sequence[Parcel] | None]
@@ -211,6 +297,48 @@ class OrderUpdate(TypedDict):
     """`economy` is the cheapest."""
 
 
+class PackageCreate(TypedDict):
+    """A package to save in My Packages."""
+
+    height: float
+    """Height in centimetres."""
+    length: float
+    """Length in centimetres."""
+    name: str
+    """Its name."""
+    weight: float
+    """Weight in kilograms, used when a call names none. At least 1."""
+    width: float
+    """Width in centimetres."""
+    is_default: NotRequired[bool | None]
+    """Make it the default package. The one before stops being it."""
+    packing_share: NotRequired[int | None]
+    """Percent of the volume kept for packing material, 0 to 50. Empty means 10."""
+    value: NotRequired[str | None]
+    """Value in EUR, used when a call names none. Empty means 1.00."""
+
+
+class PackageUpdate(TypedDict):
+    """What to change on a package. What you leave out stays."""
+
+    height: NotRequired[float | None]
+    """Height in centimetres."""
+    is_default: NotRequired[bool | None]
+    """`true` makes it the default package. The one before stops being it."""
+    length: NotRequired[float | None]
+    """Length in centimetres."""
+    name: NotRequired[str | None]
+    """Its name."""
+    packing_share: NotRequired[int | None]
+    """Percent of the volume kept for packing material, 0 to 50."""
+    value: NotRequired[str | None]
+    """Value in EUR, used when a call names none."""
+    weight: NotRequired[float | None]
+    """Weight in kilograms, used when a call names none. At least 1."""
+    width: NotRequired[float | None]
+    """Width in centimetres."""
+
+
 class Parcel(TypedDict):
     """One parcel or pallet, packaging included. What you leave out comes from your default package in My Packages."""
 
@@ -221,7 +349,7 @@ class Parcel(TypedDict):
     length: NotRequired[float | None]
     """Length in centimetres."""
     value: NotRequired[str | None]
-    """Value of the contents in EUR."""
+    """Value of the contents, in the `currency` of the call. Without one it is EUR."""
     weight: NotRequired[float | None]
     """Weight in kilograms."""
     width: NotRequired[float | None]
@@ -246,7 +374,7 @@ class QuoteAddress(TypedDict):
     email: NotRequired[str]
     """Gets the tracking messages."""
     phone: NotRequired[str]
-    """Phone number with country code."""
+    """Phone number. Without a country code it is read as a number of `country`."""
     postcode: NotRequired[str | None]
     """Postcode as written locally."""
 
@@ -258,6 +386,8 @@ class QuoteCreate(TypedDict):
     """Where the parcel goes."""
     collection_date: NotRequired[str | None]
     """Pickup day. Empty means the first possible one."""
+    currency: NotRequired[str | None]
+    """Currency of this call, at our daily rate: every `value` you send is in it, and so are the prices of the answer. Empty means EUR. `expected_total` of an order and every charge are in EUR."""
     package_type: NotRequired[PackageType]
     """Parcels or pallets."""
     parcels: NotRequired[Sequence[Parcel] | None]
@@ -344,6 +474,64 @@ class Cancellation:
     """What you got back. Empty while nothing was refunded."""
     refunded_to: RefundTo | str | None = None
     """Where the money went. A card refund that is not possible stays on the balance."""
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class EstimatedParcel:
+    """A parcel your products travel in. Send its size, weight, `description` and `value` as one entry of `parcels` in a price or an order, with the same `currency`."""
+
+    height: float
+    """Height in centimetres."""
+    length: float
+    """Length in centimetres."""
+    weight: float
+    """Weight of all its products in kilograms."""
+    width: float
+    """Width in centimetres."""
+    description: str | None = None
+    """What is inside, from the names of the products."""
+    name: str | None = None
+    """Name of that package."""
+    package: str | None = None
+    """Id of the package of My Packages it is in. Empty for a size of its own."""
+    value: str | None = None
+    """Value of all its products, in the `currency` of the call. Without one it is EUR. When no product has a value above 0 it is the one of your default package, or empty: the order then fills it in."""
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class EstimatedParcels:
+    """How we would pack your products."""
+
+    parcels: list[EstimatedParcel]
+    """Every parcel of the shipment."""
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class FoundAddress:
+    """An address on the map. What the map does not know is empty."""
+
+    label: str
+    """The whole address in one line, to show in a list."""
+    latitude: float
+    """Latitude."""
+    longitude: float
+    """Longitude."""
+    address: str | None = None
+    """Street and number."""
+    city: str | None = None
+    """City."""
+    country: str | None = None
+    """Two-letter country code."""
+    postcode: str | None = None
+    """Postcode."""
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class FoundAddresses:
+    """The addresses that match, best match first."""
+
+    items: list[FoundAddress]
+    """Best match first. Empty when nothing matches."""
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -575,12 +763,54 @@ class OrderSummary:
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
+class Package:
+    """A package of My Packages."""
+
+    height: float
+    """Height in centimetres."""
+    id: str
+    """Package id."""
+    is_default: bool
+    """True for the default package."""
+    length: float
+    """Length in centimetres."""
+    name: str
+    """Its name."""
+    packing_share: int
+    """Percent of the volume kept for packing material."""
+    value: str
+    """Value in EUR, used when a call names none."""
+    weight: float
+    """Weight in kilograms, used when a call names none."""
+    width: float
+    """Width in centimetres."""
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class PackageList:
+    """Every package of the account."""
+
+    items: list[Package]
+    """The default one first, then the newest."""
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
 class PagedOrderSummary:
     """One page of a list of OrderSummary."""
 
     count: int
     """Rows that match in total, not only on this page."""
     items: list[OrderSummary]
+    """The rows of this page."""
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class PagedSavedAddress:
+    """One page of a list of SavedAddress."""
+
+    count: int
+    """Rows that match in total, not only on this page."""
+    items: list[SavedAddress]
     """The rows of this page."""
 
 
@@ -675,6 +905,36 @@ class Refund:
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
+class SavedAddress:
+    """An address of My Addresses."""
+
+    address: str
+    """Street, house and flat."""
+    city: str
+    """City."""
+    contact_name: str
+    """Person the courier asks for."""
+    country: str
+    """Two-letter country code."""
+    email: str
+    """Email address."""
+    id: str
+    """Address id."""
+    is_default_recipient: bool
+    """True for the default recipient."""
+    is_default_sender: bool
+    """True for the sender of every order that names none."""
+    phone: str
+    """Phone number."""
+    postcode: str
+    """Postcode."""
+    company: str | None = None
+    """Company name."""
+    county: str | None = None
+    """County or region."""
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
 class ServicePoint:
     """A locker or parcel shop."""
 
@@ -699,12 +959,12 @@ class ServicePoint:
     description: str | None = None
     """Often opening hours or how to find it."""
     distance_km: float | None = None
-    """Kilometres from the address of the order."""
+    """Kilometres from the address of the order, or from the spot you sent."""
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class ServicePoints:
-    """The points this order can use, nearest first. A side where the courier comes to the door is empty."""
+    """The points this order can use, nearest first. A side where the courier comes to the door is empty, and so is one without an address."""
 
     consignee_points: list[ServicePoint]
     """Where the recipient can collect it."""

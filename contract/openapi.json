@@ -131,6 +131,342 @@
         "title": "Address",
         "type": "object"
       },
+      "AddressCreate": {
+        "additionalProperties": false,
+        "description": "An address to save in My Addresses.",
+        "properties": {
+          "address": {
+            "description": "Street, house and flat in one line.",
+            "examples": [
+              "Calle Mayor 5"
+            ],
+            "maxLength": 70,
+            "minLength": 1,
+            "title": "Address",
+            "type": "string"
+          },
+          "city": {
+            "description": "City.",
+            "examples": [
+              "Madrid"
+            ],
+            "maxLength": 50,
+            "minLength": 1,
+            "title": "City",
+            "type": "string"
+          },
+          "company": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Company name.",
+            "examples": [
+              "Example Shop"
+            ],
+            "title": "Company"
+          },
+          "contact_name": {
+            "description": "Person the courier asks for.",
+            "examples": [
+              "Carlos Moreno"
+            ],
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Contact Name",
+            "type": "string"
+          },
+          "country": {
+            "description": "Two-letter country code.",
+            "examples": [
+              "ES"
+            ],
+            "pattern": "^[A-Z]{2}$",
+            "title": "Country",
+            "type": "string"
+          },
+          "county": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "County or region, where the country uses one.",
+            "examples": [
+              "Madrid"
+            ],
+            "title": "County"
+          },
+          "email": {
+            "description": "Email address.",
+            "examples": [
+              "shop@example.com"
+            ],
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Email",
+            "type": "string"
+          },
+          "is_default_recipient": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Mark it as the default recipient. The one before stops being it.",
+            "examples": [
+              false
+            ],
+            "title": "Is Default Recipient"
+          },
+          "is_default_sender": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Make it the sender of every order that names none. The one before stops being it.",
+            "examples": [
+              true
+            ],
+            "title": "Is Default Sender"
+          },
+          "phone": {
+            "description": "Phone number. Without a country code it is read as a number of `country`.",
+            "examples": [
+              "+34910000000"
+            ],
+            "maxLength": 32,
+            "minLength": 1,
+            "title": "Phone",
+            "type": "string"
+          },
+          "postcode": {
+            "description": "Postcode as written locally.",
+            "examples": [
+              "28013"
+            ],
+            "maxLength": 16,
+            "minLength": 1,
+            "title": "Postcode",
+            "type": "string"
+          }
+        },
+        "required": [
+          "contact_name",
+          "phone",
+          "email",
+          "address",
+          "city",
+          "postcode",
+          "country"
+        ],
+        "title": "AddressCreate",
+        "type": "object"
+      },
+      "AddressUpdate": {
+        "additionalProperties": false,
+        "description": "What to change on a saved address. What you leave out stays; an empty text clears `company` or `county`.",
+        "properties": {
+          "address": {
+            "anyOf": [
+              {
+                "maxLength": 70,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Street, house and flat in one line.",
+            "examples": [
+              "Calle Mayor 5"
+            ],
+            "title": "Address"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "maxLength": 50,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "City.",
+            "examples": [
+              "Madrid"
+            ],
+            "title": "City"
+          },
+          "company": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Company name.",
+            "examples": [
+              "Example Shop"
+            ],
+            "title": "Company"
+          },
+          "contact_name": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Person the courier asks for.",
+            "examples": [
+              "Carlos Moreno"
+            ],
+            "title": "Contact Name"
+          },
+          "country": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Z]{2}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Two-letter country code.",
+            "examples": [
+              "ES"
+            ],
+            "title": "Country"
+          },
+          "county": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "County or region, where the country uses one.",
+            "examples": [
+              "Madrid"
+            ],
+            "title": "County"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Email address.",
+            "examples": [
+              "shop@example.com"
+            ],
+            "title": "Email"
+          },
+          "is_default_recipient": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`true` marks it as the default recipient. The one before stops being it.",
+            "examples": [
+              false
+            ],
+            "title": "Is Default Recipient"
+          },
+          "is_default_sender": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`true` makes it the sender of every order that names none. The one before stops being it.",
+            "examples": [
+              true
+            ],
+            "title": "Is Default Sender"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "maxLength": 32,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Phone number. Without a country code it is read as a number of `country`.",
+            "examples": [
+              "+34910000000"
+            ],
+            "title": "Phone"
+          },
+          "postcode": {
+            "anyOf": [
+              {
+                "maxLength": 16,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Postcode as written locally.",
+            "examples": [
+              "28013"
+            ],
+            "title": "Postcode"
+          }
+        },
+        "title": "AddressUpdate",
+        "type": "object"
+      },
       "Balance": {
         "description": "Money on the account.",
         "properties": {
@@ -444,7 +780,7 @@
             "type": "integer"
           },
           "unit_value": {
-            "description": "Value of one piece in EUR.",
+            "description": "Value of one piece, in the `currency` of the call. Without one it is EUR.",
             "examples": [
               "12.50"
             ],
@@ -583,6 +919,130 @@
         "title": "ErrorEnvelope",
         "type": "object"
       },
+      "EstimatedParcel": {
+        "description": "A parcel your products travel in. Send its size, weight, `description` and `value` as one entry of `parcels` in a price or an order, with the same `currency`.",
+        "properties": {
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What is inside, from the names of the products.",
+            "examples": [
+              "Cotton T-shirt"
+            ],
+            "title": "Description"
+          },
+          "height": {
+            "description": "Height in centimetres.",
+            "examples": [
+              10
+            ],
+            "title": "Height",
+            "type": "number"
+          },
+          "length": {
+            "description": "Length in centimetres.",
+            "examples": [
+              30
+            ],
+            "title": "Length",
+            "type": "number"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Name of that package.",
+            "examples": [
+              "Small box"
+            ],
+            "title": "Name"
+          },
+          "package": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Id of the package of My Packages it is in. Empty for a size of its own.",
+            "examples": [
+              "4821"
+            ],
+            "title": "Package"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "pattern": "^-?\\d+(\\.\\d{1,2})?$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Value of all its products, in the `currency` of the call. Without one it is EUR. When no product has a value above 0 it is the one of your default package, or empty: the order then fills it in.",
+            "examples": [
+              "45.00"
+            ],
+            "title": "Value"
+          },
+          "weight": {
+            "description": "Weight of all its products in kilograms.",
+            "examples": [
+              0.4
+            ],
+            "title": "Weight",
+            "type": "number"
+          },
+          "width": {
+            "description": "Width in centimetres.",
+            "examples": [
+              20
+            ],
+            "title": "Width",
+            "type": "number"
+          }
+        },
+        "required": [
+          "length",
+          "width",
+          "height",
+          "weight"
+        ],
+        "title": "EstimatedParcel",
+        "type": "object"
+      },
+      "EstimatedParcels": {
+        "description": "How we would pack your products.",
+        "properties": {
+          "parcels": {
+            "description": "Every parcel of the shipment.",
+            "items": {
+              "$ref": "#/components/schemas/EstimatedParcel"
+            },
+            "title": "Parcels",
+            "type": "array"
+          }
+        },
+        "required": [
+          "parcels"
+        ],
+        "title": "EstimatedParcels",
+        "type": "object"
+      },
       "FieldProblem": {
         "description": "One wrong or missing field.",
         "properties": {
@@ -610,6 +1070,121 @@
         "title": "FieldProblem",
         "type": "object"
       },
+      "FoundAddress": {
+        "description": "An address on the map. What the map does not know is empty.",
+        "properties": {
+          "address": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Street and number.",
+            "examples": [
+              "Invalidenstr. 117"
+            ],
+            "title": "Address"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "City.",
+            "examples": [
+              "Berlin"
+            ],
+            "title": "City"
+          },
+          "country": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Z]{2}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Two-letter country code.",
+            "examples": [
+              "DE"
+            ],
+            "title": "Country"
+          },
+          "label": {
+            "description": "The whole address in one line, to show in a list.",
+            "examples": [
+              "Invalidenstr. 117, 10115 Berlin, Deutschland"
+            ],
+            "title": "Label",
+            "type": "string"
+          },
+          "latitude": {
+            "description": "Latitude.",
+            "examples": [
+              52.5308
+            ],
+            "title": "Latitude",
+            "type": "number"
+          },
+          "longitude": {
+            "description": "Longitude.",
+            "examples": [
+              13.3847
+            ],
+            "title": "Longitude",
+            "type": "number"
+          },
+          "postcode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Postcode.",
+            "examples": [
+              "10115"
+            ],
+            "title": "Postcode"
+          }
+        },
+        "required": [
+          "label",
+          "latitude",
+          "longitude"
+        ],
+        "title": "FoundAddress",
+        "type": "object"
+      },
+      "FoundAddresses": {
+        "description": "The addresses that match, best match first.",
+        "properties": {
+          "items": {
+            "description": "Best match first. Empty when nothing matches.",
+            "items": {
+              "$ref": "#/components/schemas/FoundAddress"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "FoundAddresses",
+        "type": "object"
+      },
       "Incoterm": {
         "description": "Who pays import taxes and duties: `dap` the consignee on delivery, `ddp` the shipper with the order.",
         "enum": [
@@ -618,6 +1193,152 @@
         ],
         "title": "Incoterm",
         "type": "string"
+      },
+      "Item": {
+        "additionalProperties": false,
+        "description": "A product to send. Weight, sizes and value are of one piece.",
+        "properties": {
+          "height": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "maximum": 99999,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Height of one piece in centimetres.",
+            "examples": [
+              2
+            ],
+            "title": "Height"
+          },
+          "length": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "maximum": 99999,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Length of one piece in centimetres.",
+            "examples": [
+              25
+            ],
+            "title": "Length"
+          },
+          "name": {
+            "description": "Its name. The names of the products in a parcel become its `description`.",
+            "examples": [
+              "Cotton T-shirt"
+            ],
+            "maxLength": 500,
+            "title": "Name",
+            "type": "string"
+          },
+          "quantity": {
+            "description": "How many pieces.",
+            "examples": [
+              2
+            ],
+            "maximum": 9999,
+            "minimum": 1,
+            "title": "Quantity",
+            "type": "integer"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "pattern": "^-?\\d+(\\.\\d{1,2})?$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Value of one piece, in the `currency` of the call. Without one it is EUR.",
+            "examples": [
+              "22.50"
+            ],
+            "title": "Value"
+          },
+          "weight": {
+            "description": "Weight of one piece in kilograms.",
+            "examples": [
+              0.2
+            ],
+            "exclusiveMinimum": 0,
+            "maximum": 99999,
+            "title": "Weight",
+            "type": "number"
+          },
+          "width": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "maximum": 99999,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Width of one piece in centimetres.",
+            "examples": [
+              20
+            ],
+            "title": "Width"
+          }
+        },
+        "required": [
+          "name",
+          "quantity",
+          "weight"
+        ],
+        "title": "Item",
+        "type": "object"
+      },
+      "ItemsToPack": {
+        "additionalProperties": false,
+        "description": "The products of one shipment.",
+        "properties": {
+          "currency": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Z]{3}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Currency of every `value` in this call and in its answer. Nothing is converted. Empty means EUR.",
+            "examples": [
+              "EUR"
+            ],
+            "title": "Currency"
+          },
+          "items": {
+            "description": "Every product of the shipment.",
+            "items": {
+              "$ref": "#/components/schemas/Item"
+            },
+            "maxItems": 500,
+            "minItems": 1,
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "ItemsToPack",
+        "type": "object"
       },
       "LabelFormat": {
         "description": "File type of a label. `qr` is the code that is scanned when you drop off without a printer.",
@@ -1034,9 +1755,10 @@
       },
       "OrderAddress": {
         "additionalProperties": false,
-        "description": "One end of a shipment.",
+        "description": "One end of a shipment. The sender needs every field but `company` and `county`. So does the recipient when the order is paid; an unpaid order can do with the country.",
         "properties": {
           "address": {
+            "default": "",
             "description": "Street, house and flat in one line.",
             "examples": [
               "Invalidenstr. 117"
@@ -1046,6 +1768,7 @@
             "type": "string"
           },
           "city": {
+            "default": "",
             "description": "City.",
             "examples": [
               "Berlin"
@@ -1071,6 +1794,7 @@
             "title": "Company"
           },
           "contact_name": {
+            "default": "",
             "description": "Person the courier asks for.",
             "examples": [
               "Erika Mustermann"
@@ -1105,6 +1829,7 @@
             "title": "County"
           },
           "email": {
+            "default": "",
             "description": "Gets the tracking messages.",
             "examples": [
               "erika@example.com"
@@ -1114,7 +1839,8 @@
             "type": "string"
           },
           "phone": {
-            "description": "Phone number with country code.",
+            "default": "",
+            "description": "Phone number. Without a country code it is read as a number of `country`.",
             "examples": [
               "+4930000000"
             ],
@@ -1123,6 +1849,7 @@
             "type": "string"
           },
           "postcode": {
+            "default": "",
             "description": "Postcode as written locally.",
             "examples": [
               "10115"
@@ -1133,13 +1860,7 @@
           }
         },
         "required": [
-          "contact_name",
-          "address",
-          "city",
-          "postcode",
-          "country",
-          "phone",
-          "email"
+          "country"
         ],
         "title": "OrderAddress",
         "type": "object"
@@ -1318,7 +2039,23 @@
           },
           "consignee": {
             "$ref": "#/components/schemas/OrderAddress",
-            "description": "Who receives."
+            "description": "Who receives. Without `pay` the country is enough and the rest can come later."
+          },
+          "currency": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Z]{3}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Currency of this call: of every `value` of `parcels` and `unit_value` of `customs`. We turn them into EUR at our daily rate. Empty means EUR. Prices, `expected_total` and every charge stay in EUR.",
+            "examples": [
+              "EUR"
+            ],
+            "title": "Currency"
           },
           "customs": {
             "anyOf": [
@@ -2192,6 +2929,22 @@
             ],
             "title": "Consignee Point"
           },
+          "currency": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Z]{3}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Currency of this call: of every `value` of `parcels` and `unit_value` of `customs`. We turn them into EUR at our daily rate. Empty means EUR. Prices, `expected_total` and every charge stay in EUR.",
+            "examples": [
+              "EUR"
+            ],
+            "title": "Currency"
+          },
           "customs": {
             "anyOf": [
               {
@@ -2295,6 +3048,228 @@
         "title": "OrderUpdate",
         "type": "object"
       },
+      "Package": {
+        "description": "A package of My Packages.",
+        "properties": {
+          "height": {
+            "description": "Height in centimetres.",
+            "examples": [
+              10
+            ],
+            "title": "Height",
+            "type": "number"
+          },
+          "id": {
+            "description": "Package id.",
+            "examples": [
+              "4821"
+            ],
+            "title": "Id",
+            "type": "string"
+          },
+          "is_default": {
+            "description": "True for the default package.",
+            "examples": [
+              true
+            ],
+            "title": "Is Default",
+            "type": "boolean"
+          },
+          "length": {
+            "description": "Length in centimetres.",
+            "examples": [
+              30
+            ],
+            "title": "Length",
+            "type": "number"
+          },
+          "name": {
+            "description": "Its name.",
+            "examples": [
+              "Small box"
+            ],
+            "title": "Name",
+            "type": "string"
+          },
+          "packing_share": {
+            "description": "Percent of the volume kept for packing material.",
+            "examples": [
+              10
+            ],
+            "title": "Packing Share",
+            "type": "integer"
+          },
+          "value": {
+            "description": "Value in EUR, used when a call names none.",
+            "examples": [
+              "45.00"
+            ],
+            "pattern": "^-?\\d+(\\.\\d{1,2})?$",
+            "title": "Value",
+            "type": "string"
+          },
+          "weight": {
+            "description": "Weight in kilograms, used when a call names none.",
+            "examples": [
+              2
+            ],
+            "title": "Weight",
+            "type": "number"
+          },
+          "width": {
+            "description": "Width in centimetres.",
+            "examples": [
+              20
+            ],
+            "title": "Width",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "length",
+          "width",
+          "height",
+          "weight",
+          "value",
+          "packing_share",
+          "is_default"
+        ],
+        "title": "Package",
+        "type": "object"
+      },
+      "PackageCreate": {
+        "additionalProperties": false,
+        "description": "A package to save in My Packages.",
+        "properties": {
+          "height": {
+            "description": "Height in centimetres.",
+            "examples": [
+              10
+            ],
+            "exclusiveMinimum": 0,
+            "maximum": 99999,
+            "title": "Height",
+            "type": "number"
+          },
+          "is_default": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Make it the default package. The one before stops being it.",
+            "examples": [
+              true
+            ],
+            "title": "Is Default"
+          },
+          "length": {
+            "description": "Length in centimetres.",
+            "examples": [
+              30
+            ],
+            "exclusiveMinimum": 0,
+            "maximum": 99999,
+            "title": "Length",
+            "type": "number"
+          },
+          "name": {
+            "description": "Its name.",
+            "examples": [
+              "Small box"
+            ],
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "packing_share": {
+            "anyOf": [
+              {
+                "maximum": 50,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Percent of the volume kept for packing material, 0 to 50. Empty means 10.",
+            "examples": [
+              10
+            ],
+            "title": "Packing Share"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "pattern": "^-?\\d+(\\.\\d{1,2})?$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Value in EUR, used when a call names none. Empty means 1.00.",
+            "examples": [
+              "45.00"
+            ],
+            "title": "Value"
+          },
+          "weight": {
+            "description": "Weight in kilograms, used when a call names none. At least 1.",
+            "examples": [
+              2
+            ],
+            "exclusiveMinimum": 0,
+            "maximum": 99999,
+            "title": "Weight",
+            "type": "number"
+          },
+          "width": {
+            "description": "Width in centimetres.",
+            "examples": [
+              20
+            ],
+            "exclusiveMinimum": 0,
+            "maximum": 99999,
+            "title": "Width",
+            "type": "number"
+          }
+        },
+        "required": [
+          "name",
+          "length",
+          "width",
+          "height",
+          "weight"
+        ],
+        "title": "PackageCreate",
+        "type": "object"
+      },
+      "PackageList": {
+        "description": "Every package of the account.",
+        "properties": {
+          "items": {
+            "description": "The default one first, then the newest.",
+            "items": {
+              "$ref": "#/components/schemas/Package"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "PackageList",
+        "type": "object"
+      },
       "PackageType": {
         "description": "What is sent.",
         "enum": [
@@ -2303,6 +3278,147 @@
         ],
         "title": "PackageType",
         "type": "string"
+      },
+      "PackageUpdate": {
+        "additionalProperties": false,
+        "description": "What to change on a package. What you leave out stays.",
+        "properties": {
+          "height": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "maximum": 99999,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Height in centimetres.",
+            "examples": [
+              10
+            ],
+            "title": "Height"
+          },
+          "is_default": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`true` makes it the default package. The one before stops being it.",
+            "examples": [
+              true
+            ],
+            "title": "Is Default"
+          },
+          "length": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "maximum": 99999,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Length in centimetres.",
+            "examples": [
+              30
+            ],
+            "title": "Length"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Its name.",
+            "examples": [
+              "Small box"
+            ],
+            "title": "Name"
+          },
+          "packing_share": {
+            "anyOf": [
+              {
+                "maximum": 50,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Percent of the volume kept for packing material, 0 to 50.",
+            "examples": [
+              10
+            ],
+            "title": "Packing Share"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "pattern": "^-?\\d+(\\.\\d{1,2})?$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Value in EUR, used when a call names none.",
+            "examples": [
+              "45.00"
+            ],
+            "title": "Value"
+          },
+          "weight": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "maximum": 99999,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Weight in kilograms, used when a call names none. At least 1.",
+            "examples": [
+              2
+            ],
+            "title": "Weight"
+          },
+          "width": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "maximum": 99999,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Width in centimetres.",
+            "examples": [
+              20
+            ],
+            "title": "Width"
+          }
+        },
+        "title": "PackageUpdate",
+        "type": "object"
       },
       "PagedOrderSummary": {
         "description": "One page of a list of OrderSummary.",
@@ -2331,6 +3447,33 @@
         "title": "PagedOrderSummary",
         "type": "object"
       },
+      "PagedSavedAddress": {
+        "description": "One page of a list of SavedAddress.",
+        "properties": {
+          "count": {
+            "description": "Rows that match in total, not only on this page.",
+            "examples": [
+              128
+            ],
+            "title": "Count",
+            "type": "integer"
+          },
+          "items": {
+            "description": "The rows of this page.",
+            "items": {
+              "$ref": "#/components/schemas/SavedAddress"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items",
+          "count"
+        ],
+        "title": "PagedSavedAddress",
+        "type": "object"
+      },
       "Parcel": {
         "additionalProperties": false,
         "description": "One parcel or pallet, packaging included. What you leave out comes from your default package in My Packages.",
@@ -2338,7 +3481,7 @@
           "description": {
             "anyOf": [
               {
-                "maxLength": 70,
+                "maxLength": 64,
                 "type": "string"
               },
               {
@@ -2395,7 +3538,7 @@
                 "type": "null"
               }
             ],
-            "description": "Value of the contents in EUR.",
+            "description": "Value of the contents, in the `currency` of the call. Without one it is EUR.",
             "examples": [
               "45.00"
             ],
@@ -2677,7 +3820,7 @@
           },
           "phone": {
             "default": "",
-            "description": "Phone number with country code.",
+            "description": "Phone number. Without a country code it is read as a number of `country`.",
             "examples": [
               "+4930000000"
             ],
@@ -2751,6 +3894,22 @@
           "consignee": {
             "$ref": "#/components/schemas/QuoteAddress",
             "description": "Where the parcel goes."
+          },
+          "currency": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Z]{3}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Currency of this call, at our daily rate: every `value` you send is in it, and so are the prices of the answer. Empty means EUR. `expected_total` of an order and every charge are in EUR.",
+            "examples": [
+              "EUR"
+            ],
+            "title": "Currency"
           },
           "package_type": {
             "allOf": [
@@ -2994,6 +4153,136 @@
         "title": "RefundTo",
         "type": "string"
       },
+      "SavedAddress": {
+        "description": "An address of My Addresses.",
+        "properties": {
+          "address": {
+            "description": "Street, house and flat.",
+            "examples": [
+              "Calle Mayor 5"
+            ],
+            "title": "Address",
+            "type": "string"
+          },
+          "city": {
+            "description": "City.",
+            "examples": [
+              "Madrid"
+            ],
+            "title": "City",
+            "type": "string"
+          },
+          "company": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Company name.",
+            "examples": [
+              "Example Shop"
+            ],
+            "title": "Company"
+          },
+          "contact_name": {
+            "description": "Person the courier asks for.",
+            "examples": [
+              "Carlos Moreno"
+            ],
+            "title": "Contact Name",
+            "type": "string"
+          },
+          "country": {
+            "description": "Two-letter country code.",
+            "examples": [
+              "ES"
+            ],
+            "pattern": "^[A-Z]{2}$",
+            "title": "Country",
+            "type": "string"
+          },
+          "county": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "County or region.",
+            "examples": [
+              "Madrid"
+            ],
+            "title": "County"
+          },
+          "email": {
+            "description": "Email address.",
+            "examples": [
+              "shop@example.com"
+            ],
+            "title": "Email",
+            "type": "string"
+          },
+          "id": {
+            "description": "Address id.",
+            "examples": [
+              "7305"
+            ],
+            "title": "Id",
+            "type": "string"
+          },
+          "is_default_recipient": {
+            "description": "True for the default recipient.",
+            "examples": [
+              false
+            ],
+            "title": "Is Default Recipient",
+            "type": "boolean"
+          },
+          "is_default_sender": {
+            "description": "True for the sender of every order that names none.",
+            "examples": [
+              true
+            ],
+            "title": "Is Default Sender",
+            "type": "boolean"
+          },
+          "phone": {
+            "description": "Phone number.",
+            "examples": [
+              "+34910000000"
+            ],
+            "title": "Phone",
+            "type": "string"
+          },
+          "postcode": {
+            "description": "Postcode.",
+            "examples": [
+              "28013"
+            ],
+            "title": "Postcode",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "contact_name",
+          "phone",
+          "email",
+          "address",
+          "city",
+          "postcode",
+          "country",
+          "is_default_sender",
+          "is_default_recipient"
+        ],
+        "title": "SavedAddress",
+        "type": "object"
+      },
       "ServicePoint": {
         "description": "A locker or parcel shop.",
         "properties": {
@@ -3046,7 +4335,7 @@
                 "type": "null"
               }
             ],
-            "description": "Kilometres from the address of the order.",
+            "description": "Kilometres from the address of the order, or from the spot you sent.",
             "examples": [
               0.4
             ],
@@ -3126,7 +4415,7 @@
         "type": "string"
       },
       "ServicePoints": {
-        "description": "The points this order can use, nearest first. A side where the courier comes to the door is empty.",
+        "description": "The points this order can use, nearest first. A side where the courier comes to the door is empty, and so is one without an address.",
         "properties": {
           "consignee_points": {
             "description": "Where the recipient can collect it.",
@@ -3765,12 +5054,711 @@
     }
   },
   "info": {
-    "description": "Ecoparcel is a courier. We collect parcels and pallets across Europe and deliver them to a door, a locker or a parcel shop. With this API your shop or system books with us directly.\n\nThe address is `https://www.ecoparcel.eu/api/v2`. JSON goes in and comes out.\n\n## Get Your Key\n\nSign in on ecoparcel.eu, open My Integrations, then API. Send a key with every call as `Authorization: Bearer <key>`.\n\n- **Sandbox key** (`ecp_test_`): your key and your fields are checked, and you get sample answers and a sample label. Nothing is booked, charged or stored.\n- **Production key** (`ecp_live_`): orders and payments are real.\n\nKeep both on your server. A key that a web page sends is refused.\n\n## Create Your First Order\n\nOne call books, pays and returns the label. Try it with the Sandbox key first.\n\n```bash\ncurl https://www.ecoparcel.eu/api/v2/orders \\\n  -H \"Authorization: Bearer $ECOPARCEL_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"shipper\": {\n      \"contact_name\": \"Carlos Moreno\", \"address\": \"Calle Mayor 5\", \"city\": \"Madrid\",\n      \"postcode\": \"28013\", \"country\": \"ES\", \"phone\": \"+34910000000\", \"email\": \"shop@example.com\"\n    },\n    \"consignee\": {\n      \"contact_name\": \"Erika Mustermann\", \"address\": \"Invalidenstr. 117\", \"city\": \"Berlin\",\n      \"postcode\": \"10115\", \"country\": \"DE\", \"phone\": \"+4930000000\", \"email\": \"erika@example.com\"\n    },\n    \"parcels\": [{\n      \"weight\": 2, \"length\": 30, \"width\": 20, \"height\": 10,\n      \"description\": \"Books\", \"value\": \"45.00\"\n    }],\n    \"reference\": \"1042\",\n    \"pay\": true\n  }'\n```\n\nYou may leave out `shipper` when your account has a default sender in My Addresses, and `parcels`, or part of a parcel, when it has a default package in My Packages. Without that default the error names what is missing.\n\nThe answer:\n\n```json\n{\n  \"id\": \"K7M2QX\",\n  \"reference\": \"1042\",\n  \"status\": \"new\",\n  \"is_paid\": true,\n  \"price\": {\"net\": \"10.25\", \"vat\": \"2.15\", \"total\": \"12.40\", \"currency\": \"EUR\"},\n  \"collection_date\": \"2027-01-11\",\n  \"tracking_url\": \"https://www.ecoparcel.eu/tracking/K7M2QX/\",\n  \"label\": \"JVBERi0xLjcK...\"\n}\n```\n\n- **Payment:** from your balance, and from your saved card what the balance does not cover. Without `pay` the order is saved unpaid, without `label` and `tracking_url`, and nothing is charged.\n- **Label:** `label` is the PDF as base64. The call waits up to 60 seconds for it, so set your timeout above that. When it takes longer the answer comes without `label`: get it from `GET /orders/{order}/label`.\n- **No double orders:** the same `reference` again returns the first order and charges nothing.\n- **Everything else about an order** is in `GET /orders/{order}`, where `{order}` is our order id or your own `reference`.\n\n## Errors\n\n```json\n{\n  \"error\": {\n    \"code\": \"validation_error\",\n    \"message\": \"The value of the parcel is missing. Send it, or set a default package in My Packages.\",\n    \"field\": \"parcels.0.value\",\n    \"errors\": [{\n      \"field\": \"parcels.0.value\",\n      \"message\": \"The value of the parcel is missing. Send it, or set a default package in My Packages.\"\n    }],\n    \"details\": {},\n    \"request_id\": \"req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90\"\n  }\n}\n```\n\n`errors` lists every wrong or missing field at once, with what to do. Branch on `code`, never on the message. Quote `request_id` when you write to us.\n\n| Status | Means |\n|---|---|\n| 401 | The key is missing, wrong or deleted. |\n| 402 | The payment was refused. Nothing was charged. |\n| 404 | No such order on your account. |\n| 409 | The order does not allow this now, or the price is no longer the one you expected. |\n| 422 | A field is wrong or missing. |\n| 429 | Too many requests. `Retry-After` says how many seconds to wait. |\n| 500 | Our fault. Read the order before you send it again. |\n\n## Transportation Types\n\n`transportation_type` says how the parcel is handed over and how it arrives. A locker is any self-service locker or parcel shop.\n\n| Value | The sender | The recipient |\n|---|---|---|\n| `door_to_door` | The courier collects at the address | Delivered to the address |\n| `door_to_locker` | The courier collects at the address | Collects it from a locker |\n| `locker_to_door` | Drops it off at a locker | Delivered to the address |\n| `locker_to_locker` | Drops it off at a locker | Collects it from a locker |\n\n`POST /quotes` returns the types a shipment can use, each with its price.\n\nFor a type with a locker, the nearest one to the address is taken. To let your customer choose:\n\n- **Save** the order without `pay`.\n- **List** the lockers this order can use with `GET /service-points?order=K7M2QX`: within 10 km of each address, nearest first.\n- **Pay** with `POST /orders/{order}/pay` and the chosen `shipper_point` and `consignee_point`.\n\nWith no locker nearby the order is saved without one, and it cannot be paid until it has a locker or a door type.\n\n## Package Types\n\n| Value | Means |\n|---|---|\n| `parcel` | Parcels. This is the default. |\n| `pallet` | Pallets. |\n\n`parcels` has one entry for each parcel or pallet. A type that does not take the package type is in `unavailable` of the quote, with the reason `package_type_not_served`.\n\n## Tracking Events\n\n`GET /tracking/{code}` lists the events of each parcel, newest first. Each event has a `code` that stays the same and the `status` of the parcel after it. Branch on `code`: `description` is text for people.\n\n| Code | Means | Parcel `status` after it |\n|---|---|---|\n| `0000` | Order received | `new` |\n| `0002` | Prepared for collection | as before |\n| `0101` | Out for collection | as before |\n| `0102` | Collection successful, also a drop-off at a locker or parcel shop | `in_transit` |\n| `0103` | Collection problem | `problem` |\n| `0105` | Collection problem: wrong address | `problem` |\n| `0107` | Collection cancelled: wrong address | `cancelled` |\n| `0108` | Collection cancelled: sender was absent | `cancelled` |\n| `0109` | Cancelled | `cancelled` |\n| `0110` | Collection cancelled: insufficient customs declaration | `refunded` |\n| `0111` | Refunded to the balance | `refunded` |\n| `0112` | Contacted | as before |\n| `0200` | Inbound (handover) | `in_transit` |\n| `0201` | Inbound | `in_transit` |\n| `0202` | Outbound | `in_transit` |\n| `0204` | Return | as before |\n| `0205` | Non-conveyable | as before |\n| `0301` | Out for delivery | as before |\n| `0302` | Delivery successful: recipient | `completed` |\n| `0303` | Delivery successful: locker or parcel shop | `completed` |\n| `0304` | Delivery successful: post office | `completed` |\n| `0305` | Delivery successful: neighbour | `completed` |\n| `0306` | Delivery problem: recipient was absent | as before |\n| `0307` | Delivery problem: wrong address | as before |\n| `0308` | Delivery problem: recipient refused | as before |\n| `0309` | Delivery problem: not out for delivery | as before |\n| `0310` | Delivery problem | as before |\n| `0311` | Delivery problem: recipient refused | as before |\n| `0501` | Stored in a warehouse | as before |\n| `0502` | Additional information | as before |\n| `0503` | Customs | as before |\n| `0504` | Transit | as before |\n| `0505` | Changed collection date | as before |\n| `0801` | Request | as before |\n| `0804` | Actual weight | as before |\n| `0806` | Surcharge billed | as before |\n| `0807` | Weight difference | as before |\n\nA parcel needs attention after `0103`, `0105`, `0107`, `0108`, `0109`, `0204`, `0306`, `0307`, `0308`, `0309` or `0310`: a failed collection, a failed delivery or a return.\n\n## Order Statuses\n\n| `status` | Means |\n|---|---|\n| `draft` | Saved, not paid. You can change it, pay it or cancel it. |\n| `in_queue` | Paid, and being booked. |\n| `new` | Booked. It waits for the collection or the drop-off. |\n| `in_transit` | On its way. |\n| `partially_completed` | Some of its parcels are delivered. |\n| `completed` | Delivered. |\n| `rejected` | Paid, but it could not be booked. `cancel` in the order shows what you get back when you cancel it. |\n| `cancelled` | Cancelled. |\n| `refunded` | Cancelled, and the money is back. |\n\n## Add-Ons\n\n`add_ons` buys extras with an order.\n\n| Value | Name |\n|---|---|\n| `additional_protection` | Additional Parcel Protection |\n| `flexible_cancellation` | Flexible Cancellation |\n\n- `POST /quotes` lists the add-ons on sale with their price for your parcels, in `add_ons` of each service. Additional Parcel Protection is there only when the parcels have a `value`.\n- Their price is part of the order's `price` and is charged with it.\n- When you change the parcels of an unpaid order, its add-ons are priced again.\n- An add-on that is sent twice, or is not on sale, is a 422.\n\n## Customs\n\nAn order needs `customs` when its two countries differ and one of them is outside the EU, for example ES to GB. In a quote, `customs_required` says so, and `incoterms` of each service says who can pay the import taxes.\n\nFor a parcel with the `value` 45.00:\n\n```json\n{\n  \"customs\": {\n    \"contents_type\": \"sale_of_goods\",\n    \"incoterm\": \"dap\",\n    \"shipper\": {\n      \"is_company\": true,\n      \"tax_ids\": [{\"type\": \"eori\", \"value\": \"ESB12345678\"}]\n    },\n    \"consignee\": {\"is_company\": false},\n    \"items\": [{\n      \"parcel_index\": 0,\n      \"description\": \"Cotton T-shirt\",\n      \"hs_code\": \"61091000\",\n      \"quantity\": 2,\n      \"unit_value\": \"22.50\",\n      \"net_weight\": 0.4,\n      \"origin_country\": \"ES\"\n    }]\n  }\n}\n```\n\n- **Without `customs`** such an order is saved unpaid, with `customs_status` `missing`, and paying it is a 409 `customs_required`. `customs` on any other route is a 409 `customs_not_applicable`.\n- **Items:** for each parcel, `quantity` times `unit_value` adds up to the parcel's `value`, within 1%, and the `net_weight` is not more than the parcel's `weight`.\n- **Descriptions** name the goods: \"Cotton T-shirt\", not \"Clothing\" or \"Gift\".\n- **Tax numbers:** a company that sends from the EU needs an `eori`, and so does a company that receives in the EU or Great Britain. A private person needs none.\n- **Product numbers:** goods sold from outside the EU to a private person in the EU need a `merchant_product_id` and a `manufacturer_product_id` on every item.\n- **A wrong declaration** is a 422 that lists every broken rule in `errors`.\n- **Fees:** the customs fee is part of the order's `price`. With `ddp` the price also holds an administration fee and the import tax you prepay: the value of the goods times the VAT rate of the destination country.\n- **Invoice:** `GET /orders/{order}/label?document=customs_invoice` returns the customs invoice of a paid order. It is ready together with the label.\n\n## Good To Know\n\n- Weights are kilograms, sizes centimetres, amounts EUR, times UTC. Countries are two letters.\n- 120 requests a minute per key, 60 per IP address without one.\n- New fields can appear in answers at any time: ignore the ones you do not know.\n- Ready-made clients for Python, TypeScript, PHP and C#, and a skill for AI coding assistants: [SDKs](https://www.ecoparcel.eu/docs/sdk/).\n- [API v1](https://www.ecoparcel.eu/docs/api/v1/) is no longer maintained.\n",
+    "description": "Ecoparcel is a courier. We collect parcels and pallets across Europe and deliver them to a door, a locker or a parcel shop. With this API your shop or system books with us directly.\n\nThe address is `https://www.ecoparcel.eu/api/v2`. JSON goes in and comes out.\n\n## Get Your Key\n\nSign in on ecoparcel.eu, open My Integrations, then API. Send a key with every call as `Authorization: Bearer <key>`.\n\n- **Sandbox key** (`ecp_test_`): your key and your fields are checked, and you get sample answers and a sample label. Nothing is booked, charged or stored.\n- **Production key** (`ecp_live_`): orders and payments are real.\n\nKeep both on your server. A key that a web page sends is refused.\n\n## Create Your First Order\n\nOne call books, pays and returns the label. Try it with the Sandbox key first.\n\n```bash\ncurl https://www.ecoparcel.eu/api/v2/orders \\\n  -H \"Authorization: Bearer $ECOPARCEL_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"shipper\": {\n      \"contact_name\": \"Carlos Moreno\", \"address\": \"Calle Mayor 5\", \"city\": \"Madrid\",\n      \"postcode\": \"28013\", \"country\": \"ES\", \"phone\": \"+34910000000\", \"email\": \"shop@example.com\"\n    },\n    \"consignee\": {\n      \"contact_name\": \"Erika Mustermann\", \"address\": \"Invalidenstr. 117\", \"city\": \"Berlin\",\n      \"postcode\": \"10115\", \"country\": \"DE\", \"phone\": \"+4930000000\", \"email\": \"erika@example.com\"\n    },\n    \"parcels\": [{\n      \"weight\": 2, \"length\": 30, \"width\": 20, \"height\": 10,\n      \"description\": \"Books\", \"value\": \"45.00\"\n    }],\n    \"reference\": \"1042\",\n    \"pay\": true\n  }'\n```\n\nYou may leave out `shipper` when your account has a default sender in My Addresses, and `parcels`, or part of a parcel, when it has a default package in My Packages. Without that default the error names what is missing.\n\nThe answer:\n\n```json\n{\n  \"id\": \"K7M2QX\",\n  \"reference\": \"1042\",\n  \"status\": \"new\",\n  \"is_paid\": true,\n  \"price\": {\"net\": \"10.25\", \"vat\": \"2.15\", \"total\": \"12.40\", \"currency\": \"EUR\"},\n  \"collection_date\": \"2027-01-11\",\n  \"tracking_url\": \"https://www.ecoparcel.eu/tracking/K7M2QX/\",\n  \"label\": \"JVBERi0xLjcK...\"\n}\n```\n\n- **Payment:** from your balance, and from your saved card what the balance does not cover. Without `pay` the order is saved unpaid, without `label` and `tracking_url`, and nothing is charged. Such an order can start with only the `country` of the `consignee`: send the rest with `PUT /orders/{order}` before you pay.\n- **Label:** `label` is the PDF as base64. The call waits up to 60 seconds for it, so set your timeout above that. When it takes longer the answer comes without `label`: get it from `GET /orders/{order}/label`.\n- **No double orders:** the same `reference` again returns the first order and charges nothing.\n- **Everything else about an order** is in `GET /orders/{order}`, where `{order}` is our order id or your own `reference`.\n\n## Errors\n\n```json\n{\n  \"error\": {\n    \"code\": \"validation_error\",\n    \"message\": \"The value of the parcel is missing. Send it, or set a default package in My Packages.\",\n    \"field\": \"parcels.0.value\",\n    \"errors\": [{\n      \"field\": \"parcels.0.value\",\n      \"message\": \"The value of the parcel is missing. Send it, or set a default package in My Packages.\"\n    }],\n    \"details\": {},\n    \"request_id\": \"req_4f1c2f0f5e4b4c0c9a3b7d1e2a6f8b90\"\n  }\n}\n```\n\n`errors` lists every wrong or missing field at once, with what to do. Branch on `code`, never on the message. Quote `request_id` when you write to us.\n\n| Status | Means |\n|---|---|\n| 401 | The key is missing, wrong or deleted. |\n| 402 | The payment was refused. Nothing was charged. |\n| 404 | No such order on your account. |\n| 409 | The order does not allow this now, or the price is no longer the one you expected. |\n| 422 | A field is wrong or missing. |\n| 429 | Too many requests. `Retry-After` says how many seconds to wait. |\n| 500 | Our fault. Read the order before you send it again. |\n\n## Transportation Types\n\n`transportation_type` says how the parcel is handed over and how it arrives. A locker is any self-service locker or parcel shop.\n\n| Value | The sender | The recipient |\n|---|---|---|\n| `door_to_door` | The courier collects at the address | Delivered to the address |\n| `door_to_locker` | The courier collects at the address | Collects it from a locker |\n| `locker_to_door` | Drops it off at a locker | Delivered to the address |\n| `locker_to_locker` | Drops it off at a locker | Collects it from a locker |\n\n`POST /quotes` returns the types a shipment can use, each with its price.\n\nFor a type with a locker, the nearest one to the address is taken. To let your customer choose:\n\n- **Save** the order without `pay`.\n- **List** the lockers this order can use with `GET /service-points?order=K7M2QX`: within 10 km of each address, nearest first. Add `latitude` and `longitude` to look around another spot.\n- **Pay** with `POST /orders/{order}/pay` and the chosen `shipper_point` and `consignee_point`.\n\nFor a search box above your map, `GET /addresses/search?query=` finds an address and its coordinates. The answers come from [OpenStreetMap](https://www.openstreetmap.org/copyright): show \"© OpenStreetMap contributors\" next to them.\n\nWith no locker nearby the order is saved without one, and it cannot be paid until it has a locker or a door type.\n\n## Package Types\n\n| Value | Means |\n|---|---|\n| `parcel` | Parcels. This is the default. |\n| `pallet` | Pallets. |\n\n`parcels` has one entry for each parcel or pallet. A type that does not take the package type is in `unavailable` of the quote, with the reason `package_type_not_served`.\n\n## Packages And Addresses\n\n`/packages` and `/addresses` are the lists of My Packages and My Addresses on ecoparcel.eu. A change here shows there, and the other way round.\n\n- **The default package** fills in what a parcel of a price or an order leaves out. **The default sender** is the `shipper` of every price and order that names none. A new default takes the place of the old one.\n- **Another sender:** put a saved address in `shipper`.\n\n`POST /packages/estimate` turns products into parcels. Send every product with its weight and sizes:\n\n```json\n{\n  \"items\": [{\n    \"name\": \"Cotton T-shirt\", \"quantity\": 2, \"weight\": 0.2,\n    \"length\": 25, \"width\": 20, \"height\": 2, \"value\": \"22.50\"\n  }]\n}\n```\n\nThe answer has the parcels:\n\n```json\n{\n  \"parcels\": [{\n    \"package\": \"4821\", \"name\": \"Small box\",\n    \"length\": 30, \"width\": 20, \"height\": 10, \"weight\": 0.4,\n    \"description\": \"Cotton T-shirt\", \"value\": \"45.00\"\n  }]\n}\n```\n\nUse them as `parcels` of `POST /quotes` and `POST /orders`, without `package` and `name`, and with the same `currency` if you sent one.\n\n- **By volume:** the smallest package that holds all products is taken. `packing_share` of a package is the percent of its volume kept for packing material, 10 unless you change it. The longest product is never longer than the longest side of the package.\n- **More than one parcel:** when no package holds all products, the largest is filled first and the rest goes on by the same rule. A parcel weighs at most 30 kg, unless one product alone is heavier. At most 20 parcels.\n- **A product that fits no package** is a parcel of its own size.\n- **No packages in My Packages:** the products are stacked, each on its largest side, and the parcel has the size of the stack. Above 30 kg the rest goes into further parcels.\n- **A product without a length, width or height:** all products are one parcel in your default package.\n\n## Tracking Events\n\n`GET /tracking/{code}` lists the events of each parcel, newest first. Each event has a `code` that stays the same and the `status` of the parcel after it. Branch on `code`: `description` is text for people.\n\n| Code | Means | Parcel `status` after it |\n|---|---|---|\n| `0000` | Order received | `new` |\n| `0002` | Prepared for collection | as before |\n| `0101` | Out for collection | as before |\n| `0102` | Collection successful, also a drop-off at a locker or parcel shop | `in_transit` |\n| `0103` | Collection problem | `problem` |\n| `0105` | Collection problem: wrong address | `problem` |\n| `0107` | Collection cancelled: wrong address | `cancelled` |\n| `0108` | Collection cancelled: sender was absent | `cancelled` |\n| `0109` | Cancelled | `cancelled` |\n| `0110` | Collection cancelled: insufficient customs declaration | `refunded` |\n| `0111` | Refunded to the balance | `refunded` |\n| `0112` | Contacted | as before |\n| `0200` | Inbound (handover) | `in_transit` |\n| `0201` | Inbound | `in_transit` |\n| `0202` | Outbound | `in_transit` |\n| `0204` | Return | as before |\n| `0205` | Non-conveyable | as before |\n| `0301` | Out for delivery | as before |\n| `0302` | Delivery successful: recipient | `completed` |\n| `0303` | Delivery successful: locker or parcel shop | `completed` |\n| `0304` | Delivery successful: post office | `completed` |\n| `0305` | Delivery successful: neighbour | `completed` |\n| `0306` | Delivery problem: recipient was absent | as before |\n| `0307` | Delivery problem: wrong address | as before |\n| `0308` | Delivery problem: recipient refused | as before |\n| `0309` | Delivery problem: not out for delivery | as before |\n| `0310` | Delivery problem | as before |\n| `0311` | Delivery problem: recipient refused | as before |\n| `0501` | Stored in a warehouse | as before |\n| `0502` | Additional information | as before |\n| `0503` | Customs | as before |\n| `0504` | Transit | as before |\n| `0505` | Changed collection date | as before |\n| `0801` | Request | as before |\n| `0804` | Actual weight | as before |\n| `0806` | Surcharge billed | as before |\n| `0807` | Weight difference | as before |\n\nA parcel needs attention after `0103`, `0105`, `0107`, `0108`, `0109`, `0204`, `0306`, `0307`, `0308`, `0309` or `0310`: a failed collection, a failed delivery or a return.\n\n## Order Statuses\n\n| `status` | Means |\n|---|---|\n| `draft` | Saved, not paid. You can change it, pay it or cancel it. |\n| `in_queue` | Paid, and being booked. |\n| `new` | Booked. It waits for the collection or the drop-off. |\n| `in_transit` | On its way. |\n| `partially_completed` | Some of its parcels are delivered. |\n| `completed` | Delivered. |\n| `rejected` | Paid, but it could not be booked. `cancel` in the order shows what you get back when you cancel it. |\n| `cancelled` | Cancelled. |\n| `refunded` | Cancelled, and the money is back. |\n\n## Add-Ons\n\n`add_ons` buys extras with an order.\n\n| Value | Name |\n|---|---|\n| `additional_protection` | Additional Parcel Protection |\n| `flexible_cancellation` | Flexible Cancellation |\n\n- `POST /quotes` lists the add-ons on sale with their price for your parcels, in `add_ons` of each service. Additional Parcel Protection is there only when the parcels have a `value`.\n- Their price is part of the order's `price` and is charged with it.\n- When you change the parcels of an unpaid order, its add-ons are priced again.\n- An add-on that is sent twice, or is not on sale, is a 422.\n\n## Customs\n\nAn order needs `customs` when its two countries differ and one of them is outside the EU, for example ES to GB. In a quote, `customs_required` says so, and `incoterms` of each service says who can pay the import taxes.\n\nFor a parcel with the `value` 45.00:\n\n```json\n{\n  \"customs\": {\n    \"contents_type\": \"sale_of_goods\",\n    \"incoterm\": \"dap\",\n    \"shipper\": {\n      \"is_company\": true,\n      \"tax_ids\": [{\"type\": \"eori\", \"value\": \"ESB12345678\"}]\n    },\n    \"consignee\": {\"is_company\": false},\n    \"items\": [{\n      \"parcel_index\": 0,\n      \"description\": \"Cotton T-shirt\",\n      \"hs_code\": \"61091000\",\n      \"quantity\": 2,\n      \"unit_value\": \"22.50\",\n      \"net_weight\": 0.4,\n      \"origin_country\": \"ES\"\n    }]\n  }\n}\n```\n\n- **Without `customs`** such an order is saved unpaid, with `customs_status` `missing`, and paying it is a 409 `customs_required`. `customs` on any other route is a 409 `customs_not_applicable`.\n- **Items:** for each parcel, `quantity` times `unit_value` adds up to the parcel's `value`, within 1%, and the `net_weight` is not more than the parcel's `weight`.\n- **Descriptions** name the goods: \"Cotton T-shirt\", not \"Clothing\" or \"Gift\".\n- **Tax numbers:** a company that sends from the EU needs an `eori`, and so does a company that receives in the EU or Great Britain. A private person needs none.\n- **Product numbers:** goods sold from outside the EU to a private person in the EU need a `merchant_product_id` and a `manufacturer_product_id` on every item.\n- **A wrong declaration** is a 422 that lists every broken rule in `errors`.\n- **Fees:** the customs fee is part of the order's `price`. With `ddp` the price also holds an administration fee and the import tax you prepay: the value of the goods times the VAT rate of the destination country.\n- **Invoice:** `GET /orders/{order}/label?document=customs_invoice` returns the customs invoice of a paid order. It is ready together with the label.\n\n## Good To Know\n\n- Weights are kilograms, sizes centimetres, amounts EUR, times UTC. Countries are two letters.\n- **Another currency:** with `currency` every `value` and `unit_value` you send in that call is in it, and we turn it into EUR at our daily rate. `POST /quotes` answers its prices in it too. `POST /packages/estimate` answers in it without converting, so send its parcels on with the same `currency`. `expected_total`, an order's price and every charge are always in EUR.\n- 120 requests a minute per key, 60 per IP address without one.\n- New fields can appear in answers at any time: ignore the ones you do not know.\n- Ready-made clients for Python, TypeScript, PHP and C#, and a skill for AI coding assistants: [SDKs](https://www.ecoparcel.eu/docs/sdk/).\n- [API v1](https://www.ecoparcel.eu/docs/api/v1/) is no longer maintained.\n",
     "title": "Ecoparcel API",
     "version": "2.0.0"
   },
   "openapi": "3.1.0",
   "paths": {
+    "/api/v2/addresses": {
+      "get": {
+        "description": "The addresses of My Addresses, the default sender first, then the newest. To send from one, put it in `shipper` of a price or an order.",
+        "operationId": "list_addresses",
+        "parameters": [
+          {
+            "description": "Rows per page, at most 100.",
+            "examples": {
+              "example0": {
+                "value": 50
+              }
+            },
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "description": "Rows per page, at most 100.",
+              "examples": [
+                50
+              ],
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Rows to skip, at most 100000.",
+            "examples": {
+              "example0": {
+                "value": 0
+              }
+            },
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "description": "Rows to skip, at most 100000.",
+              "examples": [
+                0
+              ],
+              "maximum": 100000,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedSavedAddress"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `key_expired`, `key_revoked`, `unauthorized`."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `browser_origin_refused`, `forbidden`, `insufficient_scope`."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `validation_error`."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `rate_limited`."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `internal_error`."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "List saved addresses",
+        "tags": [
+          "Addresses"
+        ],
+        "x-ecoparcel-errors": [
+          "browser_origin_refused",
+          "forbidden",
+          "insufficient_scope",
+          "internal_error",
+          "key_expired",
+          "key_revoked",
+          "rate_limited",
+          "unauthorized",
+          "validation_error"
+        ],
+        "x-ecoparcel-public": false,
+        "x-ecoparcel-scope": "account:read"
+      },
+      "post": {
+        "description": "Add an address to My Addresses. One you already have is not saved twice: the answer is the saved one.",
+        "operationId": "create_address",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddressCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedAddress"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `bad_request`."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `key_expired`, `key_revoked`, `unauthorized`."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `browser_origin_refused`, `forbidden`, `insufficient_scope`."
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `payload_too_large`."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `validation_error`."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `rate_limited`."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `internal_error`."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Save an address",
+        "tags": [
+          "Addresses"
+        ],
+        "x-ecoparcel-errors": [
+          "bad_request",
+          "browser_origin_refused",
+          "forbidden",
+          "insufficient_scope",
+          "internal_error",
+          "key_expired",
+          "key_revoked",
+          "payload_too_large",
+          "rate_limited",
+          "unauthorized",
+          "validation_error"
+        ],
+        "x-ecoparcel-public": false,
+        "x-ecoparcel-scope": "account:write"
+      }
+    },
+    "/api/v2/addresses/search": {
+      "get": {
+        "description": "Addresses that match a text, with their coordinates: for a search box above a map of lockers. Data © OpenStreetMap contributors.",
+        "operationId": "find_addresses",
+        "parameters": [
+          {
+            "description": "An address or a part of it, as a person types it.",
+            "examples": {
+              "example0": {
+                "value": "Invalidenstr. 117, Berlin"
+              }
+            },
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "schema": {
+              "description": "An address or a part of it, as a person types it.",
+              "examples": [
+                "Invalidenstr. 117, Berlin"
+              ],
+              "maxLength": 200,
+              "minLength": 1,
+              "title": "Query",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Only addresses in this country: a two-letter code.",
+            "examples": {
+              "example0": {
+                "value": "DE"
+              }
+            },
+            "in": "query",
+            "name": "country",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^[A-Z]{2}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only addresses in this country: a two-letter code.",
+              "examples": [
+                "DE"
+              ],
+              "title": "Country"
+            }
+          },
+          {
+            "description": "Most addresses to return.",
+            "examples": {
+              "example0": {
+                "value": 5
+              }
+            },
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 5,
+              "description": "Most addresses to return.",
+              "examples": [
+                5
+              ],
+              "maximum": 10,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FoundAddresses"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `key_expired`, `key_revoked`, `unauthorized`."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `browser_origin_refused`, `forbidden`, `insufficient_scope`."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `validation_error`."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `rate_limited`."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `internal_error`."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `address_search_unavailable`."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Find an address",
+        "tags": [
+          "Lockers"
+        ],
+        "x-ecoparcel-errors": [
+          "address_search_unavailable",
+          "browser_origin_refused",
+          "forbidden",
+          "insufficient_scope",
+          "internal_error",
+          "key_expired",
+          "key_revoked",
+          "rate_limited",
+          "unauthorized",
+          "validation_error"
+        ],
+        "x-ecoparcel-public": false,
+        "x-ecoparcel-scope": "quotes:read"
+      }
+    },
+    "/api/v2/addresses/{address_id}": {
+      "delete": {
+        "description": "Take an address out of My Addresses. Orders you already made keep their addresses.",
+        "operationId": "delete_address",
+        "parameters": [
+          {
+            "description": "Address id.",
+            "examples": {
+              "example0": {
+                "value": "7305"
+              }
+            },
+            "in": "path",
+            "name": "address_id",
+            "required": true,
+            "schema": {
+              "description": "Address id.",
+              "examples": [
+                "7305"
+              ],
+              "maxLength": 32,
+              "title": "Address Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `key_expired`, `key_revoked`, `unauthorized`."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `browser_origin_refused`, `forbidden`, `insufficient_scope`."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `not_found`."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `validation_error`."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `rate_limited`."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `internal_error`."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Delete a saved address",
+        "tags": [
+          "Addresses"
+        ],
+        "x-ecoparcel-errors": [
+          "browser_origin_refused",
+          "forbidden",
+          "insufficient_scope",
+          "internal_error",
+          "key_expired",
+          "key_revoked",
+          "not_found",
+          "rate_limited",
+          "unauthorized",
+          "validation_error"
+        ],
+        "x-ecoparcel-public": false,
+        "x-ecoparcel-scope": "account:write"
+      },
+      "put": {
+        "description": "Send only what changes. Orders you already made keep their addresses.",
+        "operationId": "update_address",
+        "parameters": [
+          {
+            "description": "Address id.",
+            "examples": {
+              "example0": {
+                "value": "7305"
+              }
+            },
+            "in": "path",
+            "name": "address_id",
+            "required": true,
+            "schema": {
+              "description": "Address id.",
+              "examples": [
+                "7305"
+              ],
+              "maxLength": 32,
+              "title": "Address Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddressUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedAddress"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `bad_request`."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `key_expired`, `key_revoked`, `unauthorized`."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `browser_origin_refused`, `forbidden`, `insufficient_scope`."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `not_found`."
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `payload_too_large`."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `validation_error`."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `rate_limited`."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `internal_error`."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Change a saved address",
+        "tags": [
+          "Addresses"
+        ],
+        "x-ecoparcel-errors": [
+          "bad_request",
+          "browser_origin_refused",
+          "forbidden",
+          "insufficient_scope",
+          "internal_error",
+          "key_expired",
+          "key_revoked",
+          "not_found",
+          "payload_too_large",
+          "rate_limited",
+          "unauthorized",
+          "validation_error"
+        ],
+        "x-ecoparcel-public": false,
+        "x-ecoparcel-scope": "account:write"
+      }
+    },
     "/api/v2/balance": {
       "get": {
         "description": "Your balance and what a payment can use now.",
@@ -4169,7 +6157,7 @@
         "x-ecoparcel-scope": "orders:read"
       },
       "post": {
-        "description": "Send who sends, who receives and one entry for every parcel. With `pay: true` the answer is the paid order with its `label`.\n\n- **Without `pay`** the order is saved unpaid, with the status `draft`, and nothing is charged. Its answer has no `label` and no `tracking_url`.\n  An order nobody pays is deleted after 14 days.\n- **Left out:** `shipper` comes from your default sender in My Addresses, and `parcels`, or part of a parcel, from your default package in\n  My Packages. Without that default the order is refused, nothing is saved or charged, and the error names every missing field.\n- **No double orders:** the same `reference` again returns the first order and charges nothing, while that order is unpaid or waits for the courier.\n  Its label comes along when it is ready. With another recipient, address, parcel or service the same `reference` is a 409. Once the first order\n  is on its way, cancelled or refunded, the `reference` can start a new order. Without a `reference` every call is a new order.\n- **Lockers:** send a `transportation_type` with a locker and the nearest points are taken. To let your customer pick, save the order\n  without `pay`, show the points of `GET /service-points` and pay with the chosen ones. With no point nearby the order is saved without one,\n  and it cannot be paid until it has a point or a door service.\n- **Balance and card are not enough:** a 402. Nothing is saved or charged.\n- **202:** the payment is not confirmed yet and the order is kept. Do not pay again, read the order.\n- **The answer is short.** Everything else about the order is in `GET /orders/{order}`.",
+        "description": "Send who sends, who receives and one entry for every parcel. With `pay: true` the answer is the paid order with its `label`.\n\n- **Without `pay`** the order is saved unpaid, with the status `draft`, and nothing is charged. Its answer has no `label` and no `tracking_url`.\n  An order nobody pays is deleted after 14 days.\n- **Recipient not known yet:** without `pay` a `consignee` with only its `country` is enough. Send the rest with `PUT /orders/{order}`; the price can\n  change with the postcode. Until the recipient is complete paying is a 409, and `errors` names every missing field.\n- **Left out:** `shipper` comes from your default sender in My Addresses, and `parcels`, or part of a parcel, from your default package in\n  My Packages. Without that default the order is refused, nothing is saved or charged, and the error names every missing field.\n- **No double orders:** the same `reference` again returns the first order and charges nothing, while that order is unpaid or waits for the courier.\n  Its label comes along when it is ready. With another recipient, address, parcel or service the same `reference` is a 409. Once the first order\n  is on its way, cancelled or refunded, the `reference` can start a new order. Without a `reference` every call is a new order.\n- **Lockers:** send a `transportation_type` with a locker and the nearest points are taken. To let your customer pick, save the order\n  without `pay`, show the points of `GET /service-points` and pay with the chosen ones. With no point nearby the order is saved without one,\n  and it cannot be paid until it has a point or a door service.\n- **Balance and card are not enough:** a 402. Nothing is saved or charged.\n- **202:** the payment is not confirmed yet and the order is kept. Do not pay again, read the order.\n- **The answer is short.** Everything else about the order is in `GET /orders/{order}`.",
         "operationId": "create_order",
         "parameters": [
           {
@@ -4485,7 +6473,7 @@
         "x-ecoparcel-scope": "orders:read"
       },
       "put": {
-        "description": "Send only what changes. The answer is the order with its new price. A paid order cannot be changed.",
+        "description": "Send only what changes. The answer is the order with its new price. A paid order cannot be changed.\n\nWhen the address or the parcels leave an order without a service, its next change needs a `transportation_type`.",
         "operationId": "update_order",
         "parameters": [
           {
@@ -5108,7 +7096,7 @@
     },
     "/api/v2/orders/{order}/pay": {
       "post": {
-        "description": "Pay from your balance, and from your saved card what the balance does not cover. The answer is the paid order with its `label`.\n\n- **Lockers:** send the points your customer chose as `shipper_point` and `consignee_point`. An order that needs a point and has none is a 409.\n- **A refused payment** is a 402: nothing is charged, and the order stays unpaid with the chosen points.\n- **202:** the payment is not confirmed yet. Do not pay again, read the order.",
+        "description": "Pay from your balance, and from your saved card what the balance does not cover. The answer is the paid order with its `label`.\n\n- **Lockers:** send the points your customer chose as `shipper_point` and `consignee_point`. An order that needs a point and has none is a 409.\n- **An incomplete order** is a 409, and `errors` names every missing or wrong field.\n- **A refused payment** is a 402: nothing is charged, and the order stays unpaid with the chosen points.\n- **202:** the payment is not confirmed yet. Do not pay again, read the order.",
         "operationId": "pay_order",
         "parameters": [
           {
@@ -5329,6 +7317,611 @@
         "x-ecoparcel-scope": "payments:write"
       }
     },
+    "/api/v2/packages": {
+      "get": {
+        "description": "The packages of My Packages. `POST /packages/estimate` packs your products into them.",
+        "operationId": "list_packages",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PackageList"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `key_expired`, `key_revoked`, `unauthorized`."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `browser_origin_refused`, `forbidden`, `insufficient_scope`."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `validation_error`."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `rate_limited`."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `internal_error`."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "List packages",
+        "tags": [
+          "Packages"
+        ],
+        "x-ecoparcel-errors": [
+          "browser_origin_refused",
+          "forbidden",
+          "insufficient_scope",
+          "internal_error",
+          "key_expired",
+          "key_revoked",
+          "rate_limited",
+          "unauthorized",
+          "validation_error"
+        ],
+        "x-ecoparcel-public": false,
+        "x-ecoparcel-scope": "account:read"
+      },
+      "post": {
+        "description": "Add a package to My Packages.",
+        "operationId": "create_package",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PackageCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Package"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `bad_request`."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `key_expired`, `key_revoked`, `unauthorized`."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `browser_origin_refused`, `forbidden`, `insufficient_scope`."
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `payload_too_large`."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `validation_error`."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `rate_limited`."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `internal_error`."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Save a package",
+        "tags": [
+          "Packages"
+        ],
+        "x-ecoparcel-errors": [
+          "bad_request",
+          "browser_origin_refused",
+          "forbidden",
+          "insufficient_scope",
+          "internal_error",
+          "key_expired",
+          "key_revoked",
+          "payload_too_large",
+          "rate_limited",
+          "unauthorized",
+          "validation_error"
+        ],
+        "x-ecoparcel-public": false,
+        "x-ecoparcel-scope": "account:write"
+      }
+    },
+    "/api/v2/packages/estimate": {
+      "post": {
+        "description": "Which parcels your products travel in: send the products, and use the answer as `parcels` of a price or an order, with the same `currency`.\nNothing is saved.\n\n- **The package:** the smallest one of My Packages that holds all products by volume, less its `packing_share`, and is as long as the longest one.\n- **More than one parcel:** when no package holds them all, the largest is filled first. A parcel weighs at most 30 kg, unless one product alone is\n  heavier. A product that fits no package is a parcel of its own size.\n- **No packages in My Packages:** the products are stacked, and each parcel has the size of its stack, up to 30 kg.\n- **A product without all three sizes:** all products are one parcel in your default package. Without a default package that is a 422.",
+        "operationId": "estimate_parcels",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ItemsToPack"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EstimatedParcels"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `bad_request`."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `key_expired`, `key_revoked`, `unauthorized`."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `browser_origin_refused`, `forbidden`, `insufficient_scope`."
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `payload_too_large`."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `validation_error`."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `rate_limited`."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `internal_error`."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Estimate the parcels",
+        "tags": [
+          "Packages"
+        ],
+        "x-ecoparcel-errors": [
+          "bad_request",
+          "browser_origin_refused",
+          "forbidden",
+          "insufficient_scope",
+          "internal_error",
+          "key_expired",
+          "key_revoked",
+          "payload_too_large",
+          "rate_limited",
+          "unauthorized",
+          "validation_error"
+        ],
+        "x-ecoparcel-public": false,
+        "x-ecoparcel-read-only": true,
+        "x-ecoparcel-scope": "quotes:read"
+      }
+    },
+    "/api/v2/packages/{package_id}": {
+      "delete": {
+        "description": "Take a package out of My Packages. Orders you already made keep their parcels.",
+        "operationId": "delete_package",
+        "parameters": [
+          {
+            "description": "Package id.",
+            "examples": {
+              "example0": {
+                "value": "4821"
+              }
+            },
+            "in": "path",
+            "name": "package_id",
+            "required": true,
+            "schema": {
+              "description": "Package id.",
+              "examples": [
+                "4821"
+              ],
+              "maxLength": 32,
+              "title": "Package Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `key_expired`, `key_revoked`, `unauthorized`."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `browser_origin_refused`, `forbidden`, `insufficient_scope`."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `not_found`."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `validation_error`."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `rate_limited`."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `internal_error`."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Delete a package",
+        "tags": [
+          "Packages"
+        ],
+        "x-ecoparcel-errors": [
+          "browser_origin_refused",
+          "forbidden",
+          "insufficient_scope",
+          "internal_error",
+          "key_expired",
+          "key_revoked",
+          "not_found",
+          "rate_limited",
+          "unauthorized",
+          "validation_error"
+        ],
+        "x-ecoparcel-public": false,
+        "x-ecoparcel-scope": "account:write"
+      },
+      "put": {
+        "description": "Send only what changes. Orders you already made keep their parcels.",
+        "operationId": "update_package",
+        "parameters": [
+          {
+            "description": "Package id.",
+            "examples": {
+              "example0": {
+                "value": "4821"
+              }
+            },
+            "in": "path",
+            "name": "package_id",
+            "required": true,
+            "schema": {
+              "description": "Package id.",
+              "examples": [
+                "4821"
+              ],
+              "maxLength": 32,
+              "title": "Package Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PackageUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Package"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `bad_request`."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `key_expired`, `key_revoked`, `unauthorized`."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `browser_origin_refused`, `forbidden`, `insufficient_scope`."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `not_found`."
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `payload_too_large`."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `validation_error`."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `rate_limited`."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Refused: `internal_error`."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Change a package",
+        "tags": [
+          "Packages"
+        ],
+        "x-ecoparcel-errors": [
+          "bad_request",
+          "browser_origin_refused",
+          "forbidden",
+          "insufficient_scope",
+          "internal_error",
+          "key_expired",
+          "key_revoked",
+          "not_found",
+          "payload_too_large",
+          "rate_limited",
+          "unauthorized",
+          "validation_error"
+        ],
+        "x-ecoparcel-public": false,
+        "x-ecoparcel-scope": "account:write"
+      }
+    },
     "/api/v2/quotes": {
       "post": {
         "description": "What a shipment costs with each service that can take it, cheapest first. No order is made.\n\nA country and a postcode are enough as an address. Works without a key too, at the price for a private customer: then send `shipper` and\n`parcels`, because a visitor has no defaults.",
@@ -5456,7 +8049,7 @@
     },
     "/api/v2/service-points": {
       "get": {
-        "description": "The lockers and parcel shops this order can use, within 10 km of each address, nearest first. Send the chosen `id`s when you pay.",
+        "description": "The lockers and parcel shops this order can use, within 10 km of each address, nearest first. Send the chosen `id`s when you pay.\n\nWith `latitude` and `longitude` both sides are searched around that spot, for example one from `GET /addresses/search`.",
         "operationId": "list_service_points",
         "parameters": [
           {
@@ -5477,6 +8070,84 @@
               "maxLength": 32,
               "title": "Order",
               "type": "string"
+            }
+          },
+          {
+            "description": "Look around this spot, not around the address. Send it with `longitude`.",
+            "examples": {
+              "example0": {
+                "value": 52.5273
+              }
+            },
+            "in": "query",
+            "name": "latitude",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 90,
+                  "minimum": -90,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Look around this spot, not around the address. Send it with `longitude`.",
+              "examples": [
+                52.5273
+              ],
+              "title": "Latitude"
+            }
+          },
+          {
+            "description": "Look around this spot, not around the address. Send it with `latitude`.",
+            "examples": {
+              "example0": {
+                "value": 13.3724
+              }
+            },
+            "in": "query",
+            "name": "longitude",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 180,
+                  "minimum": -180,
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Look around this spot, not around the address. Send it with `latitude`.",
+              "examples": [
+                13.3724
+              ],
+              "title": "Longitude"
+            }
+          },
+          {
+            "description": "Most points for each side.",
+            "examples": {
+              "example0": {
+                "value": 10
+              }
+            },
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "description": "Most points for each side.",
+              "examples": [
+                10
+              ],
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
             }
           }
         ],
@@ -6087,6 +8758,12 @@
     },
     {
       "name": "Lockers"
+    },
+    {
+      "name": "Packages"
+    },
+    {
+      "name": "Addresses"
     },
     {
       "name": "Balance"

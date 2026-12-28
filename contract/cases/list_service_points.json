@@ -4,7 +4,11 @@
   ],
   "attempts": 1,
   "operationId": "list_service_points",
-  "options": {},
+  "options": {
+    "latitude": 52.5273,
+    "limit": 10,
+    "longitude": 13.3724
+  },
   "request": {
     "method": "GET",
     "path": "/api/v2/service-points",
@@ -12,6 +16,18 @@
       [
         "order",
         "K7M2QX"
+      ],
+      [
+        "latitude",
+        "52.5273"
+      ],
+      [
+        "longitude",
+        "13.3724"
+      ],
+      [
+        "limit",
+        "10"
       ]
     ]
   },

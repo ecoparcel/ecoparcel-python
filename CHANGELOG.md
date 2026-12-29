@@ -2,6 +2,12 @@
 
 Every version of the Ecoparcel SDKs for Python, TypeScript, PHP and C#. The four share one version number and one list of changes.
 
+## 1.2.0 (29 December 2026)
+
+Needs API version 2.0.0. Nothing from 1.1.0 was removed or changed.
+
+- **Package type:** change an unpaid order between parcels and pallets.
+
 ## 1.1.0 (28 December 2026)
 
 Needs API version 2.0.0. Nothing from 1.0.0 was removed or changed.

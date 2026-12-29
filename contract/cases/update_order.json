@@ -60,6 +60,7 @@
           ]
         }
       },
+      "package_type": "parcel",
       "parcels": [
         {
           "description": "Books",

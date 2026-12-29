@@ -283,6 +283,8 @@ class OrderUpdate(TypedDict):
     """Currency of this call: of every `value` of `parcels` and `unit_value` of `customs`. We turn them into EUR at our daily rate. Empty means EUR. Prices, `expected_total` and every charge stay in EUR."""
     customs: NotRequired[CustomsInput | None]
     """Replaces the whole declaration."""
+    package_type: NotRequired[PackageType | None]
+    """Parcels or pallets. Send `parcels` to match."""
     parcels: NotRequired[Sequence[Parcel] | None]
     """Replaces every parcel."""
     reference: NotRequired[str | None]

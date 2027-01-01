@@ -24,7 +24,7 @@ LabelFormat = Literal['pdf', 'zpl', 'qr']
 
 LabelSize = Literal['A4', 'A5', 'A6']
 
-OrderSource = Literal['web', 'api', 'woocommerce', 'prestashop', 'shopify', 'etsy', 'bigcommerce', 'odoo']
+OrderSource = Literal['web', 'api', 'woocommerce', 'prestashop', 'shopify', 'etsy', 'bigcommerce', 'odoo', 'ebay', 'magento', 'opencart', 'wix']
 
 OrderStatus = Literal['draft', 'in_queue', 'new', 'in_transit', 'partially_completed', 'completed', 'rejected', 'cancelled', 'refunded']
 

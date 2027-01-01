@@ -2,6 +2,12 @@
 
 Every version of the Ecoparcel SDKs for Python, TypeScript, PHP and C#. The four share one version number and one list of changes.
 
+## 1.3.0 (1 January 2027)
+
+Needs API version 2.0.0. Nothing from 1.2.0 was removed or changed.
+
+- **Order source:** an order can come from four more shop systems: `ebay`, `magento`, `opencart` and `wix`.
+
 ## 1.2.0 (29 December 2026)
 
 Needs API version 2.0.0. Nothing from 1.1.0 was removed or changed.
